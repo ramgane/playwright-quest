@@ -1,0 +1,1037 @@
+{
+ "button": {
+  "title": "Button",
+  "aria": "button",
+  "what": "A button is a clickable control that runs an action, or submits a form, when clicked or activated with the keyboard.",
+  "name": "Read from the inner text of <button>, or the value of <input>.",
+  "note": "click(), dblclick(), hover() \u2192 toBeEnabled(), toHaveText(), toHaveValue()",
+  "examples": [
+   {
+    "title": "Normal Button",
+    "badge": "<button>",
+    "html": "<button type=\"button\" data-say=\"btn-out|Quest launched!\">Launch Quest</button>\n<output id=\"btn-out\"></output>",
+    "code": "await page.getByRole('button', { name: 'Launch Quest' }).click();\nawait expect(page.getByText('Quest launched!', { exact: true })).toBeVisible();"
+   },
+   {
+    "title": "Button with Input",
+    "badge": "type=\"button\"",
+    "html": "<input type=\"button\" value=\"Check Status\" data-say=\"status-out|All systems ready\">\n<output id=\"status-out\"></output>",
+    "code": "const button = page.getByRole('button', { name: 'Check Status' });\nawait expect(button).toHaveValue('Check Status');\nawait button.click();"
+   },
+   {
+    "title": "Input Type Submit",
+    "badge": "type=\"submit\"",
+    "html": "<form>\n  <input type=\"submit\" value=\"Submit Quest\" data-say=\"submit-out|Quest submitted\">\n  <output id=\"submit-out\"></output>\n</form>",
+    "code": "const submit = page.getByRole('button', { name: 'Submit Quest' });\nawait expect(submit).toBeEnabled();\nawait submit.click();"
+   },
+   {
+    "title": "Input Type Reset",
+    "badge": "type=\"reset\"",
+    "html": "<form>\n  <input type=\"text\" aria-label=\"Draft\" value=\"start\">\n  <input type=\"reset\" value=\"Reset form\">\n</form>",
+    "code": "const draft = page.getByRole('textbox', { name: 'Draft' });\nawait draft.fill('changed');\nawait page.getByRole('button', { name: 'Reset form' }).click();\nawait expect(draft).toHaveValue('start');"
+   },
+   {
+    "title": "Input Type Image",
+    "badge": "type=\"image\"",
+    "html": "<form>\n  <input type=\"image\" src=\"/img/logo.svg\" alt=\"Start quest\" width=\"48\" data-say=\"img-out|Image button clicked\">\n  <output id=\"img-out\"></output>\n</form>",
+    "code": "await page.getByRole('button', { name: 'Start quest' }).click();\nawait expect(page.getByText('Image button clicked', { exact: true })).toBeVisible();"
+   }
+  ]
+ },
+ "link": {
+  "title": "Link",
+  "aria": "link",
+  "what": "A link is clickable text, an icon or an image that takes you to another page or section.",
+  "name": "Read from the link text, the image alt text, or aria-label.",
+  "note": "click(), waitForEvent(\"popup\") \u2192 toHaveAttribute(\"href\"), toHaveAttribute(\"target\"), toHaveURL()",
+  "examples": [
+   {
+    "title": "Text Link",
+    "badge": "<a href>",
+    "html": "<a href=\"https://www.google.com\" target=\"_blank\" rel=\"noopener\">Search on Google</a>",
+    "code": "const link = page.getByRole('link', { name: 'Search on Google' });\nawait expect(link).toHaveAttribute('target', '_blank');\nconst [tab] = await Promise.all([\n  page.waitForEvent('popup'),\n  link.click(),\n]);\nawait expect(tab).toHaveURL(/google\\.com/);"
+   },
+   {
+    "title": "Image Link",
+    "badge": "<a><img></a>",
+    "html": "<a href=\"https://www.google.com\" target=\"_blank\" rel=\"noopener\"><img src=\"/img/8.webp\" alt=\"Open Google from map\" width=\"96\"></a>",
+    "code": "const link = page.getByRole('link', { name: 'Open Google from map' });\nawait expect(link).toHaveAttribute('target', '_blank');\nconst [tab] = await Promise.all([\n  page.waitForEvent('popup'),\n  link.click(),\n]);\nawait expect(tab).toHaveURL(/google\\.com/);"
+   },
+   {
+    "title": "Icon Link",
+    "badge": "aria-label",
+    "html": "<a href=\"https://www.google.com\" target=\"_blank\" rel=\"noopener\" aria-label=\"Google search\">&#128269;</a>",
+    "code": "const link = page.getByRole('link', { name: 'Google search' });\nawait expect(link).toHaveAttribute('target', '_blank');\nconst [tab] = await Promise.all([\n  page.waitForEvent('popup'),\n  link.click(),\n]);\nawait expect(tab).toHaveURL(/google\\.com/);"
+   }
+  ]
+ },
+ "textbox": {
+  "title": "Textbox",
+  "aria": "textbox",
+  "what": "A textbox is an empty box where the user types. This page also covers the other input types, and each card shows the role Playwright matches it with.",
+  "name": "Read from the connected <label>.",
+  "note": "fill(), clear(), pressSequentially() \u2192 toHaveValue(), toBeEditable()",
+  "examples": [
+   {
+    "title": "Text Input",
+    "badge": "type=\"text\"",
+    "html": "<label for=\"username\">Username</label>\n<input type=\"text\" id=\"username\">",
+    "code": "const box = page.getByRole('textbox', { name: 'Username' });\nawait box.fill('quest_hero');\nawait expect(box).toHaveValue('quest_hero');"
+   },
+   {
+    "title": "Email Input",
+    "badge": "type=\"email\"",
+    "html": "<label for=\"email\">Email address</label>\n<input type=\"email\" id=\"email\" placeholder=\"you@example.com\">",
+    "code": "const email = page.getByRole('textbox', { name: 'Email address' });\nawait expect(email).toBeEditable();\nawait email.fill('hero@quest.dev');"
+   },
+   {
+    "title": "Textarea",
+    "badge": "<textarea>",
+    "html": "<label for=\"bio\">Short bio</label>\n<textarea id=\"bio\" rows=\"3\"></textarea>",
+    "code": "const bio = page.getByRole('textbox', { name: 'Short bio' });\nawait bio.pressSequentially('I love testing');\nawait bio.clear();\nawait expect(bio).toBeEmpty();"
+   },
+   {
+    "title": "Password",
+    "badge": "type=\"password\"",
+    "role": "textbox",
+    "html": "<label for=\"in-password\">Password</label>\n<input type=\"password\" id=\"in-password\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Password', exact: true });\nawait field.fill('S3cret!');\nawait expect(field).toHaveValue('S3cret!');"
+   },
+   {
+    "title": "Telephone",
+    "badge": "type=\"tel\"",
+    "role": "textbox",
+    "html": "<label for=\"in-tel\">Phone number</label>\n<input type=\"tel\" id=\"in-tel\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Phone number', exact: true });\nawait field.fill('9876543210');\nawait expect(field).toHaveValue('9876543210');"
+   },
+   {
+    "title": "URL",
+    "badge": "type=\"url\"",
+    "role": "textbox",
+    "html": "<label for=\"in-url\">Website</label>\n<input type=\"url\" id=\"in-url\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Website', exact: true });\nawait field.fill('https://quest.dev');\nawait expect(field).toHaveValue('https://quest.dev');"
+   },
+   {
+    "title": "Number",
+    "badge": "type=\"number\"",
+    "role": "spinbutton",
+    "html": "<label for=\"in-number\">Seats</label>\n<input type=\"number\" id=\"in-number\">",
+    "code": "const field = page.getByRole('spinbutton', { name: 'Seats', exact: true });\nawait field.fill('3');\nawait expect(field).toHaveValue('3');"
+   },
+   {
+    "title": "Date",
+    "badge": "type=\"date\"",
+    "role": "textbox",
+    "html": "<label for=\"in-date\">Start date</label>\n<input type=\"date\" id=\"in-date\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Start date', exact: true });\nawait field.fill('2026-12-27');\nawait expect(field).toHaveValue('2026-12-27');"
+   },
+   {
+    "title": "Time",
+    "badge": "type=\"time\"",
+    "role": "textbox",
+    "html": "<label for=\"in-time\">Start time</label>\n<input type=\"time\" id=\"in-time\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Start time', exact: true });\nawait field.fill('10:30');\nawait expect(field).toHaveValue('10:30');"
+   },
+   {
+    "title": "Date and Time",
+    "badge": "type=\"datetime-local\"",
+    "role": "textbox",
+    "html": "<label for=\"in-datetime-local\">Meeting slot</label>\n<input type=\"datetime-local\" id=\"in-datetime-local\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Meeting slot', exact: true });\nawait field.fill('2026-12-27T10:30');\nawait expect(field).toHaveValue('2026-12-27T10:30');"
+   },
+   {
+    "title": "Month",
+    "badge": "type=\"month\"",
+    "role": "textbox",
+    "html": "<label for=\"in-month\">Billing month</label>\n<input type=\"month\" id=\"in-month\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Billing month', exact: true });\nawait field.fill('2026-12');\nawait expect(field).toHaveValue('2026-12');"
+   },
+   {
+    "title": "Week",
+    "badge": "type=\"week\"",
+    "role": "textbox",
+    "html": "<label for=\"in-week\">Sprint week</label>\n<input type=\"week\" id=\"in-week\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Sprint week', exact: true });\nawait field.fill('2026-W52');\nawait expect(field).toHaveValue('2026-W52');"
+   },
+   {
+    "title": "Color",
+    "badge": "type=\"color\"",
+    "role": "textbox",
+    "html": "<label for=\"in-color\">Theme color</label>\n<input type=\"color\" id=\"in-color\">",
+    "code": "const field = page.getByRole('textbox', { name: 'Theme color', exact: true });\nawait field.fill('#00652c');\nawait expect(field).toHaveValue('#00652c');"
+   },
+   {
+    "title": "File Upload",
+    "badge": "type=\"file\"",
+    "role": "button",
+    "html": "<label for=\"in-file\">Resume</label>\n<input type=\"file\" id=\"in-file\">",
+    "code": "const upload = page.getByRole('button', { name: 'Resume' });\nawait upload.setInputFiles({\n  name: 'resume.txt',\n  mimeType: 'text/plain',\n  buffer: Buffer.from('hello'),\n});\nawait expect(upload).toHaveValue(/resume\\.txt$/);"
+   }
+  ],
+  "typesTitle": "Input Types"
+ },
+ "checkbox": {
+  "title": "Checkbox",
+  "aria": "checkbox",
+  "what": "A checkbox is a small square you can tick or untick. Each one is an independent on or off choice.",
+  "name": "Read from the wrapping or connected <label>.",
+  "note": "check(), uncheck() \u2192 toBeChecked()",
+  "examples": [
+   {
+    "title": "Single Checkbox",
+    "badge": "type=\"checkbox\"",
+    "html": "<label><input type=\"checkbox\"> Accept terms</label>",
+    "code": "const box = page.getByRole('checkbox', { name: 'Accept terms' });\nawait box.check();\nawait expect(box).toBeChecked();"
+   },
+   {
+    "title": "Pre-checked",
+    "badge": "checked",
+    "html": "<label><input type=\"checkbox\" checked> Email me updates</label>",
+    "code": "const box = page.getByRole('checkbox', { name: 'Email me updates' });\nawait expect(box).toBeChecked();\nawait box.uncheck();\nawait expect(box).not.toBeChecked();"
+   },
+   {
+    "title": "Checkbox Group",
+    "badge": "<fieldset>",
+    "html": "<fieldset>\n  <legend>Skills</legend>\n  <label><input type=\"checkbox\"> JavaScript</label>\n  <label><input type=\"checkbox\"> TypeScript</label>\n  <label><input type=\"checkbox\"> Playwright</label>\n</fieldset>",
+    "code": "const skills = page.getByRole('group', { name: 'Skills' });\nawait skills.getByRole('checkbox', { name: 'Playwright' }).check();\nawait expect(skills.getByRole('checkbox')).toHaveCount(3);"
+   }
+  ]
+ },
+ "radio-button": {
+  "title": "Radio Button",
+  "aria": "radio",
+  "what": "A radio button is a small circle. Only one can be selected in a group that shares the same name.",
+  "name": "Read from the wrapping <label>.",
+  "note": "check() \u2192 toBeChecked(), toBeDisabled()",
+  "examples": [
+   {
+    "title": "Gender Group",
+    "badge": "type=\"radio\"",
+    "html": "<fieldset>\n  <legend>Gender</legend>\n  <label><input type=\"radio\" name=\"gender\"> Male</label>\n  <label><input type=\"radio\" name=\"gender\"> Female</label>\n</fieldset>",
+    "code": "const male = page.getByRole('radio', { name: 'Male', exact: true });\nawait male.check();\nawait page.getByRole('radio', { name: 'Female' }).check();\nawait expect(male).not.toBeChecked();"
+   },
+   {
+    "title": "Plan Group",
+    "badge": "default checked",
+    "html": "<fieldset>\n  <legend>Plan</legend>\n  <label><input type=\"radio\" name=\"plan\" checked> Free</label>\n  <label><input type=\"radio\" name=\"plan\"> Pro</label>\n</fieldset>",
+    "code": "await expect(page.getByRole('radio', { name: 'Free' })).toBeChecked();\nawait page.getByRole('radio', { name: 'Pro' }).check();"
+   },
+   {
+    "title": "Disabled Option",
+    "badge": "disabled",
+    "html": "<label><input type=\"radio\" name=\"seat\" disabled> VIP seat (sold out)</label>",
+    "code": "await expect(page.getByRole('radio', { name: 'VIP seat' })).toBeDisabled();"
+   }
+  ]
+ },
+ "combobox": {
+  "title": "Combobox",
+  "aria": "combobox",
+  "what": "A combobox is a box that opens a list of choices. You pick one, or type to filter.",
+  "name": "Read from the connected <label>.",
+  "note": "selectOption() for <select>, fill() for inputs \u2192 toHaveValue()",
+  "examples": [
+   {
+    "title": "Select Dropdown",
+    "badge": "<select>",
+    "html": "<label for=\"country\">Country</label>\n<select id=\"country\">\n  <option value=\"\">Choose one</option>\n  <option value=\"in\">India</option>\n  <option value=\"jp\">Japan</option>\n</select>",
+    "code": "const country = page.getByRole('combobox', { name: 'Country' });\nawait country.selectOption('India');\nawait expect(country).toHaveValue('in');"
+   },
+   {
+    "title": "Grouped Select",
+    "badge": "<optgroup>",
+    "html": "<label for=\"course\">Course</label>\n<select id=\"course\">\n  <optgroup label=\"Frontend\">\n    <option value=\"react\">React</option>\n  </optgroup>\n  <optgroup label=\"Testing\">\n    <option value=\"pw\">Playwright</option>\n  </optgroup>\n</select>",
+    "code": "const course = page.getByRole('combobox', { name: 'Course' });\nawait course.selectOption({ label: 'Playwright' });\nawait expect(course).toHaveValue('pw');"
+   },
+   {
+    "title": "Input with Suggestions",
+    "badge": "<datalist>",
+    "html": "<label for=\"browser\">Browser</label>\n<input id=\"browser\" list=\"browsers\">\n<datalist id=\"browsers\">\n  <option value=\"Chromium\"></option>\n  <option value=\"Firefox\"></option>\n  <option value=\"WebKit\"></option>\n</datalist>",
+    "code": "const browser = page.getByRole('combobox', { name: 'Browser' });\nawait browser.fill('Firefox');\nawait expect(browser).toHaveValue('Firefox');"
+   }
+  ]
+ },
+ "option": {
+  "title": "Option",
+  "aria": "option",
+  "what": "An option is one choice inside a dropdown or listbox.",
+  "name": "Read from the option text.",
+  "note": "selectOption() on the <select>, click() on ARIA options \u2192 toHaveCount(), toHaveAttribute(\"aria-selected\")",
+  "examples": [
+   {
+    "title": "Listbox Option",
+    "badge": "<select size>",
+    "html": "<label for=\"city\">City</label>\n<select id=\"city\" size=\"3\">\n  <option>Chennai</option>\n  <option>Delhi</option>\n  <option>Mumbai</option>\n</select>",
+    "code": "const city = page.getByRole('listbox', { name: 'City' });\nawait expect(city.getByRole('option')).toHaveCount(3);\nawait city.selectOption('Delhi');\nawait expect(city).toHaveValue('Delhi');"
+   },
+   {
+    "title": "Multi-select Options",
+    "badge": "multiple",
+    "html": "<label for=\"tools\">Tools</label>\n<select id=\"tools\" multiple size=\"3\">\n  <option>Codegen</option>\n  <option>Trace Viewer</option>\n  <option>UI Mode</option>\n</select>",
+    "code": "const tools = page.getByRole('listbox', { name: 'Tools' });\nawait tools.selectOption(['Codegen', 'UI Mode']);\nawait expect(tools).toHaveValues(['Codegen', 'UI Mode']);"
+   },
+   {
+    "title": "ARIA Option",
+    "badge": "role=\"option\"",
+    "html": "<div role=\"listbox\" aria-label=\"Difficulty\">\n  <div role=\"option\" aria-selected=\"true\" tabindex=\"0\">Easy</div>\n  <div role=\"option\" aria-selected=\"false\" tabindex=\"0\">Medium</div>\n  <div role=\"option\" aria-selected=\"false\" tabindex=\"0\">Hard</div>\n</div>",
+    "code": "const hard = page.getByRole('option', { name: 'Hard' });\nawait hard.click();\nawait expect(hard).toHaveAttribute('aria-selected', 'true');"
+   }
+  ]
+ },
+ "searchbox": {
+  "title": "Searchbox",
+  "aria": "searchbox",
+  "what": "A searchbox is a text input made for searching.",
+  "name": "Read from <label> or aria-label.",
+  "note": "fill(), press(\"Enter\") \u2192 toHaveValue()",
+  "examples": [
+   {
+    "title": "Labelled Search",
+    "badge": "type=\"search\"",
+    "html": "<label for=\"q\">Search quests</label>\n<input type=\"search\" id=\"q\">",
+    "code": "const search = page.getByRole('searchbox', { name: 'Search quests' });\nawait search.fill('locators');\nawait expect(search).toHaveValue('locators');"
+   },
+   {
+    "title": "With aria-label",
+    "badge": "aria-label",
+    "html": "<input type=\"search\" aria-label=\"Search lessons\" placeholder=\"Search lessons...\">",
+    "code": "const search = page.getByRole('searchbox', { name: 'Search lessons' });\nawait search.fill('assertions');\nawait search.clear();\nawait expect(search).toBeEmpty();"
+   },
+   {
+    "title": "Search Form",
+    "badge": "role=\"search\"",
+    "html": "<form role=\"search\" aria-label=\"Site\">\n  <input type=\"search\" aria-label=\"Keyword\">\n  <input type=\"submit\" value=\"Find\">\n  <output id=\"find-out\" data-result></output>\n</form>",
+    "code": "const form = page.getByRole('search', { name: 'Site' });\nawait form.getByRole('searchbox', { name: 'Keyword' }).fill('xp');\nawait form.getByRole('searchbox').press('Enter');\nawait expect(form.getByText('Results for: xp')).toBeVisible();"
+   }
+  ]
+ },
+ "switch": {
+  "title": "Switch",
+  "aria": "switch",
+  "what": "A switch is a sliding toggle that turns a setting on or off immediately.",
+  "name": "Read from <label>, or the button text.",
+  "note": "check(), uncheck(), click() \u2192 toBeChecked()",
+  "examples": [
+   {
+    "title": "Checkbox Switch",
+    "badge": "role=\"switch\"",
+    "html": "<label><input type=\"checkbox\" role=\"switch\"> Dark mode</label>",
+    "code": "const toggle = page.getByRole('switch', { name: 'Dark mode' });\nawait toggle.check();\nawait expect(toggle).toBeChecked();"
+   },
+   {
+    "title": "Button Switch",
+    "badge": "aria-checked",
+    "html": "<button type=\"button\" role=\"switch\" aria-checked=\"true\">Notifications</button>",
+    "code": "const toggle = page.getByRole('switch', { name: 'Notifications' });\nawait expect(toggle).toBeChecked();\nawait toggle.click();\nawait expect(toggle).not.toBeChecked();"
+   },
+   {
+    "title": "Disabled Switch",
+    "badge": "disabled",
+    "html": "<label><input type=\"checkbox\" role=\"switch\" disabled> Beta features</label>",
+    "code": "await expect(page.getByRole('switch', { name: 'Beta features' })).toBeDisabled();"
+   }
+  ]
+ },
+ "slider": {
+  "title": "Slider",
+  "aria": "slider",
+  "what": "A slider is a knob you drag along a track to pick a value in a range.",
+  "name": "Read from <label> or aria-label.",
+  "note": "fill(), press(\"ArrowRight\") \u2192 toHaveValue(), toHaveAttribute(\"aria-valuenow\")",
+  "examples": [
+   {
+    "title": "Range Input",
+    "badge": "type=\"range\"",
+    "html": "<label for=\"volume\">Volume</label>\n<input type=\"range\" id=\"volume\" min=\"0\" max=\"100\" value=\"30\">",
+    "code": "const volume = page.getByRole('slider', { name: 'Volume' });\nawait volume.fill('70');\nawait expect(volume).toHaveValue('70');"
+   },
+   {
+    "title": "Stepped Slider",
+    "badge": "step",
+    "html": "<label for=\"level\">Level</label>\n<input type=\"range\" id=\"level\" min=\"0\" max=\"50\" step=\"10\" value=\"20\">",
+    "code": "const level = page.getByRole('slider', { name: 'Level' });\nawait level.press('ArrowRight');\nawait expect(level).toHaveValue('30');"
+   },
+   {
+    "title": "ARIA Slider",
+    "badge": "role=\"slider\"",
+    "html": "<div role=\"slider\" tabindex=\"0\" aria-label=\"Brightness\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"5\"></div>",
+    "code": "const brightness = page.getByRole('slider', { name: 'Brightness' });\nawait brightness.press('ArrowRight');\nawait expect(brightness).toHaveAttribute('aria-valuenow', '6');"
+   }
+  ]
+ },
+ "spinbutton": {
+  "title": "Spinbutton",
+  "aria": "spinbutton",
+  "what": "A spinbutton is a number box with up and down arrows.",
+  "name": "Read from <label>.",
+  "note": "fill(), press(\"ArrowUp\") \u2192 toHaveValue()",
+  "examples": [
+   {
+    "title": "Number Input",
+    "badge": "type=\"number\"",
+    "html": "<label for=\"qty\">Quantity</label>\n<input type=\"number\" id=\"qty\" value=\"1\">",
+    "code": "const qty = page.getByRole('spinbutton', { name: 'Quantity' });\nawait qty.fill('4');\nawait expect(qty).toHaveValue('4');"
+   },
+   {
+    "title": "Min and Max",
+    "badge": "min / max",
+    "html": "<label for=\"age\">Age</label>\n<input type=\"number\" id=\"age\" min=\"10\" max=\"60\" value=\"18\">",
+    "code": "const age = page.getByRole('spinbutton', { name: 'Age' });\nawait age.press('ArrowUp');\nawait expect(age).toHaveValue('19');\nawait expect(age).toHaveAttribute('max', '60');"
+   },
+   {
+    "title": "Decimal Step",
+    "badge": "step=\"0.5\"",
+    "html": "<label for=\"hours\">Study hours</label>\n<input type=\"number\" id=\"hours\" step=\"0.5\" value=\"1\">",
+    "code": "const hours = page.getByRole('spinbutton', { name: 'Study hours' });\nawait hours.press('ArrowUp');\nawait expect(hours).toHaveValue('1.5');"
+   }
+  ]
+ },
+ "heading": {
+  "title": "Heading",
+  "aria": "heading",
+  "what": "A heading is the title of a page or section. <h1> is the most important and <h6> the least.",
+  "name": "Read from the heading text.",
+  "note": "level option \u2192 toHaveText(), toBeVisible()",
+  "examples": [
+   {
+    "title": "Level 1",
+    "badge": "<h1>",
+    "html": "<h1>Welcome, Adventurer</h1>",
+    "code": "const example = page.getByRole('region', { name: 'Level 1', exact: true });\nawait expect(example.getByRole('heading', { level: 1 })).toHaveText('Welcome, Adventurer');"
+   },
+   {
+    "title": "Level 2",
+    "badge": "<h2>",
+    "html": "<h2>Daily Quests</h2>",
+    "code": "await expect(page.getByRole('heading', { name: 'Daily Quests', level: 2 })).toBeVisible();"
+   },
+   {
+    "title": "Level 3",
+    "badge": "<h3>",
+    "html": "<h3>Reward Chest</h3>",
+    "code": "const heading = page.getByRole('heading', { name: 'Reward Chest' });\nawait expect(heading).toHaveText('Reward Chest');"
+   }
+  ]
+ },
+ "image": {
+  "title": "Image",
+  "aria": "img",
+  "what": "An image is a picture with a text description. An image with alt=\"\" is decoration and has no img role.",
+  "name": "Read from alt, aria-label or <title>.",
+  "note": "hover() \u2192 toBeVisible(), toHaveAttribute(\"src\"), toHaveAccessibleName()",
+  "examples": [
+   {
+    "title": "Image Tag",
+    "badge": "<img alt>",
+    "html": "<img src=\"/img/7.webp\" alt=\"Profile avatar\" width=\"120\">",
+    "code": "const avatar = page.getByRole('img', { name: 'Profile avatar' });\nawait expect(avatar).toHaveAttribute('src', '/img/7.webp');"
+   },
+   {
+    "title": "Inline SVG",
+    "badge": "<svg role=\"img\">",
+    "html": "<svg role=\"img\" aria-label=\"Gold star\" viewBox=\"0 0 24 24\" width=\"72\" height=\"72\">\n  <path fill=\"#F59E0B\" d=\"M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z\"/>\n</svg>",
+    "code": "await expect(page.getByRole('img', { name: 'Gold star' })).toBeVisible();"
+   },
+   {
+    "title": "CSS or Emoji Image",
+    "badge": "<div role=\"img\">",
+    "html": "<div role=\"img\" aria-label=\"Trophy\">&#127942;</div>",
+    "code": "await expect(page.getByRole('img', { name: 'Trophy' })).toHaveAccessibleName('Trophy');"
+   }
+  ]
+ },
+ "list": {
+  "title": "List",
+  "aria": "list",
+  "what": "A list groups related items, shown with bullets or numbers.",
+  "name": "Only from aria-label or aria-labelledby.",
+  "note": "Scope inside it \u2192 toBeVisible(), toContainText()",
+  "examples": [
+   {
+    "title": "Bulleted List",
+    "badge": "<ul>",
+    "html": "<ul>\n  <li>Variables</li>\n  <li>Functions</li>\n  <li>Arrays</li>\n</ul>",
+    "code": "const example = page.getByRole('region', { name: 'Bulleted List', exact: true });\nconst list = example.getByRole('list');\nawait expect(list.getByRole('listitem')).toHaveCount(3);"
+   },
+   {
+    "title": "Numbered List",
+    "badge": "<ol>",
+    "html": "<ol>\n  <li>Open the page</li>\n  <li>Click Start</li>\n</ol>",
+    "code": "const example = page.getByRole('region', { name: 'Numbered List', exact: true });\nawait expect(example.getByRole('list')).toContainText('Click Start');"
+   },
+   {
+    "title": "Labelled List",
+    "badge": "aria-label",
+    "html": "<ul aria-label=\"Badges\">\n  <li>Bronze</li>\n  <li>Silver</li>\n  <li>Gold</li>\n</ul>",
+    "code": "await expect(page.getByRole('list', { name: 'Badges' })).toBeVisible();"
+   }
+  ]
+ },
+ "list-item": {
+  "title": "List Item",
+  "aria": "listitem",
+  "what": "A list item is one entry inside a list.",
+  "name": "A list item gets no name from its text, so use filter({ hasText }).",
+  "note": "filter(), nth() \u2192 toHaveCount(), toHaveText()",
+  "examples": [
+   {
+    "title": "Bulleted Item",
+    "badge": "<ul> <li>",
+    "html": "<ul>\n  <li>Locators</li>\n  <li>Assertions</li>\n  <li>Fixtures</li>\n</ul>",
+    "code": "const example = page.getByRole('region', { name: 'Bulleted Item', exact: true });\nconst item = example.getByRole('listitem').filter({ hasText: 'Assertions' });\nawait expect(item).toHaveText('Assertions');"
+   },
+   {
+    "title": "Numbered Item",
+    "badge": "<ol> <li>",
+    "html": "<ol>\n  <li>Install</li>\n  <li>Write</li>\n  <li>Run</li>\n</ol>",
+    "code": "const example = page.getByRole('region', { name: 'Numbered Item', exact: true });\nawait expect(example.getByRole('listitem').nth(2)).toHaveText('Run');"
+   },
+   {
+    "title": "Nested Items",
+    "badge": "nested",
+    "html": "<ul>\n  <li>Testing\n    <ul>\n      <li>Unit</li>\n      <li>E2E</li>\n    </ul>\n  </li>\n</ul>",
+    "code": "const example = page.getByRole('region', { name: 'Nested Items', exact: true });\nawait expect(example.getByRole('listitem')).toHaveCount(3);\nawait expect(example.getByRole('listitem').filter({ hasText: 'E2E' }).last()).toHaveText('E2E');"
+   }
+  ]
+ },
+ "table": {
+  "title": "Table",
+  "aria": "table",
+  "what": "A table shows data in rows and columns.",
+  "name": "Read from <caption> or aria-label.",
+  "note": "Scope inside it \u2192 toBeVisible(), toContainText()",
+  "examples": [
+   {
+    "title": "With Caption",
+    "badge": "<caption>",
+    "html": "<table>\n  <caption>Leaderboard</caption>\n  <tr><th>Player</th><th>XP</th></tr>\n  <tr><td>Asha</td><td>920</td></tr>\n  <tr><td>Ravi</td><td>870</td></tr>\n</table>",
+    "code": "const table = page.getByRole('table', { name: 'Leaderboard' });\nawait expect(table).toContainText('Asha');"
+   },
+   {
+    "title": "With aria-label",
+    "badge": "aria-label",
+    "html": "<table aria-label=\"Schedule\">\n  <tr><th>Day</th><th>Topic</th></tr>\n  <tr><td>Monday</td><td>Locators</td></tr>\n</table>",
+    "code": "const table = page.getByRole('table', { name: 'Schedule' });\nawait expect(table.getByRole('row')).toHaveCount(2);"
+   },
+   {
+    "title": "With Footer",
+    "badge": "<tfoot>",
+    "html": "<table aria-label=\"Invoice\">\n  <thead><tr><th>Item</th><th>Price</th></tr></thead>\n  <tbody><tr><td>Course</td><td>500</td></tr></tbody>\n  <tfoot><tr><td>Total</td><td>500</td></tr></tfoot>\n</table>",
+    "code": "const invoice = page.getByRole('table', { name: 'Invoice' });\nawait expect(invoice.getByRole('row').last()).toContainText('Total');"
+   }
+  ]
+ },
+ "row": {
+  "title": "Row",
+  "aria": "row",
+  "what": "A row is one horizontal line of a table.",
+  "name": "Read from the text of all its cells.",
+  "note": "filter({ hasText }) \u2192 toHaveCount(), toContainText()",
+  "examples": [
+   {
+    "title": "Header Row",
+    "badge": "<thead>",
+    "html": "<table aria-label=\"Players\">\n  <thead><tr><th>Name</th><th>Rank</th></tr></thead>\n  <tbody><tr><td>Meena</td><td>1</td></tr></tbody>\n</table>",
+    "code": "const header = page.getByRole('table', { name: 'Players' }).getByRole('row').first();\nawait expect(header).toContainText('Name');"
+   },
+   {
+    "title": "Data Row",
+    "badge": "<tr>",
+    "html": "<table aria-label=\"Orders\">\n  <tr><th>Order</th><th>Status</th></tr>\n  <tr><td>A101</td><td>Paid</td></tr>\n  <tr><td>A102</td><td>Pending</td></tr>\n</table>",
+    "code": "const row = page.getByRole('row').filter({ hasText: 'A102' });\nawait expect(row).toContainText('Pending');"
+   },
+   {
+    "title": "Selectable Row",
+    "badge": "checkbox",
+    "html": "<table aria-label=\"Tasks\">\n  <tr><th>Select</th><th>Task</th></tr>\n  <tr><td><input type=\"checkbox\" aria-label=\"Select login test\"></td><td>Login test</td></tr>\n  <tr><td><input type=\"checkbox\" aria-label=\"Select cart test\"></td><td>Cart test</td></tr>\n</table>",
+    "code": "const row = page.getByRole('row', { name: 'Cart test' });\nawait row.getByRole('checkbox').check();\nawait expect(row.getByRole('checkbox')).toBeChecked();"
+   }
+  ]
+ },
+ "cell": {
+  "title": "Cell",
+  "aria": "cell",
+  "what": "A cell is one box in a table.",
+  "name": "Read from the cell content.",
+  "note": "click() \u2192 toHaveText(), toBeVisible()",
+  "examples": [
+   {
+    "title": "Text Cell",
+    "badge": "<td>",
+    "html": "<table aria-label=\"Users\">\n  <tr><th>Name</th><th>City</th></tr>\n  <tr><td>Kiran</td><td>Pune</td></tr>\n</table>",
+    "code": "await expect(page.getByRole('cell', { name: 'Pune' })).toBeVisible();"
+   },
+   {
+    "title": "Number Cell",
+    "badge": "<td>",
+    "html": "<table aria-label=\"Scores\">\n  <tr><th>Test</th><th>Score</th></tr>\n  <tr><td>Quiz 1</td><td>88</td></tr>\n</table>",
+    "code": "const row = page.getByRole('row', { name: 'Quiz 1' });\nawait expect(row.getByRole('cell').nth(1)).toHaveText('88');"
+   },
+   {
+    "title": "Cell with Button",
+    "badge": "<td><button>",
+    "html": "<table aria-label=\"Files\">\n  <tr><th>File</th><th>Action</th></tr>\n  <tr><td>report.pdf</td><td><button type=\"button\" data-say=\"cell-out|Downloading report.pdf\">Download</button></td></tr>\n</table>\n<output id=\"cell-out\"></output>",
+    "code": "await page.getByRole('cell', { name: 'Download' }).getByRole('button').click();\nawait expect(page.getByText('Downloading report.pdf', { exact: true })).toBeVisible();"
+   }
+  ]
+ },
+ "column-header": {
+  "title": "Column Header",
+  "aria": "columnheader",
+  "what": "A column header is the title above a table column.",
+  "name": "Read from the header text.",
+  "note": "click() to sort \u2192 toHaveAttribute(\"aria-sort\"), toBeVisible()",
+  "examples": [
+   {
+    "title": "Simple Header",
+    "badge": "scope=\"col\"",
+    "html": "<table aria-label=\"Team\">\n  <tr><th scope=\"col\">Member</th><th scope=\"col\">Role</th></tr>\n  <tr><td>Divya</td><td>QA</td></tr>\n</table>",
+    "code": "await expect(page.getByRole('columnheader', { name: 'Member' })).toBeVisible();"
+   },
+   {
+    "title": "Sortable Header",
+    "badge": "aria-sort",
+    "html": "<table aria-label=\"Points\">\n  <thead><tr><th scope=\"col\" aria-sort=\"none\"><button type=\"button\" data-sort>Points</button></th></tr></thead>\n  <tbody><tr><td>40</td></tr><tr><td>10</td></tr><tr><td>30</td></tr></tbody>\n</table>",
+    "code": "const header = page.getByRole('columnheader', { name: 'Points' });\nawait header.getByRole('button').click();\nawait expect(header).toHaveAttribute('aria-sort', 'ascending');"
+   },
+   {
+    "title": "Grouped Header",
+    "badge": "colspan",
+    "html": "<table aria-label=\"Results\">\n  <tr><th scope=\"colgroup\" colspan=\"2\">Exam Marks</th></tr>\n  <tr><th scope=\"col\">Theory</th><th scope=\"col\">Practical</th></tr>\n  <tr><td>70</td><td>28</td></tr>\n</table>",
+    "code": "await expect(page.getByRole('columnheader', { name: 'Exam Marks' })).toHaveAttribute('colspan', '2');"
+   }
+  ]
+ },
+ "row-header": {
+  "title": "Row Header",
+  "aria": "rowheader",
+  "what": "A row header is the title at the start of a table row. Use scope=\"row\".",
+  "name": "Read from the header text.",
+  "note": "toHaveText(), toBeVisible()",
+  "examples": [
+   {
+    "title": "Product Rows",
+    "badge": "scope=\"row\"",
+    "html": "<table aria-label=\"Products\">\n  <tr><th scope=\"row\">Laptop</th><td>55000</td></tr>\n  <tr><th scope=\"row\">Mouse</th><td>600</td></tr>\n</table>",
+    "code": "await expect(page.getByRole('rowheader', { name: 'Laptop' })).toBeVisible();"
+   },
+   {
+    "title": "Employee Rows",
+    "badge": "scope=\"row\"",
+    "html": "<table aria-label=\"Employees\">\n  <tr><th scope=\"col\">Employee</th><th scope=\"col\">Team</th></tr>\n  <tr><th scope=\"row\">Sana</th><td>Platform</td></tr>\n</table>",
+    "code": "const row = page.getByRole('row', { name: 'Sana' });\nawait expect(row.getByRole('rowheader')).toHaveText('Sana');"
+   },
+   {
+    "title": "Month Rows",
+    "badge": "scope=\"row\"",
+    "html": "<table aria-label=\"Sales\">\n  <tr><th scope=\"row\">January</th><td>120</td></tr>\n  <tr><th scope=\"row\">February</th><td>150</td></tr>\n</table>",
+    "code": "await expect(page.getByRole('table', { name: 'Sales' }).getByRole('rowheader')).toHaveCount(2);"
+   }
+  ]
+ },
+ "separator": {
+  "title": "Separator",
+  "aria": "separator",
+  "what": "A separator is a thin line that divides content.",
+  "name": "Only from aria-label.",
+  "note": "No action needed \u2192 toBeVisible(), toHaveCount()",
+  "examples": [
+   {
+    "title": "Horizontal Rule",
+    "badge": "<hr>",
+    "html": "<p>Chapter one</p>\n<hr>\n<p>Chapter two</p>",
+    "code": "const example = page.getByRole('region', { name: 'Horizontal Rule', exact: true });\nawait expect(example.getByRole('separator')).toBeVisible();"
+   },
+   {
+    "title": "Labelled Separator",
+    "badge": "aria-label",
+    "html": "<p>Sign in with email</p>\n<div role=\"separator\" aria-label=\"Or\"></div>\n<p>Sign in with Google</p>",
+    "code": "await expect(page.getByRole('separator', { name: 'Or', exact: true })).toBeVisible();"
+   },
+   {
+    "title": "Vertical Separator",
+    "badge": "aria-orientation",
+    "html": "<div class=\"row\">\n  <span>Edit</span>\n  <div role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Divider\"></div>\n  <span>View</span>\n</div>",
+    "code": "await expect(page.getByRole('separator', { name: 'Divider' })).toHaveAttribute('aria-orientation', 'vertical');"
+   }
+  ]
+ },
+ "dialog": {
+  "title": "Dialog",
+  "aria": "dialog",
+  "what": "A dialog is a window that opens on top of the page.",
+  "name": "Read from aria-labelledby or aria-label.",
+  "note": "Scope actions inside it, press(\"Escape\") \u2192 toBeVisible(), toBeHidden()",
+  "examples": [
+   {
+    "title": "Modal Dialog",
+    "badge": "showModal()",
+    "html": "<button type=\"button\" data-modal=\"d1\">Open profile</button>\n<dialog id=\"d1\" aria-label=\"Profile\">\n  <p>Level 5 Explorer</p>\n  <button type=\"button\" data-close>Close</button>\n</dialog>",
+    "code": "await page.getByRole('button', { name: 'Open profile' }).click();\nconst dialog = page.getByRole('dialog', { name: 'Profile' });\nawait dialog.getByRole('button', { name: 'Close' }).click();\nawait expect(dialog).toBeHidden();"
+   },
+   {
+    "title": "Form Dialog",
+    "badge": "<form>",
+    "html": "<button type=\"button\" data-modal=\"d2\">Invite friend</button>\n<dialog id=\"d2\" aria-label=\"Invite\">\n  <form method=\"dialog\">\n    <label for=\"friend\">Friend email</label>\n    <input type=\"email\" id=\"friend\">\n    <input type=\"submit\" value=\"Send invite\">\n  </form>\n</dialog>",
+    "code": "await page.getByRole('button', { name: 'Invite friend' }).click();\nconst dialog = page.getByRole('dialog', { name: 'Invite' });\nawait dialog.getByRole('textbox', { name: 'Friend email' }).fill('pal@quest.dev');\nawait dialog.getByRole('button', { name: 'Send invite' }).click();\nawait expect(dialog).toBeHidden();"
+   },
+   {
+    "title": "Non-modal Dialog",
+    "badge": "show()",
+    "html": "<button type=\"button\" data-open=\"d3\">Show tip</button>\n<dialog id=\"d3\" aria-label=\"Tip\">\n  <p>Prefer role locators.</p>\n  <button type=\"button\" data-close>Got it</button>\n</dialog>",
+    "code": "await page.getByRole('button', { name: 'Show tip' }).click();\nawait expect(page.getByRole('dialog', { name: 'Tip' })).toContainText('Prefer role locators.');"
+   }
+  ]
+ },
+ "alert": {
+  "title": "Alert",
+  "aria": "alert",
+  "what": "An alert is an urgent message that is announced as soon as it appears.",
+  "name": "An alert gets no name from its text, so check it with toContainText().",
+  "note": "toBeVisible(), toContainText(), toBeHidden()",
+  "examples": [
+   {
+    "title": "Success Alert",
+    "badge": "role=\"alert\"",
+    "html": "<button type=\"button\" data-show=\"a1\">Save progress</button>\n<div role=\"alert\" id=\"a1\" hidden>Progress saved</div>",
+    "code": "const example = page.getByRole('region', { name: 'Success Alert', exact: true });\nawait example.getByRole('button', { name: 'Save progress' }).click();\nawait expect(example.getByRole('alert')).toContainText('Progress saved');"
+   },
+   {
+    "title": "Form Error",
+    "badge": "validation",
+    "html": "<form novalidate data-required=\"a2\">\n  <label for=\"nick\">Nickname</label>\n  <input type=\"text\" id=\"nick\">\n  <input type=\"submit\" value=\"Register\">\n  <div role=\"alert\" id=\"a2\" hidden>Nickname is required</div>\n</form>",
+    "code": "const example = page.getByRole('region', { name: 'Form Error', exact: true });\nawait example.getByRole('button', { name: 'Register' }).click();\nawait expect(example.getByRole('alert')).toHaveText('Nickname is required');"
+   },
+   {
+    "title": "Dismissible Alert",
+    "badge": "close button",
+    "html": "<div role=\"alert\">\n  Your trial ends soon\n  <button type=\"button\" data-dismiss>Dismiss</button>\n</div>",
+    "code": "const example = page.getByRole('region', { name: 'Dismissible Alert', exact: true });\nconst alert = example.getByRole('alert');\nawait alert.getByRole('button', { name: 'Dismiss' }).click();\nawait expect(alert).toBeHidden();"
+   }
+  ]
+ },
+ "alert-dialog": {
+  "title": "Alert Dialog",
+  "aria": "alertdialog",
+  "what": "An alert dialog is a pop-up that needs an answer before you continue. It is not the browser confirm() box.",
+  "name": "Read from aria-label or aria-labelledby.",
+  "note": "Click Confirm or Cancel \u2192 toBeVisible(), toBeHidden()",
+  "examples": [
+   {
+    "title": "Delete Confirmation",
+    "badge": "role=\"alertdialog\"",
+    "html": "<button type=\"button\" data-modal=\"ad1\">Delete account</button>\n<dialog id=\"ad1\" role=\"alertdialog\" aria-label=\"Confirm delete\">\n  <p>This cannot be undone.</p>\n  <button type=\"button\" data-close>Cancel</button>\n  <button type=\"button\" data-close data-say=\"ad1-out|Account deleted\">Delete</button>\n</dialog>\n<output id=\"ad1-out\"></output>",
+    "code": "await page.getByRole('button', { name: 'Delete account' }).click();\nconst dialog = page.getByRole('alertdialog', { name: 'Confirm delete' });\nawait dialog.getByRole('button', { name: 'Delete' }).click();\nawait expect(page.getByText('Account deleted', { exact: true })).toBeVisible();"
+   },
+   {
+    "title": "Unsaved Changes",
+    "badge": "role=\"alertdialog\"",
+    "html": "<button type=\"button\" data-modal=\"ad2\">Leave page</button>\n<dialog id=\"ad2\" role=\"alertdialog\" aria-label=\"Unsaved changes\">\n  <p>Discard your changes?</p>\n  <button type=\"button\" data-close>Cancel</button>\n  <button type=\"button\" data-close data-say=\"ad2-out|Changes discarded\">Discard</button>\n</dialog>\n<output id=\"ad2-out\"></output>",
+    "code": "await page.getByRole('button', { name: 'Leave page' }).click();\nconst dialog = page.getByRole('alertdialog', { name: 'Unsaved changes' });\nawait dialog.getByRole('button', { name: 'Discard' }).click();\nawait expect(page.getByText('Changes discarded', { exact: true })).toBeVisible();"
+   },
+   {
+    "title": "Logout Confirmation",
+    "badge": "role=\"alertdialog\"",
+    "html": "<button type=\"button\" data-modal=\"ad3\">Log out</button>\n<dialog id=\"ad3\" role=\"alertdialog\" aria-label=\"Confirm logout\">\n  <p>Do you want to sign out?</p>\n  <button type=\"button\" data-close>Cancel</button>\n  <button type=\"button\" data-close data-say=\"ad3-out|Signed out\">Yes, sign out</button>\n</dialog>\n<output id=\"ad3-out\"></output>",
+    "code": "await page.getByRole('button', { name: 'Log out' }).click();\nconst dialog = page.getByRole('alertdialog', { name: 'Confirm logout' });\nawait dialog.getByRole('button', { name: 'Yes, sign out' }).click();\nawait expect(page.getByText('Signed out', { exact: true })).toBeVisible();"
+   }
+  ]
+ },
+ "progressbar": {
+  "title": "Progressbar",
+  "aria": "progressbar",
+  "what": "A progressbar shows how far a task has got.",
+  "name": "Read from <label> or aria-label.",
+  "note": "toHaveAttribute(\"value\") or (\"aria-valuenow\")",
+  "examples": [
+   {
+    "title": "Upload Progress",
+    "badge": "<progress>",
+    "html": "<label for=\"up\">Upload</label>\n<progress id=\"up\" max=\"100\" value=\"40\"></progress>\n<button type=\"button\" data-step=\"up\">Upload more</button>",
+    "code": "const bar = page.getByRole('progressbar', { name: 'Upload' });\nawait page.getByRole('button', { name: 'Upload more' }).click();\nawait expect(bar).toHaveAttribute('value', '60');"
+   },
+   {
+    "title": "Loading",
+    "badge": "indeterminate",
+    "html": "<progress aria-label=\"Loading lessons\"></progress>",
+    "code": "const bar = page.getByRole('progressbar', { name: 'Loading lessons' });\nawait expect(bar).toBeVisible();\nawait expect(bar).not.toHaveAttribute('value');"
+   },
+   {
+    "title": "Step Progress",
+    "badge": "role=\"progressbar\"",
+    "html": "<div role=\"progressbar\" aria-label=\"Checkout step\" aria-valuemin=\"1\" aria-valuemax=\"4\" aria-valuenow=\"2\">Step 2 of 4</div>",
+    "code": "await expect(page.getByRole('progressbar', { name: 'Checkout step' })).toHaveAttribute('aria-valuenow', '2');"
+   }
+  ]
+ },
+ "meter": {
+  "title": "Meter",
+  "aria": "meter",
+  "what": "A meter is a gauge that shows a measurement inside a known range. It is not for task progress.",
+  "name": "Read from <label>.",
+  "note": "toHaveAttribute(\"value\"), toBeVisible()",
+  "examples": [
+   {
+    "title": "Storage",
+    "badge": "<meter>",
+    "html": "<label for=\"m1\">Storage used</label>\n<meter id=\"m1\" min=\"0\" max=\"1\" high=\"0.9\" value=\"0.7\">0.7</meter>",
+    "code": "await expect(page.getByRole('meter', { name: 'Storage used' })).toHaveAttribute('value', '0.7');"
+   },
+   {
+    "title": "Battery",
+    "badge": "<meter>",
+    "html": "<label for=\"m2\">Battery level</label>\n<meter id=\"m2\" min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"100\" value=\"25\">25</meter>",
+    "code": "await expect(page.getByRole('meter', { name: 'Battery level' })).toHaveAttribute('value', '25');"
+   },
+   {
+    "title": "Password Strength",
+    "badge": "<meter>",
+    "html": "<label for=\"m3\">Password strength</label>\n<meter id=\"m3\" min=\"0\" max=\"4\" low=\"2\" high=\"3\" optimum=\"4\" value=\"3\">3</meter>",
+    "code": "await expect(page.getByRole('meter', { name: 'Password strength' })).toHaveAttribute('value', '3');"
+   }
+  ]
+ },
+ "navigation": {
+  "title": "Navigation",
+  "aria": "navigation",
+  "what": "Navigation is a block of links that moves you around a site.",
+  "name": "Read from aria-label, which tells several <nav> blocks apart.",
+  "note": "Click links inside it \u2192 toHaveURL(), toBeVisible()",
+  "examples": [
+   {
+    "title": "Main Menu Bar",
+    "badge": "<nav>",
+    "html": "<nav aria-label=\"Main\">\n  <a href=\"#courses\">Courses</a>\n  <a href=\"#pricing\">Pricing</a>\n</nav>",
+    "code": "const nav = page.getByRole('navigation', { name: 'Main', exact: true });\nawait nav.getByRole('link', { name: 'Courses' }).click();\nawait expect(page).toHaveURL(/#courses$/);"
+   },
+   {
+    "title": "Breadcrumb",
+    "badge": "<nav> <ol>",
+    "html": "<nav aria-label=\"Lesson path\">\n  <ol class=\"crumbs\">\n    <li><a href=\"#tracks\">Tracks</a></li>\n    <li><a href=\"#js\" aria-current=\"page\">JavaScript</a></li>\n  </ol>\n</nav>",
+    "code": "const crumbs = page.getByRole('navigation', { name: 'Lesson path' });\nawait expect(crumbs.getByRole('link', { name: 'JavaScript' })).toHaveAttribute('aria-current', 'page');"
+   },
+   {
+    "title": "Pagination",
+    "badge": "aria-current",
+    "html": "<nav aria-label=\"Pagination\">\n  <a href=\"#p1\" aria-current=\"page\">1</a>\n  <a href=\"#p2\">2</a>\n  <a href=\"#p3\">3</a>\n</nav>",
+    "code": "const pages = page.getByRole('navigation', { name: 'Pagination' });\nawait pages.getByRole('link', { name: '2' }).click();\nawait expect(pages.getByRole('link', { name: '2' })).toHaveAttribute('aria-current', 'page');"
+   }
+  ]
+ },
+ "menu": {
+  "title": "Menu",
+  "aria": "menu",
+  "what": "A menu is a pop-up list of commands. The HTML <menu> tag is only a list, so use role=\"menu\".",
+  "name": "Read from aria-label.",
+  "note": "click() the trigger, click({ button: \"right\" }) \u2192 toBeVisible(), toBeHidden()",
+  "examples": [
+   {
+    "title": "Actions Menu",
+    "badge": "role=\"menu\"",
+    "html": "<button type=\"button\" data-menu=\"mn1\" aria-haspopup=\"menu\">Actions</button>\n<ul role=\"menu\" id=\"mn1\" aria-label=\"Actions\" hidden>\n  <li role=\"menuitem\" tabindex=\"0\">Rename</li>\n  <li role=\"menuitem\" tabindex=\"0\">Duplicate</li>\n  <li role=\"menuitem\" tabindex=\"0\">Archive</li>\n</ul>",
+    "code": "await page.getByRole('button', { name: 'Actions', exact: true }).click();\nconst menu = page.getByRole('menu', { name: 'Actions' });\nawait expect(menu.getByRole('menuitem')).toHaveCount(3);\nawait menu.getByRole('menuitem', { name: 'Rename' }).click();\nawait expect(menu).toBeHidden();"
+   },
+   {
+    "title": "Profile Menu",
+    "badge": "dropdown",
+    "html": "<button type=\"button\" data-menu=\"mn2\" aria-haspopup=\"menu\">My account</button>\n<ul role=\"menu\" id=\"mn2\" aria-label=\"Account\" hidden>\n  <li role=\"menuitem\" tabindex=\"0\">View profile</li>\n  <li role=\"menuitem\" tabindex=\"0\">Sign out</li>\n</ul>",
+    "code": "await page.getByRole('button', { name: 'My account', exact: true }).click();\nconst menu = page.getByRole('menu', { name: 'Account' });\nawait expect(menu.getByRole('menuitem')).toHaveCount(2);\nawait menu.getByRole('menuitem', { name: 'View profile' }).click();\nawait expect(menu).toBeHidden();"
+   },
+   {
+    "title": "Right-click Menu",
+    "badge": "contextmenu",
+    "html": "<div class=\"zone\" data-context=\"mn3\">Right-click here</div>\n<ul role=\"menu\" id=\"mn3\" aria-label=\"File options\" hidden>\n  <li role=\"menuitem\" tabindex=\"0\">Copy</li>\n  <li role=\"menuitem\" tabindex=\"0\">Paste</li>\n</ul>",
+    "code": "await page.getByText('Right-click here', { exact: true }).click({ button: 'right' });\nconst menu = page.getByRole('menu', { name: 'File options' });\nawait expect(menu.getByRole('menuitem')).toHaveCount(2);\nawait menu.getByRole('menuitem', { name: 'Copy' }).click();\nawait expect(menu).toBeHidden();"
+   }
+  ]
+ },
+ "menu-item": {
+  "title": "Menu Item",
+  "aria": "menuitem",
+  "what": "A menu item is one command inside a menu.",
+  "name": "Read from the item text or aria-label.",
+  "note": "click(), hover() \u2192 toBeVisible(), toBeDisabled()",
+  "examples": [
+   {
+    "title": "Action Item",
+    "badge": "role=\"menuitem\"",
+    "html": "<ul role=\"menu\" aria-label=\"Editor\">\n  <li role=\"menuitem\" tabindex=\"0\" data-say=\"mi-out|Saved file\">Save</li>\n  <li role=\"menuitem\" tabindex=\"0\">Print</li>\n</ul>\n<output id=\"mi-out\"></output>",
+    "code": "await page.getByRole('menuitem', { name: 'Save' }).click();\nawait expect(page.getByText('Saved file', { exact: true })).toBeVisible();"
+   },
+   {
+    "title": "Disabled Item",
+    "badge": "aria-disabled",
+    "html": "<ul role=\"menu\" aria-label=\"Clipboard\">\n  <li role=\"menuitem\" tabindex=\"0\">Cut</li>\n  <li role=\"menuitem\" aria-disabled=\"true\">Paste special</li>\n</ul>",
+    "code": "await expect(page.getByRole('menuitem', { name: 'Paste special' })).toBeDisabled();"
+   },
+   {
+    "title": "Item with Submenu",
+    "badge": "aria-haspopup",
+    "html": "<ul role=\"menu\" aria-label=\"Share\">\n  <li role=\"none\">\n    <button type=\"button\" role=\"menuitem\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-menu=\"sub1\">Export</button>\n    <ul role=\"menu\" id=\"sub1\" aria-label=\"Export formats\" hidden>\n      <li role=\"menuitem\" tabindex=\"0\">PDF</li>\n      <li role=\"menuitem\" tabindex=\"0\">CSV</li>\n    </ul>\n  </li>\n</ul>",
+    "code": "const exportItem = page.getByRole('menuitem', { name: 'Export' });\nawait exportItem.click();\nawait expect(exportItem).toHaveAttribute('aria-expanded', 'true');\nawait expect(page.getByRole('menuitem', { name: 'CSV' })).toBeVisible();"
+   }
+  ]
+ },
+ "tab": {
+  "title": "Tab",
+  "aria": "tab",
+  "what": "A tab is a clickable label that switches which panel is shown.",
+  "name": "Read from the tab text.",
+  "note": "click() \u2192 toHaveAttribute(\"aria-selected\", \"true\")",
+  "examples": [
+   {
+    "title": "Profile Tabs",
+    "badge": "role=\"tab\"",
+    "html": "<div role=\"tablist\" aria-label=\"Profile sections\">\n  <button type=\"button\" role=\"tab\" id=\"tb1t0\" aria-selected=\"true\" aria-controls=\"tb1p0\">Profile</button>\n  <button type=\"button\" role=\"tab\" id=\"tb1t1\" aria-selected=\"false\" aria-controls=\"tb1p1\">Badges</button>\n</div>\n<div role=\"tabpanel\" id=\"tb1p0\" aria-labelledby=\"tb1t0\">Your details</div>\n<div role=\"tabpanel\" id=\"tb1p1\" aria-labelledby=\"tb1t1\" hidden>Your badges</div>",
+    "code": "const tab = page.getByRole('tab', { name: 'Badges' });\nawait tab.click();\nawait expect(tab).toHaveAttribute('aria-selected', 'true');"
+   },
+   {
+    "title": "Settings Tabs",
+    "badge": "selected",
+    "html": "<div role=\"tablist\" aria-label=\"Settings sections\">\n  <button type=\"button\" role=\"tab\" id=\"tb2t0\" aria-selected=\"true\" aria-controls=\"tb2p0\">General</button>\n  <button type=\"button\" role=\"tab\" id=\"tb2t1\" aria-selected=\"false\" aria-controls=\"tb2p1\">Security</button>\n</div>\n<div role=\"tabpanel\" id=\"tb2p0\" aria-labelledby=\"tb2t0\">Language and theme</div>\n<div role=\"tabpanel\" id=\"tb2p1\" aria-labelledby=\"tb2t1\" hidden>Password and login</div>",
+    "code": "await expect(page.getByRole('tab', { name: 'General', selected: true })).toBeVisible();\nawait page.getByRole('tab', { name: 'Security' }).click();"
+   },
+   {
+    "title": "Disabled Tab",
+    "badge": "disabled",
+    "html": "<div role=\"tablist\" aria-label=\"Plans\">\n  <button type=\"button\" role=\"tab\" aria-selected=\"true\">Starter</button>\n  <button type=\"button\" role=\"tab\" aria-selected=\"false\" disabled>Enterprise</button>\n</div>",
+    "code": "await expect(page.getByRole('tab', { name: 'Enterprise' })).toBeDisabled();"
+   }
+  ]
+ },
+ "tablist": {
+  "title": "Tablist",
+  "aria": "tablist",
+  "what": "A tablist is the group that holds a set of tabs.",
+  "name": "Read from aria-label.",
+  "note": "toContainText(), count the tabs inside",
+  "examples": [
+   {
+    "title": "Horizontal Tablist",
+    "badge": "role=\"tablist\"",
+    "html": "<div role=\"tablist\" aria-label=\"Course views\">\n  <button type=\"button\" role=\"tab\" id=\"tl1t0\" aria-selected=\"true\" aria-controls=\"tl1p0\">Lessons</button>\n  <button type=\"button\" role=\"tab\" id=\"tl1t1\" aria-selected=\"false\" aria-controls=\"tl1p1\">Practice</button>\n  <button type=\"button\" role=\"tab\" id=\"tl1t2\" aria-selected=\"false\" aria-controls=\"tl1p2\">Quiz</button>\n</div>\n<div role=\"tabpanel\" id=\"tl1p0\" aria-labelledby=\"tl1t0\">Lesson list</div>\n<div role=\"tabpanel\" id=\"tl1p1\" aria-labelledby=\"tl1t1\" hidden>Practice area</div>\n<div role=\"tabpanel\" id=\"tl1p2\" aria-labelledby=\"tl1t2\" hidden>Quiz area</div>",
+    "code": "const list = page.getByRole('tablist', { name: 'Course views' });\nawait expect(list.getByRole('tab')).toHaveCount(3);"
+   },
+   {
+    "title": "Vertical Tablist",
+    "badge": "aria-orientation",
+    "html": "<div role=\"tablist\" aria-label=\"Account menu\" aria-orientation=\"vertical\" class=\"vertical\">\n  <button type=\"button\" role=\"tab\" id=\"tl2t0\" aria-selected=\"true\" aria-controls=\"tl2p0\">Details</button>\n  <button type=\"button\" role=\"tab\" id=\"tl2t1\" aria-selected=\"false\" aria-controls=\"tl2p1\">Billing</button>\n</div>\n<div role=\"tabpanel\" id=\"tl2p0\" aria-labelledby=\"tl2t0\">Name and email</div>\n<div role=\"tabpanel\" id=\"tl2p1\" aria-labelledby=\"tl2t1\" hidden>Cards and invoices</div>",
+    "code": "const list = page.getByRole('tablist', { name: 'Account menu' });\nawait expect(list).toHaveAttribute('aria-orientation', 'vertical');\nawait list.getByRole('tab', { name: 'Billing' }).click();"
+   },
+   {
+    "title": "Pill Tablist",
+    "badge": "styled",
+    "html": "<div role=\"tablist\" aria-label=\"Time range\" class=\"pills\">\n  <button type=\"button\" role=\"tab\" id=\"tl3t0\" aria-selected=\"true\" aria-controls=\"tl3p0\">Day</button>\n  <button type=\"button\" role=\"tab\" id=\"tl3t1\" aria-selected=\"false\" aria-controls=\"tl3p1\">Week</button>\n</div>\n<div role=\"tabpanel\" id=\"tl3p0\" aria-labelledby=\"tl3t0\">Today</div>\n<div role=\"tabpanel\" id=\"tl3p1\" aria-labelledby=\"tl3t1\" hidden>This week</div>",
+    "code": "await expect(page.getByRole('tablist', { name: 'Time range' })).toContainText('Week');"
+   }
+  ]
+ },
+ "tabpanel": {
+  "title": "Tabpanel",
+  "aria": "tabpanel",
+  "what": "A tabpanel is the content area that belongs to the selected tab. Hidden panels are not found.",
+  "name": "Read from its tab through aria-labelledby.",
+  "note": "Open its tab \u2192 toBeVisible(), toContainText()",
+  "examples": [
+   {
+    "title": "Text Panel",
+    "badge": "role=\"tabpanel\"",
+    "html": "<div role=\"tablist\" aria-label=\"Info\">\n  <button type=\"button\" role=\"tab\" id=\"tp1t0\" aria-selected=\"true\" aria-controls=\"tp1p0\">Overview</button>\n  <button type=\"button\" role=\"tab\" id=\"tp1t1\" aria-selected=\"false\" aria-controls=\"tp1p1\">Rules</button>\n</div>\n<div role=\"tabpanel\" id=\"tp1p0\" aria-labelledby=\"tp1t0\">Welcome to the quest</div>\n<div role=\"tabpanel\" id=\"tp1p1\" aria-labelledby=\"tp1t1\" hidden>No cheating</div>",
+    "code": "await page.getByRole('tab', { name: 'Rules' }).click();\nawait expect(page.getByRole('tabpanel', { name: 'Rules' })).toHaveText('No cheating');"
+   },
+   {
+    "title": "Form Panel",
+    "badge": "<input>",
+    "html": "<div role=\"tablist\" aria-label=\"Access\">\n  <button type=\"button\" role=\"tab\" id=\"tp2t0\" aria-selected=\"true\" aria-controls=\"tp2p0\">Login</button>\n  <button type=\"button\" role=\"tab\" id=\"tp2t1\" aria-selected=\"false\" aria-controls=\"tp2p1\">Help</button>\n</div>\n<div role=\"tabpanel\" id=\"tp2p0\" aria-labelledby=\"tp2t0\"><label for=\"pu\">User ID</label> <input type=\"text\" id=\"pu\"></div>\n<div role=\"tabpanel\" id=\"tp2p1\" aria-labelledby=\"tp2t1\" hidden>Contact support</div>",
+    "code": "const panel = page.getByRole('tabpanel', { name: 'Login' });\nawait panel.getByRole('textbox', { name: 'User ID' }).fill('hero01');"
+   },
+   {
+    "title": "Table Panel",
+    "badge": "<table>",
+    "html": "<div role=\"tablist\" aria-label=\"Reports\">\n  <button type=\"button\" role=\"tab\" id=\"tp3t0\" aria-selected=\"true\" aria-controls=\"tp3p0\">Scores</button>\n  <button type=\"button\" role=\"tab\" id=\"tp3t1\" aria-selected=\"false\" aria-controls=\"tp3p1\">Notes</button>\n</div>\n<div role=\"tabpanel\" id=\"tp3p0\" aria-labelledby=\"tp3t0\"><table aria-label=\"Score list\"><tr><th>Name</th><th>XP</th></tr><tr><td>Arun</td><td>300</td></tr></table></div>\n<div role=\"tabpanel\" id=\"tp3p1\" aria-labelledby=\"tp3t1\" hidden>No notes yet</div>",
+    "code": "const panel = page.getByRole('tabpanel', { name: 'Scores' });\nawait expect(panel.getByRole('cell', { name: 'Arun' })).toBeVisible();"
+   }
+  ]
+ },
+ "toolbar": {
+  "title": "Toolbar",
+  "aria": "toolbar",
+  "what": "A toolbar is a strip that groups related controls.",
+  "name": "Read from aria-label.",
+  "note": "Click buttons inside \u2192 toHaveAttribute(\"aria-pressed\"), toBeVisible()",
+  "examples": [
+   {
+    "title": "Text Formatting",
+    "badge": "aria-pressed",
+    "html": "<div role=\"toolbar\" aria-label=\"Formatting\">\n  <button type=\"button\" aria-pressed=\"false\">Bold</button>\n  <button type=\"button\" aria-pressed=\"false\">Italic</button>\n</div>",
+    "code": "const bold = page.getByRole('toolbar', { name: 'Formatting' }).getByRole('button', { name: 'Bold' });\nawait bold.click();\nawait expect(bold).toHaveAttribute('aria-pressed', 'true');"
+   },
+   {
+    "title": "File Actions",
+    "badge": "role=\"toolbar\"",
+    "html": "<div role=\"toolbar\" aria-label=\"File actions\">\n  <button type=\"button\" data-say=\"tb-out|New file created\">New</button>\n  <button type=\"button\">Open</button>\n  <button type=\"button\">Save</button>\n</div>\n<output id=\"tb-out\"></output>",
+    "code": "const bar = page.getByRole('toolbar', { name: 'File actions' });\nawait expect(bar.getByRole('button')).toHaveCount(3);\nawait bar.getByRole('button', { name: 'New' }).click();"
+   },
+   {
+    "title": "Vertical Toolbar",
+    "badge": "aria-orientation",
+    "html": "<div role=\"toolbar\" aria-label=\"Drawing\" aria-orientation=\"vertical\" class=\"vertical\">\n  <button type=\"button\">Pen</button>\n  <button type=\"button\">Eraser</button>\n</div>",
+    "code": "await expect(page.getByRole('toolbar', { name: 'Drawing' })).toHaveAttribute('aria-orientation', 'vertical');"
+   }
+  ]
+ },
+ "tree": {
+  "title": "Tree",
+  "aria": "tree",
+  "what": "A tree is a list with branches that open and close, like folders.",
+  "name": "Read from aria-label.",
+  "note": "Scope inside it \u2192 toBeVisible(), toContainText()",
+  "examples": [
+   {
+    "title": "File Tree",
+    "badge": "role=\"tree\"",
+    "html": "<ul role=\"tree\" aria-label=\"Project files\">\n  <li role=\"treeitem\" tabindex=\"0\" aria-label=\"tests\" aria-expanded=\"true\">\n    <span>tests</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\">login.spec.ts</li>\n      <li role=\"treeitem\" tabindex=\"0\">cart.spec.ts</li>\n    </ul>\n  </li>\n  <li role=\"treeitem\" tabindex=\"0\">package.json</li>\n</ul>",
+    "code": "const tree = page.getByRole('tree', { name: 'Project files' });\nawait expect(tree).toContainText('login.spec.ts');"
+   },
+   {
+    "title": "Category Tree",
+    "badge": "collapsed",
+    "html": "<ul role=\"tree\" aria-label=\"Categories\">\n  <li role=\"treeitem\" tabindex=\"0\" aria-label=\"Electronics\" aria-expanded=\"false\">\n    <span>Electronics</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\">Phones</li>\n    </ul>\n  </li>\n  <li role=\"treeitem\" tabindex=\"0\" aria-label=\"Books\" aria-expanded=\"false\">\n    <span>Books</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\">Fiction</li>\n    </ul>\n  </li>\n</ul>",
+    "code": "const tree = page.getByRole('tree', { name: 'Categories' });\nawait tree.getByText('Books').click();\nawait expect(tree.getByRole('treeitem', { name: 'Fiction' })).toBeVisible();"
+   },
+   {
+    "title": "Team Tree",
+    "badge": "nested",
+    "html": "<ul role=\"tree\" aria-label=\"Organisation\">\n  <li role=\"treeitem\" tabindex=\"0\" aria-label=\"Manager\" aria-expanded=\"true\">\n    <span>Manager</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\" aria-label=\"Team Lead\" aria-expanded=\"true\">\n    <span>Team Lead</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\">Tester</li>\n    </ul>\n  </li>\n    </ul>\n  </li>\n</ul>",
+    "code": "await expect(page.getByRole('tree', { name: 'Organisation' }).getByRole('treeitem')).toHaveCount(3);"
+   }
+  ]
+ },
+ "tree-item": {
+  "title": "Tree Item",
+  "aria": "treeitem",
+  "what": "A tree item is one branch or leaf inside a tree.",
+  "name": "Read from the item text or aria-label.",
+  "note": "click(), press(\"ArrowRight\") \u2192 toHaveAttribute(\"aria-expanded\") or (\"aria-selected\")",
+  "examples": [
+   {
+    "title": "Expandable Item",
+    "badge": "aria-expanded",
+    "html": "<ul role=\"tree\" aria-label=\"Docs\">\n  <li role=\"treeitem\" tabindex=\"0\" aria-label=\"Guides\" aria-expanded=\"false\">\n    <span>Guides</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\">Install</li>\n    </ul>\n  </li>\n</ul>",
+    "code": "const item = page.getByRole('treeitem', { name: 'Guides' });\nawait item.press('ArrowRight');\nawait expect(item).toHaveAttribute('aria-expanded', 'true');"
+   },
+   {
+    "title": "Selectable Item",
+    "badge": "aria-selected",
+    "html": "<ul role=\"tree\" aria-label=\"Folders\">\n  <li role=\"treeitem\" tabindex=\"0\" aria-selected=\"false\">Inbox</li>\n  <li role=\"treeitem\" tabindex=\"0\" aria-selected=\"false\">Archive</li>\n</ul>",
+    "code": "const item = page.getByRole('treeitem', { name: 'Archive' });\nawait item.click();\nawait expect(item).toHaveAttribute('aria-selected', 'true');"
+   },
+   {
+    "title": "Nested Item",
+    "badge": "level",
+    "html": "<ul role=\"tree\" aria-label=\"World\">\n  <li role=\"treeitem\" tabindex=\"0\" aria-label=\"Asia\" aria-expanded=\"true\">\n    <span>Asia</span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" tabindex=\"0\" aria-label=\"India\" aria-expanded=\"true\">\n    <span>India</span>\n    <ul role=\"group\">\n      <li aria-level=\"3\" role=\"treeitem\" tabindex=\"0\">Chennai</li>\n    </ul>\n  </li>\n    </ul>\n  </li>\n</ul>",
+    "code": "await expect(page.getByRole('treeitem', { name: 'Chennai', level: 3 })).toBeVisible();"
+   }
+  ]
+ }
+}
