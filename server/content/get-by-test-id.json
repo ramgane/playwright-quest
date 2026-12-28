@@ -1,0 +1,38 @@
+{
+ "data-testid": {
+  "title": "data-testid",
+  "category": "Default Attribute",
+  "summary": "The attribute Playwright reads out of the box.",
+  "locator": "page.getByTestId('login-button')",
+  "what": "A test id is an attribute added only for automation. It stays the same when wording or styling changes.",
+  "name": "The value of the data-testid attribute.",
+  "note": "click() → toBeEnabled(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#0F172A\"></rect><path d=\"M8 9l-3 3 3 3M16 9l3 3-3 3\" stroke=\"#16A34A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "data-testid",
+    "badge": "data-testid",
+    "html": "<button type=\"button\" data-testid=\"login-button\">Login</button>",
+    "code": "const login = page.getByTestId('login-button');\nawait expect(login).toHaveText('Login');\nawait login.click();"
+   }
+  ]
+ },
+ "custom-attribute": {
+  "title": "Custom Attribute",
+  "category": "Configured Attribute",
+  "summary": "Point getByTestId() at another attribute.",
+  "locator": "page.getByTestId('login-button')",
+  "what": "Some teams use a different name, such as data-test. Set testIdAttribute in the Playwright config and getByTestId() reads that instead.",
+  "name": "The value of the attribute named by testIdAttribute.",
+  "note": "click() → toBeEnabled(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#7C3AED\"></rect><circle cx=\"8\" cy=\"12\" r=\"2.4\" fill=\"#FFFFFF\"></circle><path d=\"M13 10h5M13 14h3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Custom Attribute",
+    "badge": "data-test",
+    "html": "<button type=\"button\" data-test=\"login-button\">Login</button>",
+    "code": "// playwright.config.ts\n// use: { testIdAttribute: 'data-test' }\n\nconst login = page.getByTestId('login-button');\nawait expect(login).toHaveText('Login');\nawait login.click();"
+   }
+  ]
+ }
+}

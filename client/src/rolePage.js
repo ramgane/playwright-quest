@@ -1,20 +1,14 @@
-// Builds one "get by role" practice page. Header and footer come from the practice hub.
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// data-* attributes only drive the demo, so they are left out of the HTML shown to learners
-const shown = (html) => esc(html.replace(/\sdata-[\w-]+(="[^"]*")?/g, ''));
+// Builds one "get by ..." practice page. Header and footer come from the practice hub.
+// `method` is set for the pages other than GetByRole.
+import { closed } from './shadow';
+import { esc, shell, definition, ARROW } from './detail';
+// data-* attributes only drive the demo, so they are left out of the HTML shown to learners.
+// data-testid and data-test stay, because they are what the test id pages teach.
+const shown = (html) => esc(html.replace(/\sdata-(?!testid=|test=)[\w-]+(="[^"]*")?/g, ''));
 const paint = (code) => esc(code).replace(/'[^'\n]*'|\b(await|const)\b|\.(getBy\w+)/g, (m, kw, fn) =>
   kw ? `<b class="kw">${m}</b>` : fn ? `.<b class="fn">${fn}</b>` : `<b class="str">${m}</b>`);
 
-const card = (ex, role, i) => `
-<article id="example-${i + 1}" class="scroll-mt-24 rounded-xl bg-surface-container-lowest border border-outline-variant p-5 shadow-sm">
-  <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
-    <div class="flex items-center gap-2 flex-wrap">
-      <span class="font-title text-title-md">${esc(ex.title)}</span>
-      <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-mono text-mono-sm">${esc(ex.badge)}</span>
-    </div>
-    <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm">role="${ex.role || role.aria}"</span>
-  </div>
-  <section class="demo" aria-label="${esc(ex.title)}">${ex.html}</section>
+const codeBox = (ex, i) => `
   <div class="code-box">
     <div class="code-head">
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>example-${i + 1}.spec.ts</span>
@@ -23,65 +17,74 @@ const card = (ex, role, i) => `
     </div>
     <pre class="html">&lt;!-- HTML --&gt;\n${shown(ex.html)}</pre>
     <pre>${paint(ex.code)}</pre>
+  </div>`;
+
+// On the newer pages the code box sits in a closed shadow root: it repeats the demo's texts,
+// which would otherwise give getByText() and friends a second match.
+const card = (ex, role, i, method) => `
+<article id="example-${i + 1}" class="dl-card">
+  <div class="ex-head">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-title text-title-md">${esc(ex.title)}</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-mono text-mono-sm">${esc(ex.badge)}</span>
+    </div>
+    <span class="ex-role px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm">${method ? `${method.fn}()` : `role="${ex.role || role.aria}"`}</span>
+  </div>
+  <div class="ex-body">
+    <section class="demo"${method ? '' : ` aria-label="${esc(ex.title)}"`}>${ex.html}</section>
+    <div class="ex-side">${method ? '<div class="code-host"></div>' : codeBox(ex, i)}</div>
   </div>
 </article>`;
 
-const panel = 'rounded-xl bg-surface-container-lowest border border-outline-variant p-5 shadow-sm';
-const head = (icon, text) => `<h2 class="flex items-center gap-2 font-title text-title-md mb-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">${icon}</span>${esc(text)}</h2>`;
+export function mountCode(root, entry) {
+  root.querySelectorAll('.code-host').forEach((host, i) => closed(host, codeBox(entry.examples[i], i)));
+}
 
-// One row per type; choosing it jumps to that example
-const types = (role) => role.examples.map((ex, i) => `
-<a class="type-row" href="#example-${i + 1}">
-  <span class="num" aria-hidden="true">${i + 1}</span>
-  <span class="name">${esc(ex.title)}<small>${esc(ex.badge)}</small></span>
-  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-</a>`).join('');
+const pick = (href, name, hint, current) => `
+<a class="pick" href="${href}"${current ? ' aria-current="true"' : ''}><span><b>${esc(name)}</b><small>${esc(hint)}</small></span>${ARROW}</a>`;
 
-// A note reads "actions → assertions"; commas inside brackets do not split
-const chips = (label, kind, text) => `
-<p class="chip-label">${label}</p>
-<div class="chips ${kind}">${text.split(/, (?![^()]*\))/).map((t) => `<code>${esc(t)}</code>`).join('')}</div>`;
+// The list shows one example at a time, starting with the first
+export function mountPicks(root) {
+  const picks = [...root.querySelectorAll('.pick[href^="#"]')];
+  if (!picks.length) return;
+  const cards = root.querySelector('.cards');
+  const show = (href) => {
+    [...cards.children].forEach((card) => { card.hidden = `#${card.id}` !== href; });
+    picks.forEach((p) => p.toggleAttribute('aria-current', p.getAttribute('href') === href));
+  };
+  // The address is left alone, so URL assertions stay clean
+  picks.forEach((p) => p.addEventListener('click', (e) => { e.preventDefault(); show(p.getAttribute('href')); }));
+  show(picks.some((p) => p.getAttribute('href') === location.hash) ? location.hash : picks[0].getAttribute('href'));
+}
 
-export function rolePage(hub, slug, role) {
+export function rolePage(hub, slug, role, method, entries) {
   const doc = new DOMParser().parseFromString(hub.html, 'text/html');
-  const icon = doc.querySelector(`.role-card[data-name="${role.title}"] svg[width="24"]`)?.outerHTML || '';
+  const icon = role.icon || doc.querySelector(`.role-card[data-name="${role.title}"] svg[width="24"]`)?.outerHTML || '';
+  const home = method ? `/practice-ui/${method.slug}` : '/practice-ui';
+  const label = method ? method.name : 'GetByRole';
+  const heading = method ? `${label} Pages` : role.typesTitle || `Types of ${role.title}`;
+  // The newer pages have one example each, so their list links to the other pages of the method
+  const list = method
+    ? Object.entries(entries).map(([id, e]) => pick(`/practice/ui-testing/${method.slug}/${id}`, e.title, e.examples[0].badge, id === slug)).join('')
+    : role.examples.map((ex, i) => pick(`#example-${i + 1}`, ex.title, ex.badge, i === 0)).join('');
   const main = doc.querySelector('main');
-  // Some roles have nothing to act on, so their note is assertions only
-  const parts = role.note.split(' → ');
-  const [actions, asserts] = parts.length > 1 ? parts : ['', parts[0]];
   main.className = 'flex-1';
-  main.innerHTML = `
-<div class="max-w-7xl mx-auto px-gutter-lg py-8 flex flex-col gap-6">
-  <div class="flex items-center justify-between flex-wrap gap-2 font-label text-label-md">
-    <p class="flex items-center gap-2"><a href="/">Home</a> › <a href="/practice-ui">Practice UI</a> › <span class="text-primary">${role.title}</span></p>
-    <a class="text-primary" href="/practice-ui">← All GetByRole Elements</a>
-  </div>
-  <div class="role-title rounded-xl bg-surface-container-low border border-outline-variant p-5 flex items-center gap-4 flex-wrap">
-    ${icon}<h1 class="font-headline text-headline-lg">${role.title}</h1>
-    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-primary font-mono text-mono-sm">role="${role.aria}"</span>
-    <span class="ml-auto px-3 py-1 rounded-full bg-surface-variant font-mono text-mono-sm">getByRole('${role.aria}')</span>
-  </div>
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-7 flex flex-col gap-4 min-w-0">${role.examples.map((ex, i) => card(ex, role, i)).join('')}</div>
-    <aside class="lg:col-span-5 flex flex-col gap-4">
-      <div class="rounded-xl bg-surface-container-low border border-outline-variant p-5">
-        <div class="stage"><span class="stage-hint">Drag to rotate</span></div>
-        <h2 class="font-title text-title-lg mt-4 mb-1">What is ${/^[AEIOU]/.test(role.title) ? 'an' : 'a'} ${role.title}?</h2>
-        <p class="font-body text-body-md text-on-surface-variant">${esc(role.what)}</p>
-      </div>
-      <div class="${panel}">
-        ${head('category', role.typesTitle || `Types of ${role.title}`)}
-        ${types(role)}
-      </div>
-      <div class="${panel}">
-        ${head('edit_note', 'Testing Notes')}
-        ${actions ? chips('Actions', 'act', actions) : ''}
-        ${chips('Assertions', 'assert', asserts)}
-        <p class="name-tip"><b>Accessible name:</b> ${esc(role.name)}</p>
-      </div>
-    </aside>
-  </div>
-</div>`;
+  main.innerHTML = shell({
+    crumbs: [['Home', '/'], ['Practice UI', '/practice-ui'], ...(method ? [[label, home]] : [])],
+    back: [`All ${label} ${method ? 'Pages' : 'Elements'}`, home],
+    icon,
+    title: role.title,
+    list: `<div class="dl-card picks"><h2>${esc(heading)}</h2>${list}</div>`,
+    main: `<div class="cards">${role.examples.map((ex, i) => card(ex, role, i, method)).join('')}</div>`,
+    about: definition({
+      heading: method ? `About ${role.title}` : `What is ${/^[AEIOU]/.test(role.title) ? 'an' : 'a'} ${role.title}?`,
+      what: role.what,
+      locator: method ? `${method.fn}()` : `getByRole('${role.aria}')`,
+      readsLabel: method ? 'What it reads' : 'Accessible name',
+      reads: role.name,
+      note: role.note,
+    }),
+  });
   // Icons in the header and footer keep working; the sidebar and hub cards are gone with <main>
   return { ...hub, html: doc.body.innerHTML };
 }

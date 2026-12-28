@@ -1,0 +1,285 @@
+{
+ "basics": {
+  "title": "CSS Basics",
+  "what": "Select by tag name, id and class.",
+  "category": "Selecting",
+  "summary": "Tag, id and class selectors.",
+  "locator": "page.locator('#name')",
+  "badge": "#id .class",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#0284C7\"></rect><path d=\"M10 8l-1 8M15 8l-1 8M8 10.5h9M7 13.5h9\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Tag",
+    "selector": "input",
+    "note": "A bare tag name matches every element of that kind.",
+    "menu": "By tag"
+   },
+   {
+    "title": "Any element",
+    "selector": "form > *",
+    "note": "* stands for any tag.",
+    "menu": "By tag"
+   },
+   {
+    "title": "ID",
+    "selector": "#name",
+    "note": "# followed by a value matches the element with that id. An id should appear only once on a page.",
+    "menu": "By id"
+   },
+   {
+    "title": "Tag and id",
+    "selector": "input#name",
+    "note": "A tag and an id written together must both be true.",
+    "menu": "By id"
+   },
+   {
+    "title": "Class",
+    "selector": ".form-control",
+    "note": "A dot followed by a name matches every element that carries that class.",
+    "menu": "By class"
+   },
+   {
+    "title": "Tag and class",
+    "selector": "input.form-control",
+    "note": "Writing the tag and the class together requires both, so other elements with the class are left out.",
+    "menu": "By class"
+   },
+   {
+    "title": "Button and class",
+    "selector": "button.login-button",
+    "note": "A button that also has the class login-button.",
+    "menu": "By class"
+   }
+  ]
+ },
+ "attributes": {
+  "title": "CSS Attributes",
+  "what": "Match on attribute names and values, in full or in part.",
+  "category": "Selecting",
+  "summary": "Equals, starts with, ends with and contains.",
+  "locator": "page.locator('input[id^=\"app-\"]')",
+  "badge": "[attr]",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#16A34A\"></rect><path d=\"M9 7H7v10h2M15 7h2v10h-2\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#FFFFFF\"></circle></svg>",
+  "examples": [
+   {
+    "title": "Attribute present",
+    "selector": "input[placeholder]",
+    "note": "Square brackets with only a name match any element that has the attribute, whatever its value.",
+    "menu": "By value"
+   },
+   {
+    "title": "Attribute equals",
+    "selector": "input[name=\"username\"]",
+    "note": "= requires the whole value to be the same.",
+    "menu": "By value"
+   },
+   {
+    "title": "Ignore case",
+    "selector": "input[name=\"USERNAME\" i]",
+    "note": "An i before the closing bracket ignores capital letters.",
+    "menu": "By value"
+   },
+   {
+    "title": "Starts with",
+    "selector": "input[id^=\"app-\"]",
+    "note": "^= matches values that begin with the given text.",
+    "menu": "By part of value"
+   },
+   {
+    "title": "Ends with",
+    "selector": "input[id$=\"-email\"]",
+    "note": "$= matches values that end with the given text.",
+    "menu": "By part of value"
+   },
+   {
+    "title": "Contains",
+    "selector": "input[id*=\"user\"]",
+    "note": "*= matches values that contain the text anywhere.",
+    "menu": "By part of value"
+   },
+   {
+    "title": "Whole word",
+    "selector": "input[placeholder~=\"Full\"]",
+    "note": "~= matches one complete word in a space separated value.",
+    "menu": "By part of value"
+   },
+   {
+    "title": "Dash prefix",
+    "selector": "input[id|=\"app\"]",
+    "note": "|= matches the value itself, or the value followed by a dash.",
+    "menu": "By part of value"
+   },
+   {
+    "title": "Two attributes",
+    "selector": "input[type=\"text\"][placeholder]",
+    "note": "Brackets written side by side must all be true.",
+    "menu": "By several attributes"
+   },
+   {
+    "title": "Test id",
+    "selector": "[data-testid=\"login\"]",
+    "note": "data-testid is added for testing, so it survives changes to wording and styling.",
+    "menu": "By test id"
+   }
+  ]
+ },
+ "combinators": {
+  "title": "CSS Combinators",
+  "what": "Pick elements by how they relate to each other.",
+  "category": "Relations",
+  "summary": "Descendants, children and siblings.",
+  "locator": "page.locator('form > input')",
+  "badge": "> + ~",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#7C3AED\"></rect><circle cx=\"7\" cy=\"8\" r=\"2\" fill=\"#FFFFFF\"></circle><circle cx=\"17\" cy=\"16\" r=\"2\" fill=\"#FFFFFF\"></circle><path d=\"M7 10v6h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Descendant",
+    "selector": "form input",
+    "note": "A space means anywhere inside, at any depth.",
+    "menu": "Inside"
+   },
+   {
+    "title": "Direct child",
+    "selector": "form > input",
+    "note": "> means a direct child only. Fields wrapped in a div are not counted.",
+    "menu": "Inside"
+   },
+   {
+    "title": "Chained steps",
+    "selector": "form .form-group input",
+    "note": "Several spaces narrow the search one level at a time.",
+    "menu": "Inside"
+   },
+   {
+    "title": "Next sibling",
+    "selector": "label + input",
+    "note": "+ picks the element immediately after the first one.",
+    "menu": "Beside"
+   },
+   {
+    "title": "Later siblings",
+    "selector": "#full-name ~ button",
+    "note": "~ picks every later sibling that matches, not only the next one.",
+    "menu": "Beside"
+   },
+   {
+    "title": "Either one",
+    "selector": "h2, a[href=\"#data\"]",
+    "note": "A comma lists alternatives. Anything matching either side is selected.",
+    "menu": "Either one"
+   }
+  ]
+ },
+ "position": {
+  "title": "CSS Position",
+  "what": "Choose by order among siblings.",
+  "category": "Relations",
+  "summary": "First, last and nth.",
+  "locator": "page.locator('form > :last-child')",
+  "badge": ":nth-child",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#F59E0B\"></rect><path d=\"M7 8h10M7 12h10\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M7 16h10\" stroke=\"#0F172A\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "First child",
+    "selector": ".form-group > :first-child",
+    "note": ":first-child matches an element that is first inside its parent.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Last child",
+    "selector": "form > :last-child",
+    "note": ":last-child matches an element that is last inside its parent.",
+    "menu": "First and last"
+   },
+   {
+    "title": "First of type",
+    "selector": "form > input:first-of-type",
+    "note": ":first-of-type is the first sibling with that tag.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Last of type",
+    "selector": "form > button:last-of-type",
+    "note": ":last-of-type is the last sibling with that tag.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Only child",
+    "selector": "select > :only-child",
+    "note": ":only-child matches an element with no siblings.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Nth child",
+    "selector": "form > div:nth-child(2) input",
+    "note": ":nth-child(2) counts all siblings, then checks the tag written before it.",
+    "menu": "By number"
+   },
+   {
+    "title": "Nth of type",
+    "selector": "form > button:nth-of-type(2)",
+    "note": ":nth-of-type(2) counts only siblings with the same tag.",
+    "menu": "By number"
+   },
+   {
+    "title": "From the end",
+    "selector": "form > :nth-last-child(2)",
+    "note": ":nth-last-child() counts backwards.",
+    "menu": "By number"
+   }
+  ]
+ },
+ "states": {
+  "title": "CSS Pseudo-classes",
+  "what": "Filter by state, content or what an element lacks.",
+  "category": "States",
+  "summary": "Has, not, disabled and hidden.",
+  "locator": "page.locator('input:disabled')",
+  "badge": ":not :has",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#0F172A\"></rect><circle cx=\"9\" cy=\"12\" r=\"2\" fill=\"#16A34A\"></circle><circle cx=\"15\" cy=\"12\" r=\"2\" fill=\"#16A34A\"></circle></svg>",
+  "examples": [
+   {
+    "title": "Has a descendant",
+    "selector": ".form-group:has(#email)",
+    "note": ":has() selects a parent because of what is inside it.",
+    "menu": "By content"
+   },
+   {
+    "title": "Not",
+    "selector": "input:not([type=\"text\"])",
+    "note": ":not() leaves out whatever matches inside the brackets.",
+    "menu": "By content"
+   },
+   {
+    "title": "Any of a list",
+    "selector": "form :is(select, button)",
+    "note": ":is() matches any selector in its list.",
+    "menu": "By content"
+   },
+   {
+    "title": "Enabled",
+    "selector": "input:enabled",
+    "note": ":enabled is the opposite of :disabled.",
+    "menu": "By form state"
+   },
+   {
+    "title": "Disabled",
+    "selector": "input:disabled",
+    "note": ":disabled matches controls the user cannot change.",
+    "menu": "By form state"
+   },
+   {
+    "title": "Placeholder showing",
+    "selector": "input:placeholder-shown",
+    "note": "Matches while the field is empty and its hint is on screen.",
+    "menu": "By form state"
+   },
+   {
+    "title": "Hidden by class",
+    "selector": "input.hidden",
+    "note": "CSS still finds an element that is hidden. Actions such as fill() wait until it is visible.",
+    "menu": "By visibility"
+   }
+  ]
+ }
+}

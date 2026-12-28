@@ -1,0 +1,30 @@
+/* Look of the practice target. Styles only: the elements themselves match the specification. */
+#target{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:100%;overflow-x:auto;padding:5px}
+#target h2{font:700 24px 'Bricolage Grotesque',sans-serif}
+#target h3{font:700 19px 'Bricolage Grotesque',sans-serif}
+#target a{color:#006398;text-decoration:underline;font-weight:600}
+#target form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 12px;width:100%;max-width:560px;padding:18px;border:1px solid #D9E3F4;border-radius:14px;background:#F8F9FF}
+#target .form-group{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:1 1 160px}
+#target .form-group:first-child,#target #full-name,#target form>select{flex-basis:100%}
+#target .form-group label{font-weight:600;font-size:13px}
+#target .form-group span{font-size:12px;color:#6F7A6E}
+#target input,#target select{border:1px solid #BECABC;border-radius:10px;padding:8px 12px;background-color:#fff;width:100%;min-width:0;height:40px}
+#target form>input,#target form>select{flex:1 1 160px;width:auto}
+#target form>button{height:40px}
+#target form>input{background-repeat:no-repeat;background-position:right 10px center}
+#target input:disabled{background-color:#E5EEFF;cursor:not-allowed}
+#target .hidden{display:none}
+#target #full-name{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Ctext x='120' y='12' text-anchor='end' font-family='monospace' font-size='11' fill='%236F7A6E'%3E%23full-name%3C/text%3E%3C/svg%3E")}
+#target #app-user-1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Ctext x='120' y='12' text-anchor='end' font-family='monospace' font-size='11' fill='%236F7A6E'%3E%23app-user-1%3C/text%3E%3C/svg%3E")}
+#target #user-email{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Ctext x='120' y='12' text-anchor='end' font-family='monospace' font-size='11' fill='%236F7A6E'%3E%23user-email%3C/text%3E%3C/svg%3E")}
+#target #password{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Ctext x='120' y='12' text-anchor='end' font-family='monospace' font-size='11' fill='%236F7A6E'%3E%23password%3C/text%3E%3C/svg%3E")}
+#target #locked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Ctext x='120' y='12' text-anchor='end' font-family='monospace' font-size='11' fill='%236F7A6E'%3E%23locked%3C/text%3E%3C/svg%3E")}
+#target button{background:#00652C;color:#fff;border:1px solid #00652C;border-radius:12px;padding:8px 18px;font-weight:600;cursor:pointer}
+#target .product{border:1px solid #BECABC;border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;width:100%}
+#target #fruit{display:flex;gap:14px;align-items:center}
+#target #fruit+form{flex-direction:row;flex-wrap:wrap;align-items:center}
+#target section{display:flex;flex-wrap:wrap;gap:10px}
+#target iframe{width:100%;max-width:420px;height:90px;border:1px solid #BECABC;border-radius:12px;background:#fff}
+#target [data-pq-off="gone"]{display:none!important}
+#target [data-pq-off="faded"]{opacity:0}
+#target form>select,#target form>#full-name{flex-basis:100%}

@@ -38,7 +38,6 @@ export async function mount3dIcons(root) {
   const targets = [
     ...[...root.querySelectorAll('.role-title svg[width="24"]')].map((el) => [el, 44]),
     ...[...root.querySelectorAll('.role-card svg[width="24"]')].map((el) => [el, 46]),
-    ...[...root.querySelectorAll('aside button .material-symbols-outlined, aside a:not(.type-row) .material-symbols-outlined')].map((el) => [el, 28]),
   ];
   const icons = [];
   for (const [el, size] of targets) {

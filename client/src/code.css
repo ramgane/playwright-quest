@@ -1,0 +1,11 @@
+/* Code box. Also loaded inside closed shadow roots, so it cannot rely on page styles. */
+.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;display:inline-block;flex-shrink:0;width:1em;height:1em;overflow:hidden;-webkit-font-smoothing:antialiased}
+.code-box button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.code-box{border-radius:12px;overflow:hidden;background:#27313E;color:#EAF1FF;font:500 12px/1.65 'IBM Plex Mono',monospace}
+.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#121C28}
+.code-head .dots{display:flex;gap:6px}.code-head i{width:10px;height:10px;border-radius:50%;background:#A95B00}.code-head i:nth-child(2){background:#5BB8FE}.code-head i:nth-child(3){background:#79DB8D}
+.copy-btn{margin-left:auto;display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px}.copy-btn:hover{background:#3b4756}
+.copy-btn .material-symbols-outlined{font-size:16px}
+.code-box pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:inherit}
+.code-box pre.html{color:#BECABC;border-bottom:1px solid #4a5564}
+.code-box b{font-weight:500}.code-box .kw{color:#5BB8FE}.code-box .fn{color:#79DB8D}.code-box .str{color:#FFCF8A}

@@ -1,0 +1,56 @@
+{
+ "for-id": {
+  "title": "for and id",
+  "category": "Label Element",
+  "summary": "Inputs joined to a label by matching for and id.",
+  "locator": "page.getByLabel('Username')",
+  "what": "A <label> whose for value equals the id of an input names that input. getByLabel() returns the input, not the label.",
+  "name": "The text of the connected <label>.",
+  "note": "fill(), clear() → toHaveValue(), toBeEditable()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"11\" height=\"5\" rx=\"2\" fill=\"#16A34A\"></rect><rect x=\"2\" y=\"11\" width=\"20\" height=\"10\" rx=\"3\" fill=\"#E0F2FE\"></rect><path d=\"M6 16h6\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "for and id",
+    "badge": "<label for>",
+    "html": "<label for=\"u\">Username</label> <input id=\"u\">\n<label for=\"email\">Email</label> <input id=\"email\" type=\"email\">",
+    "code": "await page.getByLabel('Username').fill('quest_hero');\nawait page.getByLabel('Email').fill('hero@quest.dev');\nawait expect(page.getByLabel('Username')).toHaveValue('quest_hero');"
+   }
+  ]
+ },
+ "wrapping": {
+  "title": "Wrapping Label",
+  "category": "Label Element",
+  "summary": "An input placed inside its own label.",
+  "locator": "page.getByLabel('Referral code')",
+  "what": "When the input sits inside the <label>, no id is needed. The label text names the input.",
+  "name": "The text of the <label> that wraps the input.",
+  "note": "fill(), pressSequentially() → toHaveValue(), toBeEmpty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#F59E0B\"></rect><rect x=\"6\" y=\"11\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#FFFFFF\"></rect></svg>",
+  "examples": [
+   {
+    "title": "Wrapping Label",
+    "badge": "<label><input>",
+    "html": "<label>Referral code <input></label>",
+    "code": "const code = page.getByLabel('Referral code');\nawait expect(code).toBeEmpty();\nawait code.fill('QUEST50');\nawait expect(code).toHaveValue('QUEST50');"
+   }
+  ]
+ },
+ "aria-label": {
+  "title": "aria-label",
+  "category": "ARIA",
+  "summary": "An input named by an attribute, with no visible label.",
+  "locator": "page.getByLabel('Coupon code')",
+  "what": "The aria-label attribute gives a control a name that is read by assistive technology but not drawn on screen.",
+  "name": "The value of the aria-label attribute.",
+  "note": "fill(), clear() → toHaveValue(), toHaveAttribute(\"aria-label\")",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#7C3AED\"></rect><circle cx=\"8\" cy=\"12\" r=\"2\" fill=\"#FFFFFF\"></circle><path d=\"M13 12h5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "aria-label",
+    "badge": "aria-label",
+    "html": "<input aria-label=\"Coupon code\">",
+    "code": "const coupon = page.getByLabel('Coupon code');\nawait coupon.fill('SAVE10');\nawait expect(coupon).toHaveValue('SAVE10');"
+   }
+  ]
+ }
+}

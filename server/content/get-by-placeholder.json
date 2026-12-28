@@ -1,0 +1,56 @@
+{
+ "input": {
+  "title": "Text Input",
+  "category": "Inputs",
+  "summary": "Find a text field by its hint text.",
+  "locator": "page.getByPlaceholder('Enter username')",
+  "what": "A placeholder is the grey hint inside an empty field. getByPlaceholder() is useful when a field has no label.",
+  "name": "The value of the placeholder attribute.",
+  "note": "fill(), clear() → toHaveValue(), toHaveAttribute(\"placeholder\")",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#E0F2FE\"></rect><path d=\"M6 9v6\" stroke=\"#16A34A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M10 12h8\" stroke=\"#94A3B8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Text Input",
+    "badge": "<input>",
+    "html": "<input placeholder=\"Enter username\">",
+    "code": "const field = page.getByPlaceholder('Enter username');\nawait field.fill('quest_hero');\nawait expect(field).toHaveValue('quest_hero');"
+   }
+  ]
+ },
+ "search": {
+  "title": "Search Box",
+  "category": "Inputs",
+  "summary": "Type a query into a search field.",
+  "locator": "page.getByPlaceholder('Search courses')",
+  "what": "Search fields often show only a hint. The placeholder works the same way for type=\"search\".",
+  "name": "The value of the placeholder attribute.",
+  "note": "fill(), press(\"Enter\") → toHaveValue(), toBeEmpty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" stroke=\"#0284C7\" stroke-width=\"2.6\"></circle><path d=\"M15.5 15.5L21 21\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Search Box",
+    "badge": "type=\"search\"",
+    "html": "<input type=\"search\" placeholder=\"Search courses\">",
+    "code": "const search = page.getByPlaceholder('Search courses');\nawait search.fill('locators');\nawait search.press('Enter');\nawait expect(search).toHaveValue('locators');"
+   }
+  ]
+ },
+ "textarea": {
+  "title": "Textarea",
+  "category": "Multi-line",
+  "summary": "Fill a box that holds several lines.",
+  "locator": "page.getByPlaceholder('Tell us more')",
+  "what": "A <textarea> can carry a placeholder too, and fill() can write several lines into it.",
+  "name": "The value of the placeholder attribute.",
+  "note": "fill(), clear() → toHaveValue(), toBeEmpty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"4\" fill=\"#16A34A\"></rect><path d=\"M6 8h12M6 12h12M6 16h7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Textarea",
+    "badge": "<textarea>",
+    "html": "<textarea placeholder=\"Tell us more\"></textarea>",
+    "code": "const box = page.getByPlaceholder('Tell us more');\nawait box.fill('Line one\\nLine two');\nawait expect(box).toHaveValue('Line one\\nLine two');\nawait box.clear();\nawait expect(box).toBeEmpty();"
+   }
+  ]
+ }
+}

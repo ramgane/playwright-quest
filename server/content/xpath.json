@@ -1,0 +1,356 @@
+{
+ "basic": {
+  "title": "Basic XPath",
+  "what": "Select by tag name and attribute.",
+  "category": "Selecting",
+  "summary": "Tags and attributes.",
+  "locator": "page.locator('//input[@id=\"name\"]')",
+  "badge": "//tag[@attr]",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#0284C7\"></rect><path d=\"M11 8l-3 8M16 8l-3 8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Every input",
+    "selector": "//input",
+    "note": "// searches at any depth. The tag name says what to look for.",
+    "menu": "By tag"
+   },
+   {
+    "title": "Child tag",
+    "selector": "//form/select",
+    "note": "Name the parent, then the child.",
+    "menu": "By tag"
+   },
+   {
+    "title": "By id",
+    "selector": "//input[@id=\"name\"]",
+    "note": "Square brackets hold a condition. @id reads the id attribute.",
+    "menu": "By id"
+   },
+   {
+    "title": "Any tag with an id",
+    "selector": "//*[@id=\"email\"]",
+    "note": "* stands for any tag, so only the attribute matters.",
+    "menu": "By id"
+   },
+   {
+    "title": "By name",
+    "selector": "//input[@name=\"username\"]",
+    "note": "Any attribute can be tested, including name.",
+    "menu": "By name"
+   },
+   {
+    "title": "By type",
+    "selector": "//input[@type=\"password\"]",
+    "note": "The type attribute separates one kind of input from another.",
+    "menu": "By type"
+   },
+   {
+    "title": "Has an attribute",
+    "selector": "//input[@placeholder]",
+    "note": "An attribute written without a value only needs to exist.",
+    "menu": "By other attribute"
+   },
+   {
+    "title": "Test id",
+    "selector": "//button[@data-testid=\"login\"]",
+    "note": "data-testid is added for testing, so it survives changes to wording and styling.",
+    "menu": "By other attribute"
+   }
+  ]
+ },
+ "text": {
+  "title": "XPath Text Functions",
+  "what": "Match on text and attribute values.",
+  "category": "Selecting",
+  "summary": "Text, contains and starts-with.",
+  "locator": "page.locator('//button[text()=\"Submit\"]')",
+  "badge": "text()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#16A34A\"></rect><path d=\"M8 8h8M12 8v8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Exact text",
+    "selector": "//button[text()=\"Submit\"]",
+    "note": "text() is the text written directly inside the element, and = needs all of it.",
+    "menu": "By text"
+   },
+   {
+    "title": "Contains text",
+    "selector": "//a[contains(text(), \"Data\")]",
+    "note": "contains() is true when the text includes the given part.",
+    "menu": "By text"
+   },
+   {
+    "title": "Own text with a dot",
+    "selector": "//button[.=\"Go\"]",
+    "note": "A dot means all the text of the element, children included.",
+    "menu": "By text"
+   },
+   {
+    "title": "Collapse spaces",
+    "selector": "//h2[normalize-space()=\"Form Fields\"]",
+    "note": "normalize-space() trims the ends and collapses repeated spaces.",
+    "menu": "By text"
+   },
+   {
+    "title": "Ignore case",
+    "selector": "//button[translate(text(), \"START\", \"start\")=\"start\"]",
+    "note": "translate() swaps letters one for one, here turning capitals into small letters.",
+    "menu": "By text"
+   },
+   {
+    "title": "Starts with",
+    "selector": "//input[starts-with(@id, \"app-\")]",
+    "note": "starts-with() checks the beginning of a value.",
+    "menu": "By attribute value"
+   },
+   {
+    "title": "Contains in attribute",
+    "selector": "//input[contains(@id, \"user\")]",
+    "note": "contains() also works on attributes.",
+    "menu": "By attribute value"
+   },
+   {
+    "title": "Ends with",
+    "selector": "//input[substring(@id, string-length(@id) - 5)=\"-email\"]",
+    "note": "XPath 1.0 has no ends-with(), so substring() takes the last characters and compares them.",
+    "menu": "By attribute value"
+   },
+   {
+    "title": "Class contains",
+    "selector": "//*[contains(@class, \"form-control\")]",
+    "note": "contains() is the usual way to test one class name.",
+    "menu": "By attribute value"
+   }
+  ]
+ },
+ "hierarchy": {
+  "title": "XPath Hierarchy",
+  "what": "Move down and up the tree.",
+  "category": "Navigating",
+  "summary": "Children, descendants and parents.",
+  "locator": "page.locator('//form//input')",
+  "badge": "/ // ..",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#7C3AED\"></rect><circle cx=\"12\" cy=\"8\" r=\"2\" fill=\"#FFFFFF\"></circle><circle cx=\"8\" cy=\"16\" r=\"2\" fill=\"#FFFFFF\"></circle><circle cx=\"16\" cy=\"16\" r=\"2\" fill=\"#FFFFFF\"></circle><path d=\"M12 9l-3.5 6M12 9l3.5 6\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Direct child",
+    "selector": "//form/input",
+    "note": "A single / moves to direct children only.",
+    "menu": "Going down"
+   },
+   {
+    "title": "Any depth",
+    "selector": "//form//input",
+    "note": "// inside a path reaches descendants at any depth.",
+    "menu": "Going down"
+   },
+   {
+    "title": "Child path",
+    "selector": "//form/div/input",
+    "note": "Each step names the next child on the way down.",
+    "menu": "Going down"
+   },
+   {
+    "title": "All children",
+    "selector": "//form/*",
+    "note": "* after / matches every direct child.",
+    "menu": "Going down"
+   },
+   {
+    "title": "Grandchild",
+    "selector": "//form/*/input",
+    "note": "* skips over exactly one level.",
+    "menu": "Going down"
+   },
+   {
+    "title": "Filter by child",
+    "selector": "//div[input[@id=\"phone\"]]",
+    "note": "A path inside brackets keeps an element only if that child exists.",
+    "menu": "Going down"
+   },
+   {
+    "title": "Parent with ..",
+    "selector": "//input[@id=\"email\"]/..",
+    "note": ".. moves up to the parent.",
+    "menu": "Going up"
+   }
+  ]
+ },
+ "axes": {
+  "title": "XPath Axes",
+  "what": "Walk from one element to its relatives.",
+  "category": "Navigating",
+  "summary": "Siblings, ancestors and following.",
+  "locator": "page.locator('//select/following::button')",
+  "badge": "axis::",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#F59E0B\"></rect><path d=\"M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Following sibling",
+    "selector": "//label[text()=\"Full Name\"]/following-sibling::input",
+    "note": "following-sibling:: looks at later elements with the same parent.",
+    "menu": "Siblings"
+   },
+   {
+    "title": "Preceding sibling",
+    "selector": "//input[@id=\"email\"]/preceding-sibling::label",
+    "note": "preceding-sibling:: looks at earlier elements with the same parent.",
+    "menu": "Siblings"
+   },
+   {
+    "title": "Parent",
+    "selector": "//input[@id=\"name\"]/parent::div",
+    "note": "parent:: moves one level up, to a named tag.",
+    "menu": "Upwards"
+   },
+   {
+    "title": "Ancestor",
+    "selector": "//input[@id=\"name\"]/ancestor::form",
+    "note": "ancestor:: looks at every level above.",
+    "menu": "Upwards"
+   },
+   {
+    "title": "Ancestor or self",
+    "selector": "//input[@id=\"name\"]/ancestor-or-self::*[@id]",
+    "note": "Looks at the element and every level above it.",
+    "menu": "Upwards"
+   },
+   {
+    "title": "Child",
+    "selector": "//form/child::button",
+    "note": "child:: is the long form of a single /.",
+    "menu": "Downwards"
+   },
+   {
+    "title": "Descendant",
+    "selector": "//form/descendant::span",
+    "note": "descendant:: reaches every level below.",
+    "menu": "Downwards"
+   },
+   {
+    "title": "Self",
+    "selector": "//input[@id=\"name\"]/self::input",
+    "note": "self:: keeps the element only if it has that tag.",
+    "menu": "Downwards"
+   },
+   {
+    "title": "Following",
+    "selector": "//select/following::button",
+    "note": "following:: takes everything after the element in the page.",
+    "menu": "Before and after"
+   },
+   {
+    "title": "Preceding",
+    "selector": "//select/preceding::input",
+    "note": "preceding:: takes everything before the element in the page.",
+    "menu": "Before and after"
+   }
+  ]
+ },
+ "position": {
+  "title": "XPath Position",
+  "what": "Choose by order.",
+  "category": "Conditions",
+  "summary": "First, last and position().",
+  "locator": "page.locator('(//input)[last()]')",
+  "badge": "[last()]",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#DC2626\"></rect><path d=\"M10 9l2-2v10M9 17h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "First of all",
+    "selector": "(//section[@id=\"target\"]//input)[1]",
+    "note": "Brackets around the path number all results together. Counting starts at 1.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Last of all",
+    "selector": "(//section[@id=\"target\"]//input)[last()]",
+    "note": "last() is the position of the final result.",
+    "menu": "First and last"
+   },
+   {
+    "title": "First button",
+    "selector": "//form/button[1]",
+    "note": "Without outer brackets, the number counts within each parent.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Last button",
+    "selector": "//form/button[last()]",
+    "note": "last() here is the final button inside the form.",
+    "menu": "First and last"
+   },
+   {
+    "title": "Second group",
+    "selector": "(//section[@id=\"target\"]//div[@class=\"form-group\"])[2]",
+    "note": "The brackets make [2] count across the whole target.",
+    "menu": "By number"
+   },
+   {
+    "title": "Second to last",
+    "selector": "(//section[@id=\"target\"]//input)[last()-1]",
+    "note": "Subtract from last() to count from the end.",
+    "menu": "By number"
+   },
+   {
+    "title": "First two",
+    "selector": "//form/button[position() <= 2]",
+    "note": "position() allows a range instead of a single number.",
+    "menu": "By number"
+   }
+  ]
+ },
+ "advanced": {
+  "title": "Advanced XPath",
+  "what": "Combine conditions and functions.",
+  "category": "Conditions",
+  "summary": "And, or, not and functions.",
+  "locator": "page.locator('//input[@disabled]')",
+  "badge": "and / or",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#0F172A\"></rect><path d=\"M7 12l3 3 7-7\" stroke=\"#16A34A\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "And",
+    "selector": "//input[@type=\"text\" and @placeholder]",
+    "note": "and needs both conditions to be true.",
+    "menu": "Combine conditions"
+   },
+   {
+    "title": "Or",
+    "selector": "//input[@type=\"email\" or @type=\"password\"]",
+    "note": "or needs at least one condition to be true.",
+    "menu": "Combine conditions"
+   },
+   {
+    "title": "Not",
+    "selector": "//input[not(@type=\"text\")]",
+    "note": "not() reverses a condition.",
+    "menu": "Combine conditions"
+   },
+   {
+    "title": "Disabled",
+    "selector": "//input[@disabled]",
+    "note": "An attribute such as disabled can be tested by name alone.",
+    "menu": "Combine conditions"
+   },
+   {
+    "title": "Count children",
+    "selector": "//div[count(*)=3]",
+    "note": "count(*) counts the child elements.",
+    "menu": "Functions"
+   },
+   {
+    "title": "Text length",
+    "selector": "//button[string-length(text())=2]",
+    "note": "string-length() measures the text.",
+    "menu": "Functions"
+   },
+   {
+    "title": "Label then field",
+    "selector": "//div[label[text()=\"Phone\"]]/input",
+    "note": "Find the group by its label, then step into its field.",
+    "menu": "Label to field"
+   }
+  ]
+ }
+}

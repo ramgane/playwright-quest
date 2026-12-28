@@ -60,15 +60,15 @@ function key(e) {
   }
 }
 
+// The Shadow DOM page: <my-component> holds its button inside an OPEN shadow root
+customElements.define('my-component', class extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    this.attachShadow({ mode: 'open' }).innerHTML = '<style>button{background:#00652C;color:#fff;border:0;border-radius:12px;padding:8px 18px;font:600 16px "Instrument Sans",sans-serif;cursor:pointer}</style><button type="button">Submit</button>';
+  }
+});
+
 export function mountDemos(root) {
-  // Jump to an example without changing the address, so URL assertions stay clean
-  root.querySelectorAll('.type-row').forEach((row) => row.addEventListener('click', (e) => {
-    e.preventDefault();
-    const card = root.querySelector(row.getAttribute('href'));
-    card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    card.classList.add('flash');
-    setTimeout(() => card.classList.remove('flash'), 1500);
-  }));
   root.querySelectorAll('.demo').forEach((demo) => {
     demo.addEventListener('click', click);
     demo.addEventListener('keydown', key);

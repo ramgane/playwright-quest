@@ -1,0 +1,56 @@
+{
+ "button": {
+  "title": "Button",
+  "category": "Controls",
+  "summary": "A symbol button explained by its title.",
+  "locator": "page.getByTitle('Close')",
+  "what": "The title attribute shows a tooltip on hover. getByTitle() finds the element that carries it.",
+  "name": "The value of the title attribute.",
+  "note": "hover(), click() → toBeEnabled(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M8 8l8 8M16 8l-8 8\" stroke=\"#FFFFFF\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Button",
+    "badge": "<button>",
+    "html": "<button type=\"button\" title=\"Close\">×</button>",
+    "code": "const close = page.getByTitle('Close');\nawait expect(close).toHaveText('×');\nawait close.click();"
+   }
+  ]
+ },
+ "help": {
+  "title": "Help Icon",
+  "category": "Content",
+  "summary": "A focusable question mark with a tooltip.",
+  "locator": "page.getByTitle('Help Center')",
+  "what": "Small help marks are often a span with a title. tabindex=\"0\" lets keyboard users reach it.",
+  "name": "The value of the title attribute.",
+  "note": "hover(), focus() → toBeFocused(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#F59E0B\"></circle><path d=\"M9 9.5a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.7\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"17.3\" r=\"1.4\" fill=\"#FFFFFF\"></circle></svg>",
+  "examples": [
+   {
+    "title": "Help Icon",
+    "badge": "<span>",
+    "html": "<span title=\"Help Center\" tabindex=\"0\">?</span>",
+    "code": "const help = page.getByTitle('Help Center');\nawait help.focus();\nawait expect(help).toBeFocused();\nawait expect(help).toHaveText('?');"
+   }
+  ]
+ },
+ "submit": {
+  "title": "Submit Button",
+  "category": "Controls",
+  "summary": "When the title differs from the visible words.",
+  "locator": "page.getByTitle('Submit')",
+  "what": "A title can say something different from the text of an element. getByTitle() reads the attribute only.",
+  "name": "The value of the title attribute, not the text inside the element.",
+  "note": "click() → toHaveText(), toHaveAttribute(\"title\")",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"7\" fill=\"#16A34A\"></rect><path d=\"M8 12h8M13 8.5l3.5 3.5-3.5 3.5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Submit Button",
+    "badge": "<button>",
+    "html": "<button type=\"button\" title=\"Submit\">Send</button>",
+    "code": "const send = page.getByTitle('Submit');\nawait expect(send).toHaveText('Send');\nawait send.click();"
+   }
+  ]
+ }
+}

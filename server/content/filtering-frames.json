@@ -1,0 +1,413 @@
+{
+ "filter": {
+  "title": "Filtering",
+  "what": "Narrow a list of matches down to the one you need.",
+  "category": "Narrowing",
+  "summary": "filter() by text or a child.",
+  "locator": "page.locator('.product').filter({ hasText: 'Pixel' })",
+  "badge": "filter()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#16A34A\"></rect><path d=\"M6 7h12l-4.5 5.5V17l-3 1.5v-6z\" fill=\"#FFFFFF\"></path></svg>",
+  "html": "<div class=\"product card\"><h3>Apple iPhone</h3><button type=\"button\">Add to Cart</button></div>\n<div class=\"product card\"><h3>Pixel Phone</h3><button type=\"button\">Add to Cart</button></div>",
+  "examples": [
+   {
+    "title": "All cards",
+    "code": "page.locator('.product')",
+    "find": [
+     [
+      "css",
+      ".product"
+     ]
+    ],
+    "note": "Start with every card, before narrowing."
+   },
+   {
+    "title": "Has text",
+    "code": "page.locator('.product').filter({ hasText: 'Pixel Phone' })",
+    "find": [
+     [
+      "css",
+      ".product"
+     ],
+     [
+      "hasText",
+      "Pixel Phone"
+     ]
+    ],
+    "note": "filter() with hasText keeps only the matches that contain the text."
+   },
+   {
+    "title": "Has not text",
+    "code": "page.locator('.product').filter({ hasNotText: 'Pixel' })",
+    "find": [
+     [
+      "css",
+      ".product"
+     ],
+     [
+      "hasNotText",
+      "Pixel"
+     ]
+    ],
+    "note": "hasNotText keeps the matches that do not contain the text."
+   },
+   {
+    "title": "Has a child locator",
+    "code": "page.locator('.product').filter({\n  has: page.getByRole('heading', { name: 'Apple iPhone' }),\n})",
+    "find": [
+     [
+      "css",
+      ".product"
+     ],
+     [
+      "has",
+      "h3",
+      "Apple iPhone"
+     ]
+    ],
+    "note": "has keeps a match only when another locator is found inside it."
+   },
+   {
+    "title": "Button inside a card",
+    "code": "page.locator('.product')\n  .filter({ hasText: 'Pixel Phone' })\n  .getByRole('button', { name: 'Add to Cart' })",
+    "find": [
+     [
+      "css",
+      ".product"
+     ],
+     [
+      "hasText",
+      "Pixel Phone"
+     ],
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "After filtering, search inside the card that is left."
+   }
+  ]
+ },
+ "chaining": {
+  "title": "Chaining",
+  "what": "Search inside an earlier match by adding another locator.",
+  "category": "Narrowing",
+  "summary": "A locator inside a locator.",
+  "locator": "page.locator('#fruit').getByRole('button')",
+  "badge": ".locator()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#0284C7\"></rect><path d=\"M10 14l4-4M8 11l-1 1a3 3 0 0 0 4 4l1-1M16 13l1-1a3 3 0 0 0-4-4l-1 1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "html": "<div class=\"card\" id=\"fruit\"><p>Apple</p><button type=\"button\">Buy</button></div>\n<form aria-label=\"Signup\"><label>Email <input></label><button type=\"button\">Join</button></form>",
+  "examples": [
+   {
+    "title": "Id then role",
+    "code": "page.locator('#fruit').getByRole('button', { name: 'Buy' })",
+    "find": [
+     [
+      "css",
+      "#fruit"
+     ],
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "The second locator searches only inside the first."
+   },
+   {
+    "title": "Id then text",
+    "code": "page.locator('#fruit').getByText('Apple')",
+    "find": [
+     [
+      "css",
+      "#fruit"
+     ],
+     [
+      "css",
+      "p"
+     ]
+    ],
+    "note": "Narrow to one card by id, then find its text."
+   },
+   {
+    "title": "Form then label",
+    "code": "page.getByRole('form', { name: 'Signup' }).getByLabel('Email')",
+    "find": [
+     [
+      "css",
+      "form[aria-label=\"Signup\"]"
+     ],
+     [
+      "css",
+      "input"
+     ]
+    ],
+    "note": "Name the form first, so only its own fields are searched."
+   },
+   {
+    "title": "Form then button",
+    "code": "page.getByRole('form', { name: 'Signup' })\n  .getByRole('button', { name: 'Join' })",
+    "find": [
+     [
+      "css",
+      "form[aria-label=\"Signup\"]"
+     ],
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "The same idea with a button inside the form."
+   }
+  ]
+ },
+ "and-or": {
+  "title": "And / Or",
+  "what": "Require two conditions at once, or accept either of two.",
+  "category": "Narrowing",
+  "summary": "Both conditions, or either one.",
+  "locator": "page.getByRole('button').and(page.getByTitle('Submit'))",
+  "badge": "and() or()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#7C3AED\"></rect><circle cx=\"9.5\" cy=\"12\" r=\"4.5\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"></circle><circle cx=\"14.5\" cy=\"12\" r=\"4.5\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"></circle></svg>",
+  "html": "<button type=\"button\" title=\"Submit\">Submit</button>\n<button type=\"button\">Cancel</button>",
+  "examples": [
+   {
+    "title": "Role and title",
+    "code": "page.getByRole('button').and(page.getByTitle('Submit'))",
+    "find": [
+     [
+      "css",
+      "button[title=\"Submit\"]"
+     ]
+    ],
+    "note": "and() needs one element to satisfy both locators."
+   },
+   {
+    "title": "One or the other",
+    "code": "page.getByRole('button', { name: 'Submit' })\n  .or(page.getByRole('button', { name: 'Cancel' }))",
+    "find": [
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "or() matches whatever either locator finds."
+   },
+   {
+    "title": "Both buttons in the target",
+    "code": "page.locator('#target').getByRole('button')",
+    "find": [
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "Starting from the target leaves out buttons elsewhere on the page."
+   }
+  ]
+ },
+ "nth": {
+  "title": "Position with nth",
+  "what": "Pick one of several similar elements by its position. Counting starts at zero.",
+  "category": "Narrowing",
+  "summary": "first(), last() and nth().",
+  "locator": "page.getByRole('button').nth(1)",
+  "badge": "nth()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#F59E0B\"></rect><circle cx=\"7\" cy=\"12\" r=\"2\" fill=\"#FFFFFF\"></circle><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#0F172A\"></circle><circle cx=\"17\" cy=\"12\" r=\"2\" fill=\"#FFFFFF\"></circle></svg>",
+  "html": "<section aria-label=\"Pager\"><button type=\"button\">One</button><button type=\"button\">Two</button><button type=\"button\">Three</button></section>",
+  "examples": [
+   {
+    "title": "All in the region",
+    "code": "page.getByRole('region', { name: 'Pager' }).getByRole('button')",
+    "find": [
+     [
+      "css",
+      "[aria-label=\"Pager\"] button"
+     ]
+    ],
+    "note": "Search inside the named region to get every button in it."
+   },
+   {
+    "title": "First",
+    "code": "page.getByRole('region', { name: 'Pager' })\n  .getByRole('button').first()",
+    "find": [
+     [
+      "css",
+      "[aria-label=\"Pager\"] button"
+     ],
+     [
+      "nth",
+      0
+     ]
+    ],
+    "note": "first() takes the first match."
+   },
+   {
+    "title": "Second",
+    "code": "page.getByRole('region', { name: 'Pager' })\n  .getByRole('button').nth(1)",
+    "find": [
+     [
+      "css",
+      "[aria-label=\"Pager\"] button"
+     ],
+     [
+      "nth",
+      1
+     ]
+    ],
+    "note": "nth(1) is the second match, because counting starts at zero."
+   },
+   {
+    "title": "Last",
+    "code": "page.getByRole('region', { name: 'Pager' })\n  .getByRole('button').last()",
+    "find": [
+     [
+      "css",
+      "[aria-label=\"Pager\"] button"
+     ],
+     [
+      "nth",
+      -1
+     ]
+    ],
+    "note": "last() takes the final match."
+   }
+  ]
+ },
+ "iframe": {
+  "title": "iframe",
+  "what": "Elements inside a frame need a frame locator first.",
+  "category": "Frames & Shadow",
+  "summary": "Reach fields inside a frame.",
+  "locator": "page.frameLocator('#payment-frame').getByLabel('Card Number')",
+  "badge": "<iframe>",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#0F172A\"></rect><rect x=\"6\" y=\"8\" width=\"12\" height=\"9\" rx=\"1.5\" fill=\"#E0F2FE\"></rect></svg>",
+  "html": "<iframe id=\"payment-frame\" title=\"Payment\" srcdoc=\"&lt;label&gt;Card Number &lt;input&gt;&lt;/label&gt;\"></iframe>",
+  "examples": [
+   {
+    "title": "The frame itself",
+    "code": "page.getByTitle('Payment')",
+    "find": [
+     [
+      "css",
+      "#payment-frame"
+     ]
+    ],
+    "note": "The frame is an ordinary element of the page, found here by its title."
+   },
+   {
+    "title": "Field by label",
+    "code": "page.frameLocator('#payment-frame').getByLabel('Card Number')",
+    "find": [
+     [
+      "frame",
+      "#payment-frame"
+     ],
+     [
+      "css",
+      "input"
+     ]
+    ],
+    "note": "frameLocator() steps into the frame, then locators work as usual."
+   },
+   {
+    "title": "Field by role",
+    "code": "page.frameLocator('iframe[title=\"Payment\"]').getByRole('textbox')",
+    "find": [
+     [
+      "frame",
+      "#payment-frame"
+     ],
+     [
+      "css",
+      "input"
+     ]
+    ],
+    "note": "A frame can be picked with any CSS selector."
+   },
+   {
+    "title": "Content frame",
+    "code": "page.getByTitle('Payment').contentFrame()\n  .getByRole('textbox', { name: 'Card Number' })",
+    "find": [
+     [
+      "frame",
+      "#payment-frame"
+     ],
+     [
+      "css",
+      "input"
+     ]
+    ],
+    "note": "contentFrame() turns a frame element into a frame locator."
+   }
+  ]
+ },
+ "shadow-dom": {
+  "title": "Shadow DOM",
+  "what": "Playwright reaches into open shadow roots by itself. XPath does not.",
+  "category": "Frames & Shadow",
+  "summary": "Open shadow roots and their limits.",
+  "locator": "page.locator('my-component').getByRole('button')",
+  "badge": "#shadow-root",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"5\" fill=\"#475569\"></rect><circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"#FFFFFF\"></circle><path d=\"M12 7a5 5 0 0 1 0 10z\" fill=\"#0F172A\"></path></svg>",
+  "html": "<my-component></my-component>",
+  "examples": [
+   {
+    "title": "The host element",
+    "code": "page.locator('my-component')",
+    "find": [
+     [
+      "css",
+      "my-component"
+     ]
+    ],
+    "note": "The custom element hosts the shadow root."
+   },
+   {
+    "title": "Button through the root",
+    "code": "page.locator('my-component').getByRole('button', { name: 'Submit' })",
+    "find": [
+     [
+      "css",
+      "my-component"
+     ],
+     [
+      "shadow"
+     ],
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "Playwright looks inside open shadow roots by itself."
+   },
+   {
+    "title": "CSS pierces the root",
+    "code": "page.locator('my-component button')",
+    "find": [
+     [
+      "css",
+      "my-component"
+     ],
+     [
+      "shadow"
+     ],
+     [
+      "css",
+      "button"
+     ]
+    ],
+    "note": "A CSS descendant selector also passes through an open root."
+   },
+   {
+    "title": "XPath stops at the root",
+    "code": "page.locator('#target').locator('xpath=//button')",
+    "find": [
+     [
+      "xpath",
+      ".//button"
+     ]
+    ],
+    "note": "XPath cannot enter a shadow root, so this finds nothing."
+   }
+  ]
+ }
+}

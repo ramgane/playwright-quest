@@ -23,11 +23,13 @@ async function write(text) {
   if (!ok) throw new Error('copy failed');
 }
 
+export const copy = (text) => write(text).then(
+  () => show('Copied successfully!', true),
+  () => show('Copy failed. Select the code and copy it manually.', false));
+
 // Capture phase, because the hub script stops the click from bubbling
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-copy-code]');
   if (!button) return;
-  write(button.getAttribute('data-copy-code')).then(
-    () => show('Copied successfully!', true),
-    () => show('Copy failed. Select the code and copy it manually.', false));
+  copy(button.getAttribute('data-copy-code'));
 }, true);

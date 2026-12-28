@@ -1,19 +1,59 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { mount3dIcons } from './icons3d';
-import { rolePage } from './rolePage';
+import { rolePage, mountCode, mountPicks } from './rolePage';
+import { hubPage } from './hubPage';
+import { selectorPage, mountSelectors } from './selectorPage';
+import { METHODS, SELECTORS } from './methods';
 import { mountDemos } from './demos';
 import { mountArt } from './art3d';
 import { contactPage, mountForms } from './forms';
 import './role.css';
+import './detail.css';
+import './menu.css';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
 const path = location.pathname.replace(/\/+$/, '') || '/';
 const practice = path === '/practice-ui' || path === '/practice-ui/get-by-role';
 const slug = path.match(/^\/practice\/ui-testing\/get-by-role\/([\w-]+)$/)?.[1];
+// The other locator methods: a hub at /practice-ui/<method> and pages under /practice/ui-testing/<method>
+const [, hubKey] = path.match(/^\/practice-ui\/([\w-]+)$/) || [];
+const [, pageKey, pageSlug] = path.match(/^\/practice\/ui-testing\/([\w-]+)(?:\/([\w-]+))?$/) || [];
+const own = (set, key) => (Object.hasOwn(set, key ?? '') ? set[key] : undefined);
 const START = ['Start Your Journey', 'Get Started'];
 
 const get = (name) => fetch(`/api/content/${name}`).then((r) => (r.ok ? r.json() : Promise.reject()));
+
+const notFound = (hub) => infoPage(hub, undefined);
+const titled = (title) => { document.title = `${title} · Playwright Quest`; };
+// Keep only the mobile menu part of the hub script; the rest is for the hub list
+const menuOnly = (script) => script.slice(0, script.indexOf('// Mobile sidebar')) + '})();';
+
+// Returns the page for a GetBy method, or for the CSS / XPath / Filtering layout
+function methodPage(key, slug, isHub) {
+  const method = own(METHODS, key);
+  if (method) {
+    return Promise.all([get('practice'), get(key)]).then(([hub, entries]) => {
+      if (isHub) { titled(method.name); return { ...hubPage(hub, method, entries), icons: true }; }
+      const entry = own(entries, slug);
+      if (!entry) return notFound(hub);
+      titled(entry.title);
+      return { ...rolePage(hub, slug, entry, method, entries), script: menuOnly(hub.script), icons: true,
+        mount: (root) => { mountCode(root, entry); mountDemos(root); mountPicks(root); mountArt(root); } };
+    });
+  }
+  const info = own(SELECTORS, key);
+  if (!info) return undefined;
+  return Promise.all([get('practice'), get(key), get('css-target')]).then(([hub, data, target]) => {
+    if (isHub) { titled(info.name); return { ...hubPage(hub, info, data), icons: true }; }
+    // CSS also has a playground with every group at /practice/ui-testing/css-selector
+    const all = !slug && key === 'css-selector';
+    if (!all && !own(data, slug)) return notFound(hub);
+    titled(all ? info.name : data[slug].title);
+    return { ...selectorPage(hub, info, data, slug), script: menuOnly(hub.script), icons: true,
+      mount: (root) => { mountSelectors(root, key, data, slug, target.html); mountArt(root); } };
+  });
+}
 
 // Pages without a Stitch screen reuse the landing header and footer
 function infoPage(home, info) {
@@ -31,16 +71,16 @@ function App() {
   const ref = useRef();
   const [error, setError] = useState(false);
   useEffect(() => {
-    const load = path === '/' ? get('home') : practice ? get('practice')
+    const load = path === '/' ? get('home') : practice ? get('practice').then((hub) => ({ ...hub, icons: true }))
       : slug ? Promise.all([get('practice'), get('roles')]).then(([hub, roles]) => {
-        if (!Object.hasOwn(roles, slug)) return infoPage(hub, undefined);
-        document.title = `${roles[slug].title} · Playwright Quest`;
-        // Keep only the mobile menu part of the hub script; the rest is for the hub list
-        const script = hub.script.slice(0, hub.script.indexOf('// Mobile sidebar')) + '})();';
-        return { ...rolePage(hub, slug, roles[slug]), script };
+        if (!Object.hasOwn(roles, slug)) return notFound(hub);
+        titled(roles[slug].title);
+        return { ...rolePage(hub, slug, roles[slug]), script: menuOnly(hub.script), icons: true,
+          mount: (root) => { mountDemos(root); mountPicks(root); mountArt(root); } };
       })
-      : path === '/contact' ? get('home').then(contactPage)
-      : Promise.all([get('home'), get('pages')]).then(([h, p]) => infoPage(h, p[path.slice(1)]));
+      : methodPage(hubKey || pageKey, pageSlug, Boolean(hubKey))
+      || (path === '/contact' ? get('home').then(contactPage)
+      : Promise.all([get('home'), get('pages')]).then(([h, p]) => infoPage(h, p[path.slice(1)])));
     load.then((page) => {
       document.body.className = page.bodyClass;
       document.head.appendChild(document.createElement('style')).textContent = page.css;
@@ -48,14 +88,14 @@ function App() {
       const script = document.createElement('script');
       script.textContent = page.script;
       document.body.appendChild(script);
-      if (slug) { mountDemos(ref.current); mountArt(ref.current); }
-      if (practice || slug) mount3dIcons(ref.current);
+      page.mount?.(ref.current);
+      if (page.icons) mount3dIcons(ref.current);
       mountForms(ref.current);
     }).catch(() => setError(true));
   }, []);
   const start = (e) => {
     const el = e.target.closest('button');
-    if (el && !el.closest('.demo') && START.some((t) => el.textContent.includes(t))) location.assign('/practice-ui/get-by-role');
+    if (el && !el.closest('.demo, #target') && START.some((t) => el.textContent.includes(t))) location.assign('/practice-ui/get-by-role');
   };
   if (error) return <p style={{ padding: 32 }}>Could not load this page. Check the API server and reload.</p>;
   return <div ref={ref} onClick={start} style={{ display: 'contents' }} />;

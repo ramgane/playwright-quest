@@ -1,0 +1,74 @@
+{
+ "visible": {
+  "title": "Visible Text",
+  "category": "Full Text",
+  "summary": "Find a paragraph by the words a user reads on screen.",
+  "locator": "page.getByText('Welcome back!')",
+  "what": "getByText() finds an element by the text shown inside it. It suits paragraphs, spans and other content that is not a control.",
+  "name": "The visible text of the element, with extra spaces and line breaks collapsed.",
+  "note": "getByText() → toBeVisible(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#0284C7\"></rect><path d=\"M7 10h10M7 14h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Visible Text",
+    "badge": "<p>",
+    "html": "<p>Welcome back!</p>",
+    "code": "const greeting = page.getByText('Welcome back!');\nawait expect(greeting).toBeVisible();\nawait expect(greeting).toHaveText('Welcome back!');"
+   }
+  ]
+ },
+ "exact": {
+  "title": "Exact Match",
+  "category": "Full Text",
+  "summary": "Tell two similar texts apart with exact: true.",
+  "locator": "page.getByText('Login', { exact: true })",
+  "what": "A plain string matches part of a text and ignores case. With exact: true the whole string must match, including case.",
+  "name": "The full text of each element, compared as a whole when exact is true.",
+  "note": "getByText() → toHaveCount(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#16A34A\"></circle><path d=\"M7.5 12.5l3 3 6-7\" stroke=\"#FFFFFF\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Exact Match",
+    "badge": "<span>",
+    "html": "<span>Login</span>\n<span>Login history</span>",
+    "code": "await expect(page.getByText('Login')).toHaveCount(2);\n\nconst only = page.getByText('Login', { exact: true });\nawait expect(only).toHaveCount(1);\nawait expect(only).toHaveText('Login');"
+   }
+  ]
+ },
+ "partial": {
+  "title": "Partial Match",
+  "category": "Patterns",
+  "summary": "Match a sentence using only some of its words.",
+  "locator": "page.getByText('daily progress')",
+  "what": "By default getByText() matches a substring, so a few distinctive words are enough to find a longer sentence.",
+  "name": "Any part of the visible text. Case is ignored for a plain string.",
+  "note": "getByText() → toBeVisible(), toContainText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\" fill=\"#E0F2FE\"></rect><rect x=\"5\" y=\"9\" width=\"9\" height=\"6\" rx=\"2\" fill=\"#F59E0B\"></rect><path d=\"M17 12h2\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Partial Match",
+    "badge": "<p>",
+    "html": "<p>Log your daily progress</p>",
+    "code": "const hint = page.getByText('daily progress');\nawait expect(hint).toBeVisible();\nawait expect(hint).toContainText('Log your');"
+   }
+  ]
+ },
+ "regex": {
+  "title": "Regular Expression",
+  "category": "Patterns",
+  "summary": "Use a pattern when case or wording can change.",
+  "locator": "page.getByText(/login required/i)",
+  "what": "getByText() also accepts a regular expression. The i flag ignores case, and anchors such as ^ and $ tie the pattern to the ends of the text.",
+  "name": "The visible text of the element, tested against the pattern.",
+  "note": "getByText() → toBeVisible(), toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" fill=\"#7C3AED\"></rect><path d=\"M14 6v8M10.5 8l7 4M17.5 8l-7 4\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"7\" cy=\"17\" r=\"2\" fill=\"#FFFFFF\"></circle></svg>",
+  "examples": [
+   {
+    "title": "Regular Expression",
+    "badge": "<p>",
+    "html": "<p>LOGIN required</p>",
+    "code": "const notice = page.getByText(/login required/i);\nawait expect(notice).toBeVisible();\nawait expect(notice).toHaveText(/^LOGIN/);"
+   }
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "image": {
+  "title": "Image",
+  "category": "Images",
+  "summary": "Find a picture by its alternative text.",
+  "locator": "page.getByAltText('Playwright Mascot')",
+  "what": "The alt attribute describes a picture. getByAltText() finds the image by that description.",
+  "name": "The value of the alt attribute.",
+  "note": "getByAltText() → toBeVisible(), toHaveAttribute(\"src\")",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"4\" fill=\"#0284C7\"></rect><circle cx=\"8\" cy=\"9\" r=\"2.2\" fill=\"#F59E0B\"></circle><path d=\"M3 19l6-7 4 4 3-3 5 6z\" fill=\"#FFFFFF\"></path></svg>",
+  "examples": [
+   {
+    "title": "Image",
+    "badge": "<img>",
+    "html": "<img alt=\"Playwright Mascot\" src=\"/img/2.webp\" width=\"96\">",
+    "code": "const mascot = page.getByAltText('Playwright Mascot');\nawait expect(mascot).toBeVisible();\nawait expect(mascot).toHaveAttribute('src', '/img/2.webp');"
+   }
+  ]
+ },
+ "avatar": {
+  "title": "Avatar",
+  "category": "Images",
+  "summary": "Check the size of a user picture.",
+  "locator": "page.getByAltText('Profile photo')",
+  "what": "Avatars are small images of a person or character. Their alt text is the steadiest way to find them.",
+  "name": "The value of the alt attribute.",
+  "note": "getByAltText() → toBeVisible(), toHaveAttribute(\"width\")",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#7C3AED\"></circle><circle cx=\"12\" cy=\"9.5\" r=\"3.5\" fill=\"#FFFFFF\"></circle><path d=\"M5.5 18.5a7.5 7.5 0 0 1 13 0 10 10 0 0 1-13 0z\" fill=\"#FFFFFF\"></path></svg>",
+  "examples": [
+   {
+    "title": "Avatar",
+    "badge": "<img>",
+    "html": "<img alt=\"Profile photo\" src=\"/img/7.webp\" width=\"96\">",
+    "code": "const avatar = page.getByAltText('Profile photo');\nawait expect(avatar).toBeVisible();\nawait expect(avatar).toHaveAttribute('width', '96');"
+   }
+  ]
+ },
+ "image-link": {
+  "title": "Image Link",
+  "category": "Links",
+  "summary": "Click a picture that works as a link.",
+  "locator": "page.getByAltText('Quest map')",
+  "what": "When an image is the only content of a link, its alt text also names the link. Clicking the image follows it.",
+  "name": "The value of the alt attribute on the image.",
+  "note": "click() → toHaveURL(), toHaveAttribute(\"href\")",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"3\" fill=\"#16A34A\"></rect><path d=\"M8.5 5v14M15.5 5v14\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"11\" r=\"2.6\" fill=\"#F59E0B\"></circle></svg>",
+  "examples": [
+   {
+    "title": "Image Link",
+    "badge": "<a><img></a>",
+    "html": "<a href=\"#map\"><img alt=\"Quest map\" src=\"/img/8.webp\" width=\"96\"></a>",
+    "code": "await page.getByAltText('Quest map').click();\nawait expect(page).toHaveURL(/#map$/);"
+   }
+  ]
+ }
+}
