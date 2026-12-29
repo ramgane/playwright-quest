@@ -1,6 +1,7 @@
 // AJV Testing: the list of test APIs, each with its rule and a button to send the request
 import { highlight } from './highlight';
 import './projects.css';
+import { withLoader } from './sending';
 
 // [group, icon, [[api, keyword, passing response, what ?broken=true returns]]]
 const GROUPS = [
@@ -63,7 +64,12 @@ export function ajvPage(home) {
   const main = doc.querySelector('main');
   main.className = 'pp';
   main.innerHTML = `<div class="pp-wrap">
-    <aside class="pp-side"><h2>AJV Testing</h2><nav aria-label="Keyword groups">${GROUPS.map(([name, glyph, apis]) => `<a href="#${slug(name)}">${icon(glyph)}<span><b>${name}</b><small>${apis.length} ${apis.length > 1 ? 'APIs' : 'API'}</small></span></a>`).join('')}</nav></aside>
+    <aside aria-label="AJV keyword groups" class="ajv-side">
+      <div class="lm">
+        <div class="lm-head"><div class="flex items-center gap-3"><span class="lm-badge">${icon('fact_check')}</span><div><p class="lm-eyebrow">Playwright API</p><h2>AJV Testing</h2></div></div>
+          <button id="sidebar-mobile-toggle" type="button" aria-expanded="false" aria-controls="locator-sidebar-nav" class="lg:hidden"><span id="sidebar-mobile-label">Groups</span> ${icon('expand_more')}</button></div>
+        <nav id="locator-sidebar-nav" aria-label="Keyword groups" class="hidden lg:block">${GROUPS.map(([name, glyph], n) => `<a href="#${slug(name)}" class="locator-nav-btn"${n ? '' : ' aria-current="page"'}><span class="lm-icon">${icon(glyph)}</span><span>${name}</span></a>`).join('')}</nav>
+      </div></aside>
     <div class="pp-main">
       <section class="pp-card"><h1>AJV Testing</h1><p>${TOTAL} test APIs, one for each AJV method, keyword and format. Write your schema in your own test project and check it against these responses.</p>
         <p>Every API is a <code>GET</code> with no login. Add <code>?broken=true</code> to get data that your schema should reject.</p></section>
@@ -74,13 +80,20 @@ export function ajvPage(home) {
 
 export function mountAjv(root) {
   root.addEventListener('click', async (e) => {
+    const link = e.target.closest('.ajv-side .locator-nav-btn');
+    if (link) {
+      root.querySelectorAll('.ajv-side .locator-nav-btn').forEach((a) => a.removeAttribute('aria-current'));
+      link.setAttribute('aria-current', 'page');
+    }
     const button = e.target.closest('.pp-send');
     if (!button) return;
     const out = button.closest('.pp-end').querySelector('.pp-out');
-    try {
-      const res = await fetch(button.dataset.url);
-      const body = JSON.stringify(await res.json(), null, 2);
-      out.innerHTML = highlight(`// GET ${button.dataset.url}\n// ${res.status} ${res.statusText}\n${body}`);
-    } catch { out.textContent = 'Request failed'; }
+    await withLoader(button, out, async () => {
+      try {
+        const res = await fetch(button.dataset.url);
+        const body = JSON.stringify(await res.json(), null, 2);
+        out.innerHTML = highlight(`// GET ${button.dataset.url}\n// ${res.status} ${res.statusText}\n${body}`);
+      } catch { out.textContent = 'Request failed'; }
+    });
   });
 }

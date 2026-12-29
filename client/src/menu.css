@@ -33,3 +33,7 @@ pre.hero-code,pre.hero-code code{white-space:pre-wrap!important;overflow-wrap:an
 .demo #out{overflow-wrap:anywhere;max-width:100%}
 .demo pre#out{width:100%;max-height:280px;overflow:auto;white-space:pre-wrap;font:600 13px/1.5 ui-monospace,monospace;text-align:left}
 .demo pre#out:empty{display:none}
+.is-sending{opacity:.75;cursor:progress!important}
+.is-sending::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:send-spin .7s linear infinite}
+@keyframes send-spin{to{transform:rotate(360deg)}}
+@media(min-width:1024px){.ajv-side{position:sticky;top:var(--below-tabs,140px);align-self:start;max-height:calc(100vh - var(--below-tabs,140px) - 12px);overflow-y:auto}}

@@ -15,6 +15,7 @@ import { projectsPage, mountProjects } from './projectsPage';
 import { PROJECTS } from './projectDocs';
 import { ajvPage, mountAjv } from './ajvPage';
 import { mountNav } from './tabs';
+import { mountBddShop } from './bddShop';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
 const path = location.pathname.replace(/\/+$/, '') || '/';
@@ -118,4 +119,6 @@ function App() {
   if (error) return <p style={{ padding: 32 }}>Could not load this page. Check the API server and reload.</p>;
   return <div ref={ref} onClick={start} style={{ display: 'contents' }} />;
 }
-createRoot(document.getElementById('root')).render(<App />);
+const bdd = path.match(/^\/(?:practice-ui|practice\/ui-testing)\/bdd(?:\/([\w-]+))?$/);
+if (bdd) mountBddShop(document.getElementById('root'), bdd[1]);
+else createRoot(document.getElementById('root')).render(<App />);

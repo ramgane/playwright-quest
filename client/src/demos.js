@@ -1,3 +1,4 @@
+import { withLoader } from './sending';
 // Small behaviours for the practice examples. Everything is plain HTML in the page, no iframes.
 const $ = (id) => document.getElementById(id);
 
@@ -131,7 +132,7 @@ const RUN = {
   choose: (out) => { const input = Object.assign(document.createElement('input'), { type: 'file' }); input.onchange = () => show(out, input.files[0].name); input.click(); },
   popup: () => window.open('/about'),
   frame: (out) => { const old = out.parentNode.querySelector('iframe'); if (old) old.remove(); else out.after(Object.assign(document.createElement('iframe'), { src: '/img/logo.svg', title: 'Demo frame' })); },
-  socket: (out) => { new WebSocket(`ws://${location.host}/api/demo/socket`); show(out, 'Socket opened by the page'); },
+  socket: (out) => { new WebSocket(`${location.origin.replace('http', 'ws')}/api/demo/socket`); show(out, 'Socket opened by the page'); },
   worker: (out) => { new Worker(URL.createObjectURL(new Blob(['self.close()'], { type: 'text/javascript' }))); show(out, 'Worker started'); },
 };
 
@@ -155,7 +156,7 @@ async function send(button) {
 }
 
 export function mountDemos(root) {
-  root.querySelectorAll('.demo [data-api]').forEach((el) => el.addEventListener('click', () => send(el)));
+  root.querySelectorAll('.demo [data-api]').forEach((el) => el.addEventListener('click', () => withLoader(el, el.closest('.demo').querySelector('#out'), () => send(el))));
   root.querySelectorAll('.demo [data-run]').forEach((el) => {
     el.addEventListener('click', () => RUN[el.dataset.run](el.closest('.demo').querySelector('#out'), el));
   });

@@ -1,3 +1,4 @@
+import { withLoader } from './sending';
 // Project Practices: a side menu of exercises, task steps and Swagger-style API documentation
 import { PROJECTS } from './projectDocs';
 import { RULES } from './apiRules';
@@ -110,16 +111,19 @@ export function mountProjects(root) {
     const token = root.querySelector('#pp-token');
     const body = box.querySelector('.pp-body')?.value;
     if (path.includes('{')) { out.textContent = 'Replace the value in { } with a real id first.'; return; }
-    try {
-      const res = await fetch(`/api/projects${path}`, { method: button.dataset.method, body, headers: {
-        ...(body && { 'Content-Type': 'application/json' }),
-        ...(box.dataset.auth === 'true' && token.value && { Authorization: `Bearer ${token.value.trim()}` }),
-      } });
-      const text = await res.text();
-      let shown = text;
-      try { const json = JSON.parse(text); if (json.token) token.value = json.token; shown = JSON.stringify(json, null, 2); } catch { /* empty body */ }
-      out.innerHTML = highlight(`${res.status} ${res.statusText}\n${shown}`);
-      box.querySelector('.pp-tab[data-tab="res"]').click();
-    } catch { out.textContent = 'Request failed'; }
+    box.querySelector('.pp-tab[data-tab="res"]').click();
+    await withLoader(button, out, async () => {
+      try {
+        const res = await fetch(`/api/projects${path}`, { method: button.dataset.method, body, headers: {
+          ...(body && { 'Content-Type': 'application/json' }),
+          ...(box.dataset.auth === 'true' && token.value && { Authorization: `Bearer ${token.value.trim()}` }),
+        } });
+        const text = await res.text();
+        let shown = text;
+        try { const json = JSON.parse(text); if (json.token) token.value = json.token; shown = JSON.stringify(json, null, 2); } catch { /* empty body */ }
+        out.innerHTML = highlight(`${res.status} ${res.statusText}\n${shown}`);
+        box.querySelector('.pp-tab[data-tab="res"]').click();
+      } catch { out.textContent = 'Request failed'; }
+    });
   });
 }
