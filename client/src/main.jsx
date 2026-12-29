@@ -13,6 +13,7 @@ import './detail.css';
 import './menu.css';
 import { projectsPage, mountProjects } from './projectsPage';
 import { PROJECTS } from './projectDocs';
+import { ajvPage, mountAjv } from './ajvPage';
 import { mountNav } from './tabs';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
@@ -29,6 +30,8 @@ const START = ['Start Your Journey', 'Get Started'];
 // /practice-api/projects and one page per exercise
 const [, projectSlug] = path.match(/^\/practice-api\/projects(?:\/([\w-]+))?$/) || [];
 const projectKey = /^\/practice-api\/projects(\/|$)/.test(path) ? (Object.hasOwn(PROJECTS, projectSlug ?? '') ? projectSlug : 'users') : undefined;
+
+const isAjv = path === '/practice-api/ajv';
 
 const get = (name) => fetch(`/api/content/${name}`).then((r) => (r.ok ? r.json() : Promise.reject()));
 
@@ -79,7 +82,10 @@ function App() {
   const ref = useRef();
   const [error, setError] = useState(false);
   useEffect(() => {
-    const load = path === '/' ? get('home') : projectKey ? get('practice').then((hub) => {
+    const load = path === '/' ? get('home') : isAjv ? get('practice').then((hub) => {
+      titled('AJV Testing');
+      return { ...ajvPage(hub), script: menuOnly(hub.script), mount: mountAjv };
+    }) : projectKey ? get('practice').then((hub) => {
       titled(PROJECTS[projectKey].title);
       return { ...projectsPage(hub, projectKey), script: menuOnly(hub.script), mount: mountProjects };
     }) : practice ? get('practice').then((hub) => ({ ...hub, icons: true }))
@@ -102,7 +108,7 @@ function App() {
       page.mount?.(ref.current);
       if (page.icons) mount3dIcons(ref.current);
       mountForms(ref.current);
-      if (/^\/practice(-ui|-api|\/(ui|api)-testing)/.test(path)) mountNav(ref.current, projectKey ? 'api-projects' : METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
+      if (/^\/practice(-ui|-api|\/(ui|api)-testing)/.test(path)) mountNav(ref.current, isAjv ? 'api-ajv' : projectKey ? 'api-projects' : METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
     }).catch(() => setError(true));
   }, []);
   const start = (e) => {

@@ -15,6 +15,7 @@ app.get('/api/content/:name', (req, res) =>
   Object.hasOwn(content, req.params.name) ? res.json(content[req.params.name]) : res.status(404).json({ message: 'Content not found' }));
 app.use('/api/practice', require('./practice-api'));
 app.use('/api/projects', require('./projects'));
+app.use('/api/ajv', require('./ajv-api'));
 app.use('/api/demo', require('./demo'));
 app.use('/api', require('./forms'));
 module.exports = app;

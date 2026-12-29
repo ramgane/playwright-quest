@@ -8,7 +8,7 @@ export function mountNav(root, group) {
     ['storage', '/practice-ui/cookies', 'database', 'Storage'], ['permissions', '/practice-ui/permissions', 'verified_user', 'Permissions']];
   const api = group.startsWith('api-');
   const shown = api ? [['api-request', '/practice-api', 'upload', 'Request Methods'], ['api-response', '/practice-api/api-response-information', 'download', 'Response Methods'],
-    ['api-assertion', '/practice-api/api-response-assertions', 'task_alt', 'Assertion Methods'], ['api-projects', '/practice-api/projects', 'rocket_launch', 'Project Practices']] : tabs;
+    ['api-assertion', '/practice-api/api-response-assertions', 'task_alt', 'Assertion Methods'], ['api-projects', '/practice-api/projects', 'rocket_launch', 'Project Practices'], ['api-ajv', '/practice-api/ajv', 'fact_check', 'AJV Testing']] : tabs;
   header.insertAdjacentHTML('beforeend', `<nav class="method-tabs" aria-label="Method type"><div>${shown.map(([name, href, icon, label]) =>
     `<a href="${href}"${name === group ? ' aria-current="page"' : ''}><span class="material-symbols-outlined" aria-hidden="true">${icon}</span>${label}</a>`).join('')}</div></nav>`);
   if (api) toApi(root);

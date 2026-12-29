@@ -1,5 +1,7 @@
 // Project Practices: a side menu of exercises, task steps and Swagger-style API documentation
 import { PROJECTS } from './projectDocs';
+import { RULES } from './apiRules';
+import { highlight } from './highlight';
 import './projects.css';
 
 const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -18,32 +20,47 @@ const HINTS = {
   board: ['POST /auth/login as member.', 'POST /board/projects.', 'POST /board/projects/{id}/tasks three times.', 'GET the tasks with sort=title and limit=2.', 'PATCH /board/tasks/{id} one status at a time.', 'PATCH from todo straight to done.', 'DELETE the project, then list its tasks.'],
   environments: ['POST /auth/login as devops.', 'POST /env/environments.', 'POST a deployment immediately.', 'Use expect.poll on GET /env/environments/{id}.', 'POST a deployment with a version.', 'PATCH the environment with size.', 'Log in as viewer and try to create.', 'Log in with expiresIn: 1 and wait.', 'DELETE the environment.'],
 };
-const OPTIONAL = ['role', 'expiresIn'];
-const table = (heads, rows) => `<div class="pp-scroll"><table><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const table = (heads, rows, kind = '') => `<div class="pp-scroll"><table class="${kind}"><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
 
-function endpoint([method, path, what, body, responses, auth = true]) {
+const badge = (label, on) => `<span class="pp-badge${on ? ' on' : ''}">${label}</span>`;
+
+function endpoint(key, [method, path, what, body, responses, auth = true]) {
   const [route, query] = path.split('?');
-  const params = [
-    ...[...route.matchAll(/\{(\w+)\}/g)].map((m) => [`<code>${m[1]}</code>`, 'path', 'number', 'Yes', 'from an earlier response']),
-    ...[...new URLSearchParams(query || '')].map(([k, v]) => [`<code>${k}</code>`, 'query', Number(v) ? 'number' : 'string', 'No', esc(v)]),
-    ...Object.entries(body || {}).map(([k, v]) => [`<code>${k}</code>`, 'body', typeof v, OPTIONAL.includes(k) || method === 'PATCH' && k === 'name' ? 'No' : 'Yes', esc(v)]),
-  ];
+  const rule = RULES[key][`${method} ${route}`];
+  const example = { ...Object.fromEntries([...new URLSearchParams(query || '')]), ...body };
+  const location = (name) => (route.includes(`{${name}}`) ? 'path' : ['GET', 'DELETE'].includes(method) ? 'query' : 'body');
+  const fields = Object.entries(rule.fields).map(([name, [need, text]]) => {
+    const where = location(name);
+    const type = where === 'path' || ['page', 'limit', 'maxPrice'].includes(name) || typeof example[name] === 'number' || name === 'productId' ? 'number' : 'string';
+    return [`<code>${name}</code>`, where, type, badge(need, need === 'Required'), esc(text), name in example ? `<code>${esc(example[name])}</code>` : where === 'path' ? 'from a response' : '—'];
+  });
+  const listed = responses.split(' · ').map((r) => { const [code, ...text] = r.split(' '); return [code, text.join(' ') || 'Success']; });
+  // Add any status the test cases use that the short summary leaves out
+  const defaults = { 400: 'invalid input', 401: 'missing, invalid or expired token', 403: 'your role cannot do this', 404: 'not found' };
+  rule.cases.forEach(([, , code]) => { if (!listed.some(([c]) => c === code)) listed.push([code, defaults[code] || 'see test cases']); });
+  listed.sort((x, y) => x[0] - y[0]);
+  const status = (code) => `<b class="pp-code-${code[0]}">${code}</b>`;
+  const cases = [...rule.cases].sort((x, y) => x[0].localeCompare(y[0]));
   const data = body ? JSON.stringify(body) : '';
   const opts = [auth && 'headers: { Authorization: `Bearer ${token}` }', body && `data: ${data}`].filter(Boolean);
   const playwright = `const response = await request.${method.toLowerCase()}('/api/projects${path}'${opts.length ? `, {\n  ${opts.join(',\n  ')},\n}` : ''});\nexpect(response.status()).toBe(${parseInt(responses, 10)});`;
   const curl = [`curl -X ${method} "$BASE_URL/api/projects${path}"`, auth && '-H "Authorization: Bearer $TOKEN"', body && '-H "Content-Type: application/json"', body && `-d '${data}'`].filter(Boolean).join(' \\\n  ');
   return `<details class="pp-end ${method}" data-auth="${auth}">
     <summary><span class="pp-m">${method}</span><code>${esc(path)}</code><span class="pp-what">${what}</span>${icon(auth ? 'lock' : 'lock_open')}${icon('expand_more')}</summary>
-    <div class="pp-split"><div>
-      <h4>Parameters</h4>${params.length ? table(['Field', 'In', 'Type', 'Required', 'Example'], params) : '<p>None</p>'}
-      <h4>Responses</h4>${table(['Status', 'Meaning'], responses.split(' · ').map((r) => { const [code, ...text] = r.split(' '); return [`<b class="pp-code-${code[0]}">${code}</b>`, text.join(' ') || 'Success']; }))}
+    <div class="pp-body-doc">
+      <p class="pp-who">${icon('person')}<b>Who can call it:</b> ${rule.who}</p>
+      <h4>Request fields</h4>${fields.length ? table(['Field', 'In', 'Type', 'Required?', 'Rule', 'Example'], fields, 'pp-fields') : '<p class="pp-none">This request has no fields.</p>'}
+      <h4>Responses</h4>${table(['Status', 'Meaning'], listed.map(([code, text]) => [status(code), text]), 'pp-responses')}
+      <h4>Validate in the response</h4><ul class="pp-checks">${rule.checks.map((c) => `<li>${icon('check_circle')}<span>${esc(c)}</span></li>`).join('')}</ul>
+      <h4>Test cases to cover</h4>${table(['Priority', 'Test case', 'Expected'], cases.map(([level, text, code]) => [badge(level === 'M' ? 'Mandatory' : 'Optional', level === 'M'), esc(text), status(code)]), 'pp-cases')}
+      <h4>Code</h4><div class="pp-code">
+        <div class="pp-bar">${[['pw', 'Playwright'], ['curl', 'cURL'], ['res', 'Response']].map(([id, name], i) => `<button type="button" class="pp-tab" data-tab="${id}" aria-selected="${!i}">${name}</button>`).join('')}<button type="button" class="pp-copy" data-copy-code="${esc(playwright)}">${icon('content_copy')} Copy</button></div>
+        <pre data-tab="pw">${highlight(playwright)}</pre><pre data-tab="curl" hidden>${highlight(curl)}</pre><pre class="pp-out" data-tab="res" role="status" hidden></pre>
+      </div>
       <h4>Try it out</h4><label>Path <input class="pp-path" value="${esc(path)}"></label>
       ${body ? `<label>Request body <textarea class="pp-body" rows="3">${esc(data)}</textarea></label>` : ''}
       <button type="button" class="pp-send" data-method="${method}">Send request</button>
-    </div><div class="pp-code">
-      <div class="pp-bar">${[['pw', 'Playwright'], ['curl', 'cURL'], ['res', 'Response']].map(([id, name], i) => `<button type="button" class="pp-tab" data-tab="${id}" aria-selected="${!i}">${name}</button>`).join('')}<button type="button" class="pp-copy" data-copy-code="${esc(playwright)}">${icon('content_copy')} Copy</button></div>
-      <pre data-tab="pw">${esc(playwright)}</pre><pre data-tab="curl" hidden>${esc(curl)}</pre><pre class="pp-out" data-tab="res" role="status" hidden></pre>
-    </div></div></details>`;
+    </div></details>`;
 }
 
 export function projectsPage(home, key) {
@@ -60,10 +77,11 @@ export function projectsPage(home, key) {
       <section class="pp-card"><h2>${icon('checklist')} Your tasks</h2><ol class="pp-flow">${p.tasks.map((task, i) => `<li><button type="button" class="pp-step" aria-pressed="${!i}" data-hint="${esc(HINTS[key][i])}"><b>${i + 1}</b><span>${task}</span></button></li>`).join('')}</ol>
         <p class="pp-hint" role="status"><strong>Hint:</strong> <span>${esc(HINTS[key][0])}</span></p></section>
       <section class="pp-card"><h2>${icon('api')} API documentation</h2>
-        <label class="pp-token">Token <input id="pp-token" placeholder="Send the login request to fill this"></label>${p.endpoints.map(endpoint).join('')}</section>
+        <label class="pp-token">Token <input id="pp-token" placeholder="Send the login request to fill this"></label>
+        <p class="pp-legend">${badge('Mandatory', true)} your tests must cover it ${badge('Optional')} good to add for extra coverage. Fields are marked Required or Optional.</p>${p.endpoints.map((e) => endpoint(key, e)).join('')}</section>
       <section class="pp-card"><details class="pp-task"><summary>${icon('lightbulb')}<span>Show the full Playwright solution</span>${icon('expand_more')}</summary>
         <p>Set <code>use.baseURL</code> to this site in your Playwright config.</p><button type="button" class="pp-copy solid" data-copy-code="${esc(p.solution)}">Copy solution</button>
-        <pre>${esc(`test('${p.title}', async ({ request }) => {\n${p.solution.replace(/^/gm, '  ')}\n});`)}</pre></details></section>
+        <pre>${highlight(`test('${p.title}', async ({ request }) => {\n${p.solution.replace(/^/gm, '  ')}\n});`)}</pre></details></section>
     </div></div>`;
   return { ...home, html: doc.body.innerHTML };
 }
@@ -100,7 +118,7 @@ export function mountProjects(root) {
       const text = await res.text();
       let shown = text;
       try { const json = JSON.parse(text); if (json.token) token.value = json.token; shown = JSON.stringify(json, null, 2); } catch { /* empty body */ }
-      out.textContent = `${res.status} ${res.statusText}\n${shown}`;
+      out.innerHTML = highlight(`${res.status} ${res.statusText}\n${shown}`);
       box.querySelector('.pp-tab[data-tab="res"]').click();
     } catch { out.textContent = 'Request failed'; }
   });
