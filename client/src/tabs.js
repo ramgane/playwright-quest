@@ -5,6 +5,7 @@ export function mountNav(root, group) {
   // The tabs live inside the sticky header, so the two can never drift apart or cover each other
   const tabs = [['locator', '/practice-ui', 'my_location', 'Locator Methods'], ['action', '/practice-ui/mouse-actions', 'touch_app', 'Action Methods'],
     ['expect', '/practice-ui/expect-intro', 'fact_check', 'Expectation Methods'], ['page', '/practice-ui/navigation', 'web', 'Page Methods'], ['other', '/practice-ui/data-retrieval', 'widgets', 'Other Methods'],
+    ['bdd', '/practice-ui/bdd', 'checklist', 'BDD'],
     ['storage', '/practice-ui/cookies', 'database', 'Storage'], ['permissions', '/practice-ui/permissions', 'verified_user', 'Permissions']];
   const api = group.startsWith('api-');
   const shown = api ? [['api-request', '/practice-api', 'upload', 'Request Methods'], ['api-response', '/practice-api/api-response-information', 'download', 'Response Methods'],

@@ -9,7 +9,7 @@ const content = { home: require('./content/home.json'), practice: require('./con
   'api-http-methods', 'api-request-options', 'api-url-parameters', 'api-response-information', 'api-response-body', 'api-response-headers', 'api-response-extra', 'api-response-assertions', 'api-value-assertions', 'api-object-assertions', 'api-array-assertions', 'api-string-assertions', 'api-numeric-assertions', 'api-asymmetric-matchers', 'api-negating-assertions',
   'cookies', 'local-storage', 'session-storage', 'storage-state', 'permissions', 'geolocation',
   'navigation', 'page-information', 'screenshot-video', 'javascript-execution', 'wait-events', 'data-retrieval', 'state-checks',
-  'expect-intro', 'visibility-assertions', 'state-assertions', 'text-assertions', 'value-assertions', 'attribute-assertions', 'count-assertions', 'page-assertions', 'accessibility-assertions', 'visual-assertions', 'value-matchers', 'numeric-assertions', 'asymmetric-matchers', 'negating-assertions', 'assertion-options']
+  'bdd', 'expect-intro', 'visibility-assertions', 'state-assertions', 'text-assertions', 'value-assertions', 'attribute-assertions', 'count-assertions', 'page-assertions', 'accessibility-assertions', 'visual-assertions', 'value-matchers', 'numeric-assertions', 'asymmetric-matchers', 'negating-assertions', 'assertion-options']
   .forEach((name) => { content[name] = require(`./content/${name}.json`); });
 app.get('/api/content/:name', (req, res) =>
   Object.hasOwn(content, req.params.name) ? res.json(content[req.params.name]) : res.status(404).json({ message: 'Content not found' }));

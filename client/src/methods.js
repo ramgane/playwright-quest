@@ -64,6 +64,9 @@ export const METHODS = Object.fromEntries([
   { slug: "geolocation", name: "Geolocation", heading: "Geolocation", text: "Simulate where the user is.", sample: "await context.grantPermissions(['geolocation']);\nawait context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 });\nawait page.getByRole('button', { name: 'Get my location' }).click();\nawait expect(page.locator('#out')).toContainText('13.0827');", fn: 'action', group: 'permissions' },
 ].forEach((m) => { METHODS[m.slug] = m; });
 
+// BDD
+METHODS.bdd = { slug: 'bdd', name: 'BDD', heading: 'BDD with Cucumber.js', text: 'Write behaviour in plain Given, When, Then steps and automate them with Playwright. Download the project from any concept page.', sample: 'Feature: Login\n  Scenario: Valid user\n    When user logs in as "quest_user"\n    Then the cart badge should show 0', fn: 'action', group: 'bdd' };
+
 // API testing
 [
   { slug: "api-http-methods", name: "HTTP Request Methods", heading: "HTTP Request Methods", text: "Send every kind of HTTP request with the request fixture.", sample: "const response = await request.get('/api/practice/users');\nexpect(response.status()).toBe(200);\nconst body = await response.json();\nexpect(body.users.length).toBeGreaterThan(0);", fn: 'action', group: 'api-request' },
