@@ -1,0 +1,82 @@
+{
+ "to-be-visible": {
+  "title": "toBeVisible()",
+  "category": "Visibility Assertions",
+  "summary": "Passes when the element is visible.",
+  "locator": "await expect(page.locator('#msg')).toBeVisible()",
+  "what": "Passes when the element is visible.",
+  "syntax": "await expect(locator).toBeVisible(\u2026)",
+  "options": "timeout",
+  "use": "A success message appears.",
+  "fn": "toBeVisible()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M4 12q8-9 16 0q-8 9-16 0zM12 12h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeVisible()",
+    "badge": "toBeVisible()",
+    "html": "<p id=\"msg\">Welcome</p>",
+    "code": "await expect(page.locator('#msg')).toBeVisible();"
+   }
+  ]
+ },
+ "to-be-hidden": {
+  "title": "toBeHidden()",
+  "category": "Visibility Assertions",
+  "summary": "Passes when the element is hidden or absent.",
+  "locator": "await expect(page.locator('#msg')).toBeHidden()",
+  "what": "Passes when the element is hidden or absent.",
+  "syntax": "await expect(locator).toBeHidden(\u2026)",
+  "options": "timeout",
+  "use": "A spinner goes away.",
+  "fn": "toBeHidden()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M4 12q8-9 16 0q-8 9-16 0zM12 12h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeHidden()",
+    "badge": "toBeHidden()",
+    "html": "<p id=\"msg\" hidden>Loading</p>",
+    "code": "await expect(page.locator('#msg')).toBeHidden();"
+   }
+  ]
+ },
+ "to-be-attached": {
+  "title": "toBeAttached()",
+  "category": "Visibility Assertions",
+  "summary": "Passes when the element is in the DOM, even if hidden.",
+  "locator": "await expect(page.locator('#msg')).toBeAttached()",
+  "what": "Passes when the element is in the DOM, even if hidden.",
+  "syntax": "await expect(locator).toBeAttached(\u2026)",
+  "options": "timeout",
+  "use": "Lazy content is mounted.",
+  "fn": "toBeAttached()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M4 12q8-9 16 0q-8 9-16 0zM12 12h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeAttached()",
+    "badge": "toBeAttached()",
+    "html": "<p id=\"msg\" hidden>Template</p>",
+    "code": "await expect(page.locator('#msg')).toBeAttached();"
+   }
+  ]
+ },
+ "to-be-in-viewport": {
+  "title": "toBeInViewport()",
+  "category": "Visibility Assertions",
+  "summary": "Passes when the element intersects the viewport.",
+  "locator": "await expect(page.locator('#msg')).toBeInViewport()",
+  "what": "Passes when the element intersects the viewport.",
+  "syntax": "await expect(locator).toBeInViewport(\u2026)",
+  "options": "timeout",
+  "use": "A sticky bar stays on screen.",
+  "fn": "toBeInViewport()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M4 12q8-9 16 0q-8 9-16 0zM12 12h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeInViewport()",
+    "badge": "toBeInViewport()",
+    "html": "<p id=\"msg\">On screen</p>",
+    "code": "await page.locator('#msg').scrollIntoViewIfNeeded();\nawait expect(page.locator('#msg')).toBeInViewport();"
+   }
+  ]
+ }
+}

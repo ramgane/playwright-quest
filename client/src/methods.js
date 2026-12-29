@@ -10,6 +10,50 @@ export const METHODS = Object.fromEntries([
   method('get-by-test-id', 'GetByTestId', 'getByTestId', 'Locate elements by an id added for testing. Practice the default attribute and a custom one.', "await page.getByTestId('login-button')\n  .click();"),
 ].map((m) => [m.slug, m]));
 
+// Action methods use the same hub and detail pages
+[
+  { slug: "mouse-actions", name: "Mouse Actions", heading: "Mouse Actions", text: "Click, double-click, hover and drag like a real user.", sample: "await page.getByRole('button', { name: 'Login' })\n  .click();", fn: 'action' },
+  { slug: "keyboard-input", name: "Keyboard & Text Input", heading: "Keyboard & Text Input", text: "Enter, clear and control text with the keyboard.", sample: "await page.getByLabel('Name')\n  .fill('Quest Hero');", fn: 'action' },
+  { slug: "checkbox-actions", name: "Checkbox & Radio", heading: "Checkbox & Radio", text: "Select and deselect checkboxes safely.", sample: "await page.getByLabel('I agree')\n  .check();", fn: 'action' },
+  { slug: "dropdown-actions", name: "Dropdown Actions", heading: "Dropdown Actions", text: "Pick options in native select elements.", sample: "await page.getByLabel('Country')\n  .selectOption('in');", fn: 'action' },
+  { slug: "file-upload", name: "File Upload", heading: "File Upload", text: "Attach files to file inputs without the system dialog.", sample: "await page.getByLabel('Upload')\n  .setInputFiles('resume.pdf');", fn: 'action' },
+  { slug: "focus-actions", name: "Focus Actions", heading: "Focus Actions", text: "Give an element focus or take it away.", sample: "await page.getByLabel('Name')\n  .focus();", fn: 'action' },
+  { slug: "scroll-actions", name: "Scroll Actions", heading: "Scroll Actions", text: "Bring elements into view.", sample: "await page.getByText('Terms end')\n  .scrollIntoViewIfNeeded();", fn: 'action' },
+  { slug: "screenshot-action", name: "Screenshot", heading: "Screenshot", text: "Capture elements and pages as images.", sample: "await page.locator('#card')\n  .screenshot();", fn: 'action' },
+  { slug: "touch-actions", name: "Touch Actions", heading: "Touch Actions", text: "Tap elements the way a touchscreen user does.", sample: "await page.getByRole('button', { name: 'Submit' })\n  .tap();", fn: 'action' },
+  { slug: "common-options", name: "Common Options", heading: "Common Options", text: "Options shared by many actions. Not every method supports all of them.", sample: "await page.getByRole('button')\n  .click({ timeout: 5000 });", fn: 'action' },
+].forEach((m) => { METHODS[m.slug] = m; });
+
+// Expectation methods, the third tab
+[
+  { slug: "expect-intro", name: "Introduction to Expect", heading: "Introduction to Expect", text: "What expect() is and how assertions work.", sample: "await expect(page.locator('#msg')).toHaveText('Saved');", fn: 'action', group: 'expect' },
+  { slug: "visibility-assertions", name: "Visibility Assertions", heading: "Visibility Assertions", text: "Check whether elements are shown.", sample: "await expect(page.locator('#msg')).toBeVisible();", fn: 'action', group: 'expect' },
+  { slug: "state-assertions", name: "Element State Assertions", heading: "Element State Assertions", text: "Check the state of controls.", sample: "await expect(page.locator('#btn')).toBeEnabled();", fn: 'action', group: 'expect' },
+  { slug: "text-assertions", name: "Text Assertions", heading: "Text Assertions", text: "Check the text of elements.", sample: "await expect(page.locator('.row')).toHaveText(['Apple', 'Mango']);\nawait expect(page.locator('.row').first()).toHaveText(/app/i);", fn: 'action', group: 'expect' },
+  { slug: "value-assertions", name: "Input Value Assertions", heading: "Input Value Assertions", text: "Check what form fields hold.", sample: "await expect(page.locator('#f')).toHaveValue('Quest');", fn: 'action', group: 'expect' },
+  { slug: "attribute-assertions", name: "Attribute & Property Assertions", heading: "Attribute & Property Assertions", text: "Check attributes, classes, styles and properties.", sample: "await expect(page.locator('#a')).toHaveAttribute('href', '/about');", fn: 'action', group: 'expect' },
+  { slug: "count-assertions", name: "Count Assertions", heading: "Count Assertions", text: "Check how many elements match.", sample: "await expect(page.locator('.row')).toHaveCount(2);", fn: 'action', group: 'expect' },
+  { slug: "page-assertions", name: "Page Assertions", heading: "Page Assertions", text: "Check the page address and title.", sample: "await expect(page).toHaveURL(/to-have-url/);", fn: 'action', group: 'expect' },
+  { slug: "accessibility-assertions", name: "Accessibility Assertions", heading: "Accessibility Assertions", text: "Check what assistive technology is told.", sample: "await expect(page.locator('#btn')).toHaveAccessibleName('Close dialog');", fn: 'action', group: 'expect' },
+  { slug: "visual-assertions", name: "Visual Assertions", heading: "Visual Assertions", text: "Compare screenshots with a saved baseline.", sample: "await expect(page.locator('#box'))\n  .toHaveScreenshot('box.png', { maxDiffPixels: 20 });", fn: 'action', group: 'expect' },
+  { slug: "value-matchers", name: "JavaScript Value Assertions", heading: "JavaScript Value Assertions", text: "Check variables, strings, arrays and objects.", sample: "const code = 200;\nexpect(code).toBe(200);", fn: 'action', group: 'expect' },
+  { slug: "numeric-assertions", name: "Numeric Assertions", heading: "Numeric Assertions", text: "Compare numbers.", sample: "const score = 75;\nexpect(score).toBeGreaterThan(40);", fn: 'action', group: 'expect' },
+  { slug: "asymmetric-matchers", name: "Asymmetric Matchers", heading: "Asymmetric Matchers", text: "Flexible placeholders inside other assertions.", sample: "const data = { id: 7, name: 'Ram Ganesh', tags: ['ui', 'api'], price: 9.999 };\nexpect(data.id).toEqual(expect.any(Number));", fn: 'action', group: 'expect' },
+  { slug: "negating-assertions", name: "Negating Assertions", heading: "Negating Assertions", text: "Put .not before a matcher to reverse it.", sample: "await expect(page.locator('#msg')).not.toBeVisible();", fn: 'action', group: 'expect' },
+  { slug: "assertion-options", name: "Common Assertion Options", heading: "Common Assertion Options", text: "Options that adjust how web assertions compare and wait.", sample: "await expect(page.locator('#msg'))\n  .toBeVisible({ timeout: 10000 });", fn: 'action', group: 'expect' },
+].forEach((m) => { METHODS[m.slug] = m; });
+
+// Page methods and other locator methods
+[
+  { slug: "navigation", name: "Navigation Methods", heading: "Navigation Methods", text: "Move between pages.", sample: "await page.goto('/practice-ui');\nawait expect(page).toHaveURL(/practice-ui/);", fn: 'action', group: 'page' },
+  { slug: "page-information", name: "Page Information Methods", heading: "Page Information Methods", text: "Read facts about the page.", sample: "expect(page.url()).toContain('/url');", fn: 'action', group: 'page' },
+  { slug: "screenshot-video", name: "Screenshot & Video Methods", heading: "Screenshot & Video Methods", text: "Capture pictures and recordings.", sample: "await page.screenshot({\n  path: 'page.png',\n  fullPage: true,\n  animations: 'disabled',\n});", fn: 'action', group: 'page' },
+  { slug: "javascript-execution", name: "JavaScript Execution", heading: "JavaScript Execution", text: "Run JavaScript inside the browser.", sample: "const text = await page.evaluate(() => {\n  const el = document.querySelector('#msg');\n  el.style.color = 'green';\n  return el.textContent;\n});\nexpect(text).toBe('Hello Quest');", fn: 'action', group: 'page' },
+  { slug: "wait-events", name: "Wait Methods & Events", heading: "Wait Methods & Events", text: "Wait for the right moment and react to browser events.", sample: "await page.locator('#go').click();\nawait page.waitForURL(/done=1/);", fn: 'action', group: 'page' },
+  { slug: "data-retrieval", name: "Read / Data Methods", heading: "Read / Data Methods", text: "Retrieve information from elements.", sample: "const text = await page.locator('#box').innerText();\nexpect(text).toBe('Quest');", fn: 'action', group: 'other' },
+  { slug: "state-checks", name: "State Check Methods", heading: "State Check Methods", text: "Get true or false about an element. Use expect() for assertions.", sample: "const result = await page.locator('#msg').isVisible();\nexpect(result).toBe(true);", fn: 'action', group: 'other' },
+].forEach((m) => { METHODS[m.slug] = m; });
+
 // CSS, XPath and Filtering: the same card hub, but their pages run locators against a live target
 const selectors = (slug, name, fn, text, sample) => ({ ...method(slug, name, fn, text, sample), heading: name });
 

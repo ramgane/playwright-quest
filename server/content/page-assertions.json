@@ -1,0 +1,42 @@
+{
+ "to-have-url": {
+  "title": "toHaveURL()",
+  "category": "Page Assertions",
+  "summary": "Checks the current URL. This example matches this page.",
+  "locator": "await expect(page).toHaveURL(/to-have-url/)",
+  "what": "Checks the current URL. This example matches this page.",
+  "syntax": "await expect(page).toHaveURL(url)",
+  "options": "timeout",
+  "use": "Navigation after login.",
+  "fn": "toHaveURL()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 6h14v12H5zM5 10h14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveURL()",
+    "badge": "toHaveURL()",
+    "html": "<p>Look at the address bar.</p>",
+    "code": "await expect(page).toHaveURL(/to-have-url/);"
+   }
+  ]
+ },
+ "to-have-title": {
+  "title": "toHaveTitle()",
+  "category": "Page Assertions",
+  "summary": "Checks the document title. This example matches this page.",
+  "locator": "await expect(page).toHaveTitle(/toHaveTitle/)",
+  "what": "Checks the document title. This example matches this page.",
+  "syntax": "await expect(page).toHaveTitle(title)",
+  "options": "timeout",
+  "use": "The right page opened.",
+  "fn": "toHaveTitle()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 6h14v12H5zM5 10h14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveTitle()",
+    "badge": "toHaveTitle()",
+    "html": "<p>Look at the browser tab.</p>",
+    "code": "await expect(page).toHaveTitle(/toHaveTitle/);"
+   }
+  ]
+ }
+}

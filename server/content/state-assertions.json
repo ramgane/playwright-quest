@@ -1,0 +1,122 @@
+{
+ "to-be-enabled": {
+  "title": "toBeEnabled()",
+  "category": "Element State Assertions",
+  "summary": "The control is enabled.",
+  "locator": "await expect(page.locator('#btn')).toBeEnabled()",
+  "what": "The control is enabled.",
+  "syntax": "await expect(locator).toBeEnabled(…)",
+  "options": "timeout",
+  "use": "Submit unlocks after input.",
+  "fn": "toBeEnabled()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeEnabled()",
+    "badge": "toBeEnabled()",
+    "html": "<button type=\"button\" id=\"btn\">Save</button>",
+    "code": "await expect(page.locator('#btn')).toBeEnabled();"
+   }
+  ]
+ },
+ "to-be-disabled": {
+  "title": "toBeDisabled()",
+  "category": "Element State Assertions",
+  "summary": "The control is disabled.",
+  "locator": "await expect(page.locator('#btn')).toBeDisabled()",
+  "what": "The control is disabled.",
+  "syntax": "await expect(locator).toBeDisabled(…)",
+  "options": "timeout",
+  "use": "Preventing double submit.",
+  "fn": "toBeDisabled()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeDisabled()",
+    "badge": "toBeDisabled()",
+    "html": "<button type=\"button\" disabled id=\"btn\">Save</button>",
+    "code": "await expect(page.locator('#btn')).toBeDisabled();"
+   }
+  ]
+ },
+ "to-be-editable": {
+  "title": "toBeEditable()",
+  "category": "Element State Assertions",
+  "summary": "The field is enabled and not read-only.",
+  "locator": "await expect(page.locator('#f')).toBeEditable()",
+  "what": "The field is enabled and not read-only.",
+  "syntax": "await expect(locator).toBeEditable(…)",
+  "options": "timeout",
+  "use": "A form is ready for typing.",
+  "fn": "toBeEditable()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeEditable()",
+    "badge": "toBeEditable()",
+    "html": "<input id=\"f\" aria-label=\"Name\">",
+    "code": "await expect(page.locator('#f')).toBeEditable();"
+   }
+  ]
+ },
+ "to-be-focused": {
+  "title": "toBeFocused()",
+  "category": "Element State Assertions",
+  "summary": "The element has keyboard focus.",
+  "locator": "await expect(page.locator('#f')).toBeFocused()",
+  "what": "The element has keyboard focus.",
+  "syntax": "await expect(locator).toBeFocused()",
+  "options": "timeout",
+  "use": "Focus lands on the first field.",
+  "fn": "toBeFocused()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeFocused()",
+    "badge": "toBeFocused()",
+    "html": "<input id=\"f\" aria-label=\"Name\">",
+    "code": "await page.locator('#f').focus();\nawait expect(page.locator('#f')).toBeFocused();"
+   }
+  ]
+ },
+ "to-be-checked": {
+  "title": "toBeChecked()",
+  "category": "Element State Assertions",
+  "summary": "A checkbox or radio is checked.",
+  "locator": "await expect(page.locator('#f')).toBeChecked()",
+  "what": "A checkbox or radio is checked.",
+  "syntax": "await expect(locator).toBeChecked(…)",
+  "options": "timeout",
+  "use": "A preference was saved.",
+  "fn": "toBeChecked()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeChecked()",
+    "badge": "toBeChecked()",
+    "html": "<input id=\"f\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "await expect(page.locator('#f')).toBeChecked();"
+   }
+  ]
+ },
+ "to-be-empty": {
+  "title": "toBeEmpty()",
+  "category": "Element State Assertions",
+  "summary": "An editable element or node has no content.",
+  "locator": "await expect(page.locator('#f')).toBeEmpty()",
+  "what": "An editable element or node has no content.",
+  "syntax": "await expect(locator).toBeEmpty(…)",
+  "options": "timeout",
+  "use": "A form reset cleared the field.",
+  "fn": "toBeEmpty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeEmpty()",
+    "badge": "toBeEmpty()",
+    "html": "<input id=\"f\" aria-label=\"Name\">",
+    "code": "await expect(page.locator('#f')).toBeEmpty();"
+   }
+  ]
+ }
+}

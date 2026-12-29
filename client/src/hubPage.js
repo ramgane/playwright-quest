@@ -2,7 +2,7 @@
 // It keeps the same ids and classes, so the hub script runs search and filters unchanged.
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const paint = (code) => esc(code).replace(/&#39;.*?&#39;|\/.+\/i?(?=\))|\bawait\b|\.(getBy\w+|locator|frameLocator|filter|and)\b/g, (m, fn) =>
+const paint = (code) => esc(code).replace(/&#39;.*?&#39;|\/.+\/i?(?=\))|\bawait\b|\.(getBy\w+|locator|frameLocator|filter|and|click|fill|focus|check|selectOption|setInputFiles|scrollIntoViewIfNeeded|screenshot|to[A-Z]\w+)\b/g, (m, fn) =>
   fn ? `.<span class="text-inverse-primary">${fn}</span>` : `<span class="${m === 'await' ? 'text-secondary-container' : 'text-inverse-primary'}">${m}</span>`);
 
 const PILL = 'filter-pill-btn px-3.5 py-2 rounded-md font-label text-label-md transition-colors duration-state-change';
@@ -49,7 +49,7 @@ export function hubPage(hub, method, entries) {
   sample.innerHTML = `<code>${paint(method.sample)}</code>`;
   const bar = sample.previousElementSibling;
   bar.firstElementChild.lastElementChild.textContent = `${method.slug.replace(/-/g, '_')}.spec.ts`;
-  bar.lastElementChild.textContent = method.fn;
+  bar.lastElementChild.textContent = method.group ? method.group : method.fn === 'action' ? 'actions' : method.fn;
 
   const search = panel.querySelector('#element-search');
   search.setAttribute('aria-label', 'Search pages by title');

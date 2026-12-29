@@ -1,0 +1,62 @@
+{
+ "what-is-expect": {
+  "title": "What is expect()?",
+  "category": "Introduction to Expect",
+  "summary": "expect() takes a value or locator and a matcher describing what should be true.",
+  "locator": "await expect(page.locator('#msg')).toHaveText('Saved')",
+  "what": "expect() takes a value or locator and a matcher describing what should be true.",
+  "syntax": "expect(actual).matcher(expected)",
+  "options": "timeout",
+  "use": "Proving a test really did what it should.",
+  "fn": "What is expect()?",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#4F46E5\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "What is expect()?",
+    "badge": "What is expect()?",
+    "html": "<p id=\"msg\">Saved</p>",
+    "code": "await expect(page.locator('#msg')).toHaveText('Saved');"
+   }
+  ]
+ },
+ "auto-retrying": {
+  "title": "Auto-retrying assertions",
+  "category": "Introduction to Expect",
+  "summary": "Web assertions retry until they pass or the timeout ends. Always await them.",
+  "locator": "await expect(page.locator('#msg')).toBeVisible()",
+  "what": "Web assertions retry until they pass or the timeout ends. Always await them.",
+  "syntax": "await expect(locator).toBeVisible()",
+  "options": "timeout",
+  "use": "Content that appears after loading.",
+  "fn": "Auto-retrying assertions",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#4F46E5\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Auto-retrying assertions",
+    "badge": "Auto-retrying assertions",
+    "html": "<p id=\"msg\">Loaded</p>",
+    "code": "await expect(page.locator('#msg')).toBeVisible();"
+   }
+  ]
+ },
+ "non-retrying": {
+  "title": "Regular assertions",
+  "category": "Introduction to Expect",
+  "summary": "Value assertions check once, immediately, and do not retry.",
+  "locator": "expect(total).toBe(5)",
+  "what": "Value assertions check once, immediately, and do not retry.",
+  "syntax": "expect(total).toBe(5)",
+  "options": "No options",
+  "use": "Checking data you already hold.",
+  "fn": "Regular assertions",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#4F46E5\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Regular assertions",
+    "badge": "Regular assertions",
+    "html": "<p><code>const total = 5;</code></p>",
+    "code": "const total = 5;\nexpect(total).toBe(5);"
+   }
+  ]
+ }
+}

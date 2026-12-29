@@ -1,0 +1,62 @@
+{
+ "scroll-into-view": {
+  "title": "scrollIntoViewIfNeeded()",
+  "category": "Scroll Actions",
+  "summary": "Scrolls only when the element is not fully visible.",
+  "locator": "await end.scrollIntoViewIfNeeded()",
+  "what": "Scrolls only when the element is not fully visible.",
+  "syntax": "locator.scrollIntoViewIfNeeded(options?)",
+  "options": "timeout",
+  "use": "Viewing the end of a terms box.",
+  "fn": "scrollIntoViewIfNeeded()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0284C7\"></rect><path d=\"M12 5v14M8 9l4-4 4 4M8 15l4 4 4-4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "scrollIntoViewIfNeeded()",
+    "badge": "scrollIntoViewIfNeeded()",
+    "html": "<div style=\"height:140px;overflow:auto;border:1px solid #ccc;padding:8px\">\n  <div style=\"height:400px\">Scroll down</div>\n  <p>Terms end</p>\n</div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const end = page.getByText('Terms end');\nawait end.scrollIntoViewIfNeeded();\nawait expect(end).toBeInViewport();"
+   }
+  ]
+ },
+ "auto-scroll": {
+  "title": "Automatic scrolling",
+  "category": "Scroll Actions",
+  "summary": "Actions such as click() scroll to the element by themselves.",
+  "locator": "await page.getByRole('button', { name: 'Accept' }).click()",
+  "what": "Actions such as click() scroll to the element by themselves.",
+  "syntax": "locator.click()",
+  "options": "No extra option is needed.",
+  "use": "Clicking a button below the fold.",
+  "fn": "auto",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0284C7\"></rect><path d=\"M12 5v14M8 9l4-4 4 4M8 15l4 4 4-4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Automatic scrolling",
+    "badge": "auto",
+    "html": "<div style=\"height:140px;overflow:auto;border:1px solid #ccc;padding:8px\">\n  <div style=\"height:400px\">Scroll down</div>\n  <button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Accepted\">Accept</button>\n</div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Accept' }).click();"
+   }
+  ]
+ },
+ "outside-viewport": {
+  "title": "Elements outside the viewport",
+  "category": "Scroll Actions",
+  "summary": "An element can be visible yet off screen.",
+  "locator": "await expect(note).not.toBeInViewport()",
+  "what": "An element can be visible yet off screen. toBeInViewport() tells the difference.",
+  "syntax": "expect(locator).toBeInViewport()",
+  "options": "ratio, timeout",
+  "use": "Checking a back-to-top or lazy-load area.",
+  "fn": "toBeInViewport()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0284C7\"></rect><path d=\"M12 5v14M8 9l4-4 4 4M8 15l4 4 4-4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Elements outside the viewport",
+    "badge": "toBeInViewport()",
+    "html": "<div style=\"height:140px;overflow:auto;border:1px solid #ccc;padding:8px\">\n  <div style=\"height:400px\">Scroll down</div>\n  <p>Footer note</p>\n</div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const note = page.getByText('Footer note');\nawait expect(note).not.toBeInViewport();\nawait note.scrollIntoViewIfNeeded();"
+   }
+  ]
+ }
+}

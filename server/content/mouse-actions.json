@@ -1,0 +1,102 @@
+{
+ "click": {
+  "title": "click()",
+  "category": "Mouse Actions",
+  "summary": "Clicks the centre of an element after it becomes actionable.",
+  "locator": "await page.getByRole('button', { name: 'Login' }).click()",
+  "what": "Clicks the centre of an element after it becomes actionable.",
+  "syntax": "locator.click(options?)",
+  "options": "button, clickCount, delay, modifiers, position",
+  "use": "Submitting a login form.",
+  "fn": "click()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M8 6l9 7-4 .6 2.4 4.4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "click()",
+    "badge": "click()",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Login clicked\">Login</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Login' }).click();\nawait expect(page.locator('#out')).toHaveText('Login clicked');"
+   }
+  ]
+ },
+ "dblclick": {
+  "title": "dblclick()",
+  "category": "Mouse Actions",
+  "summary": "Double-clicks an element.",
+  "locator": "await page.getByRole('button', { name: 'Open file' }).dblclick()",
+  "what": "Double-clicks an element.",
+  "syntax": "locator.dblclick(options?)",
+  "options": "button, delay, modifiers, position",
+  "use": "Opening a file in a file manager.",
+  "fn": "dblclick()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M8 6l9 7-4 .6 2.4 4.4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "dblclick()",
+    "badge": "dblclick()",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"dblclick\" data-msg=\"File opened\">Open file</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Open file' }).dblclick();"
+   }
+  ]
+ },
+ "hover": {
+  "title": "hover()",
+  "category": "Mouse Actions",
+  "summary": "Moves the pointer over an element.",
+  "locator": "await page.getByRole('button', { name: 'Products' }).hover()",
+  "what": "Moves the pointer over an element. Use it to reveal menus and tooltips.",
+  "syntax": "locator.hover(options?)",
+  "options": "modifiers, position",
+  "use": "Opening a navigation submenu.",
+  "fn": "hover()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M8 6l9 7-4 .6 2.4 4.4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "hover()",
+    "badge": "hover()",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"mouseenter\" data-msg=\"Menu: Phones, Laptops\">Products</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Products' }).hover();"
+   }
+  ]
+ },
+ "drag-to": {
+  "title": "dragTo()",
+  "category": "Mouse Actions",
+  "summary": "Drags one element and drops it onto another.",
+  "locator": "await page.locator('#card')\n  .dragTo(page.locator('#done'))",
+  "what": "Drags one element and drops it onto another.",
+  "syntax": "source.dragTo(target, options?)",
+  "options": "sourcePosition, targetPosition",
+  "use": "Moving a task card between columns.",
+  "fn": "dragTo()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M8 6l9 7-4 .6 2.4 4.4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "dragTo()",
+    "badge": "dragTo()",
+    "html": "<div id=\"card\" class=\"drag-card\" draggable=\"true\">Task card</div>\n<div id=\"done\" class=\"drop-zone\" data-on=\"drop\" data-msg=\"Card dropped in Done\">Done</div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const card = page.locator('#card');\nconst done = page.locator('#done');\nawait card.dragTo(done, {\n  sourcePosition: { x: 10, y: 10 },\n  targetPosition: { x: 30, y: 30 },\n});\nawait expect(done).toContainText('Task card');"
+   }
+  ]
+ },
+ "click-options": {
+  "title": "Click options",
+  "category": "Mouse Actions",
+  "summary": "Options change the mouse button, keys held, click point and speed.",
+  "locator": "await page.getByRole('button', { name: 'Item' }).click({ button: 'right', delay: 100 })",
+  "what": "Options change the mouse button, keys held, click point and speed.",
+  "syntax": "locator.click({ button: 'right' })",
+  "options": "button: 'right' · clickCount: 3 · delay: 100 · modifiers: ['Shift'] · position: { x: 10, y: 20 }",
+  "use": "Opening a context menu or Shift-selecting rows.",
+  "fn": "click({…})",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M8 6l9 7-4 .6 2.4 4.4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Click options",
+    "badge": "click({…})",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"contextmenu\" data-msg=\"Context menu opened\">Item</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Item' }).click({ button: 'right', delay: 100 });"
+   }
+  ]
+ }
+}

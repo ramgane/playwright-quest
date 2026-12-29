@@ -1,0 +1,42 @@
+{
+ "to-have-text": {
+  "title": "toHaveText()",
+  "category": "Text Assertions",
+  "summary": "Checks the complete text. Accepts a string, regex or array.",
+  "locator": "await expect(page.locator('.row')).toHaveText(['Apple', 'Mango'])",
+  "what": "Checks the complete text. Accepts a string, regex or array.",
+  "syntax": "await expect(locator).toHaveText(expected)",
+  "options": "timeout, ignoreCase, useInnerText",
+  "use": "Verifying headings and lists.",
+  "fn": "toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveText()",
+    "badge": "toHaveText()",
+    "html": "<ul>\n  <li class=\"row\">Apple</li>\n  <li class=\"row\">Mango</li>\n</ul>",
+    "code": "await expect(page.locator('.row')).toHaveText(['Apple', 'Mango']);\nawait expect(page.locator('.row').first()).toHaveText(/app/i);"
+   }
+  ]
+ },
+ "to-contain-text": {
+  "title": "toContainText()",
+  "category": "Text Assertions",
+  "summary": "Checks that the text contains a part. Accepts a string, regex or array.",
+  "locator": "await expect(page.locator('#msg')).toContainText('Order')",
+  "what": "Checks that the text contains a part. Accepts a string, regex or array.",
+  "syntax": "await expect(locator).toContainText(expected)",
+  "options": "timeout, ignoreCase, useInnerText",
+  "use": "Messages with changing details.",
+  "fn": "toContainText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContainText()",
+    "badge": "toContainText()",
+    "html": "<p id=\"msg\">Order #123 placed</p>",
+    "code": "await expect(page.locator('#msg')).toContainText('Order');\nawait expect(page.locator('#msg')).toContainText(/#\\d+/);"
+   }
+  ]
+ }
+}

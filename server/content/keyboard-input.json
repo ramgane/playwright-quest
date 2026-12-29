@@ -1,0 +1,122 @@
+{
+ "fill": {
+  "title": "fill()",
+  "category": "Keyboard & Text Input",
+  "summary": "Replaces the whole value of an input in one step.",
+  "locator": "await page.getByLabel('Name').fill('Quest Hero')",
+  "what": "Replaces the whole value of an input in one step.",
+  "syntax": "locator.fill(value, options?)",
+  "options": "No method-specific option. Common: force, timeout",
+  "use": "Filling a signup form.",
+  "fn": "fill()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 9h.1M10 9h.1M14 9h.1M18 9h.1M8 15h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "fill()",
+    "badge": "fill()",
+    "html": "<label for=\"f\">Name</label>\n<input id=\"f\" type=\"text\" >\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Name').fill('Quest Hero');\nawait expect(page.getByLabel('Name')).toHaveValue('Quest Hero');"
+   }
+  ]
+ },
+ "clear": {
+  "title": "clear()",
+  "category": "Keyboard & Text Input",
+  "summary": "Empties an input or textarea.",
+  "locator": "await page.getByLabel('Search').clear()",
+  "what": "Empties an input or textarea.",
+  "syntax": "locator.clear(options?)",
+  "options": "No method-specific option. Common: force, timeout",
+  "use": "Resetting a search box.",
+  "fn": "clear()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 9h.1M10 9h.1M14 9h.1M18 9h.1M8 15h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "clear()",
+    "badge": "clear()",
+    "html": "<label for=\"f\">Search</label>\n<input id=\"f\" type=\"text\" value=\"old search\">",
+    "code": "await page.getByLabel('Search').clear();\nawait expect(page.getByLabel('Search')).toHaveValue('');"
+   }
+  ]
+ },
+ "press": {
+  "title": "press()",
+  "category": "Keyboard & Text Input",
+  "summary": "Focuses the element and presses one key or shortcut.",
+  "locator": "await page.getByLabel('Search').press('Enter')",
+  "what": "Focuses the element and presses one key or shortcut.",
+  "syntax": "locator.press(key, options?)",
+  "options": "delay",
+  "use": "Submitting a search with Enter.",
+  "fn": "press()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 9h.1M10 9h.1M14 9h.1M18 9h.1M8 15h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "press()",
+    "badge": "press()",
+    "html": "<label for=\"f\">Search</label>\n<input id=\"f\" type=\"text\" data-on=\"keydown\" data-msg=\"Pressed {v}\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Search').press('Enter');"
+   }
+  ]
+ },
+ "press-sequentially": {
+  "title": "pressSequentially()",
+  "category": "Keyboard & Text Input",
+  "summary": "Types one character at a time, firing key events for each.",
+  "locator": "await page.getByLabel('City')\n  .pressSequentially('Chennai', { delay: 100 })",
+  "what": "Types one character at a time, firing key events for each.",
+  "syntax": "locator.pressSequentially(text, options?)",
+  "options": "delay",
+  "use": "Testing autocomplete suggestions.",
+  "fn": "pressSequentially()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 9h.1M10 9h.1M14 9h.1M18 9h.1M8 15h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "pressSequentially()",
+    "badge": "pressSequentially()",
+    "html": "<label for=\"f\">City</label>\n<input id=\"f\" type=\"text\" data-on=\"input\" data-msg=\"Typed: {v}\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('City')\n  .pressSequentially('Chennai', { delay: 100 });"
+   }
+  ]
+ },
+ "keys-modifiers": {
+  "title": "Keyboard keys and modifiers",
+  "category": "Keyboard & Text Input",
+  "summary": "Named keys include Enter, Tab, Escape, Backspace and arrows.",
+  "locator": "await note.press('ControlOrMeta+A')",
+  "what": "Named keys include Enter, Tab, Escape, Backspace and arrows. Modifiers are joined with +.",
+  "syntax": "locator.press('Shift+A')",
+  "options": "delay",
+  "use": "Select all and replace text.",
+  "fn": "press()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 9h.1M10 9h.1M14 9h.1M18 9h.1M8 15h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Keyboard keys and modifiers",
+    "badge": "press()",
+    "html": "<label for=\"f\">Note</label>\n<input id=\"f\" type=\"text\" data-on=\"keydown\" data-msg=\"Pressed {v}\" value=\"Hello\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const note = page.getByLabel('Note');\nawait note.press('ControlOrMeta+A');\nawait note.press('Backspace');"
+   }
+  ]
+ },
+ "select-text": {
+  "title": "selectText()",
+  "category": "Keyboard & Text Input",
+  "summary": "Selects all the text inside an element.",
+  "locator": "await page.getByLabel('Name').selectText()",
+  "what": "Selects all the text inside an element.",
+  "syntax": "locator.selectText(options?)",
+  "options": "No method-specific option. Common: force, timeout",
+  "use": "Copying or replacing existing text.",
+  "fn": "selectText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 9h.1M10 9h.1M14 9h.1M18 9h.1M8 15h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "selectText()",
+    "badge": "selectText()",
+    "html": "<label for=\"f\">Name</label>\n<input id=\"f\" type=\"text\" value=\"Quest Hero\" data-on=\"select\" data-msg=\"Selected: {v}\">",
+    "code": "await page.getByLabel('Name').selectText();"
+   }
+  ]
+ }
+}

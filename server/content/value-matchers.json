@@ -1,0 +1,322 @@
+{
+ "to-be": {
+  "title": "toBe()",
+  "category": "JavaScript Value Assertions",
+  "summary": "Primitive equality or the same object reference.",
+  "locator": "expect(code).toBe(200)",
+  "what": "Primitive equality or the same object reference.",
+  "syntax": "expect(code).toBe(200)",
+  "options": "No options",
+  "use": "Numbers and flags.",
+  "fn": "toBe()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBe()",
+    "badge": "toBe()",
+    "html": "<p><code>const code = 200;</code></p>",
+    "code": "const code = 200;\nexpect(code).toBe(200);"
+   }
+  ]
+ },
+ "to-equal": {
+  "title": "toEqual()",
+  "category": "JavaScript Value Assertions",
+  "summary": "Deep equality that ignores undefined properties.",
+  "locator": "expect(user).toEqual({ name: 'Ram', role: 'admin' })",
+  "what": "Deep equality that ignores undefined properties.",
+  "syntax": "expect(user).toEqual({ name: 'Ram', role: 'admin' })",
+  "options": "No options",
+  "use": "Comparing objects.",
+  "fn": "toEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toEqual()",
+    "badge": "toEqual()",
+    "html": "<p><code>const user = { name: &#x27;Ram&#x27;, role: &#x27;admin&#x27; };</code></p>",
+    "code": "const user = { name: 'Ram', role: 'admin' };\nexpect(user).toEqual({ name: 'Ram', role: 'admin' });"
+   }
+  ]
+ },
+ "to-strict-equal": {
+  "title": "toStrictEqual()",
+  "category": "JavaScript Value Assertions",
+  "summary": "Deep equality that also checks types and undefined properties.",
+  "locator": "expect(user).toStrictEqual({ name: 'Ram', role: 'admin' })",
+  "what": "Deep equality that also checks types and undefined properties.",
+  "syntax": "expect(user).toStrictEqual({ name: 'Ram', role: 'admin' })",
+  "options": "No options",
+  "use": "Exact data contracts.",
+  "fn": "toStrictEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toStrictEqual()",
+    "badge": "toStrictEqual()",
+    "html": "<p><code>const user = { name: &#x27;Ram&#x27;, role: &#x27;admin&#x27; };</code></p>",
+    "code": "const user = { name: 'Ram', role: 'admin' };\nexpect(user).toStrictEqual({ name: 'Ram', role: 'admin' });"
+   }
+  ]
+ },
+ "to-contain": {
+  "title": "toContain()",
+  "category": "JavaScript Value Assertions",
+  "summary": "A string holds a substring, or an array or set holds an item.",
+  "locator": "expect(tags).toContain('ui')",
+  "what": "A string holds a substring, or an array or set holds an item.",
+  "syntax": "expect(tags).toContain('ui')",
+  "options": "No options",
+  "use": "Lists of tags.",
+  "fn": "toContain()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContain()",
+    "badge": "toContain()",
+    "html": "<p><code>const tags = [&#x27;ui&#x27;, &#x27;e2e&#x27;];</code></p>",
+    "code": "const tags = ['ui', 'e2e'];\nexpect(tags).toContain('ui');"
+   }
+  ]
+ },
+ "to-contain-equal": {
+  "title": "toContainEqual()",
+  "category": "JavaScript Value Assertions",
+  "summary": "An array holds an item that is deeply equal.",
+  "locator": "expect(list).toContainEqual({ id: 2 })",
+  "what": "An array holds an item that is deeply equal.",
+  "syntax": "expect(list).toContainEqual({ id: 2 })",
+  "options": "No options",
+  "use": "Objects in arrays.",
+  "fn": "toContainEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContainEqual()",
+    "badge": "toContainEqual()",
+    "html": "<p><code>const list = [{ id: 1 }, { id: 2 }];</code></p>",
+    "code": "const list = [{ id: 1 }, { id: 2 }];\nexpect(list).toContainEqual({ id: 2 });"
+   }
+  ]
+ },
+ "to-match": {
+  "title": "toMatch()",
+  "category": "JavaScript Value Assertions",
+  "summary": "A string matches a regex or contains a substring.",
+  "locator": "expect(id).toMatch(/ORD-\\d+/)",
+  "what": "A string matches a regex or contains a substring.",
+  "syntax": "expect(id).toMatch(/ORD-\\d+/)",
+  "options": "No options",
+  "use": "Formats.",
+  "fn": "toMatch()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toMatch()",
+    "badge": "toMatch()",
+    "html": "<p><code>const id = &#x27;ORD-123&#x27;;</code></p>",
+    "code": "const id = 'ORD-123';\nexpect(id).toMatch(/ORD-\\d+/);"
+   }
+  ]
+ },
+ "to-match-object": {
+  "title": "toMatchObject()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The object contains at least these properties.",
+  "locator": "expect(user).toMatchObject({ role: 'admin' })",
+  "what": "The object contains at least these properties.",
+  "syntax": "expect(user).toMatchObject({ role: 'admin' })",
+  "options": "No options",
+  "use": "Partial checks.",
+  "fn": "toMatchObject()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toMatchObject()",
+    "badge": "toMatchObject()",
+    "html": "<p><code>const user = { name: &#x27;Ram&#x27;, role: &#x27;admin&#x27; };</code></p>",
+    "code": "const user = { name: 'Ram', role: 'admin' };\nexpect(user).toMatchObject({ role: 'admin' });"
+   }
+  ]
+ },
+ "to-have-property": {
+  "title": "toHaveProperty()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The object has the property, optionally with a value.",
+  "locator": "expect(user).toHaveProperty('name', 'Ram')",
+  "what": "The object has the property, optionally with a value.",
+  "syntax": "expect(user).toHaveProperty('name', 'Ram')",
+  "options": "No options",
+  "use": "Required fields.",
+  "fn": "toHaveProperty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveProperty()",
+    "badge": "toHaveProperty()",
+    "html": "<p><code>const user = { name: &#x27;Ram&#x27;, role: &#x27;admin&#x27; };</code></p>",
+    "code": "const user = { name: 'Ram', role: 'admin' };\nexpect(user).toHaveProperty('name', 'Ram');"
+   }
+  ]
+ },
+ "to-have-length": {
+  "title": "toHaveLength()",
+  "category": "JavaScript Value Assertions",
+  "summary": "Checks the length of a string or array.",
+  "locator": "expect(ids).toHaveLength(3)",
+  "what": "Checks the length of a string or array.",
+  "syntax": "expect(ids).toHaveLength(3)",
+  "options": "No options",
+  "use": "List sizes.",
+  "fn": "toHaveLength()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveLength()",
+    "badge": "toHaveLength()",
+    "html": "<p><code>const ids = [1, 2, 3];</code></p>",
+    "code": "const ids = [1, 2, 3];\nexpect(ids).toHaveLength(3);"
+   }
+  ]
+ },
+ "to-be-truthy": {
+  "title": "toBeTruthy()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is truthy.",
+  "locator": "expect(token).toBeTruthy()",
+  "what": "The value is truthy.",
+  "syntax": "expect(token).toBeTruthy()",
+  "options": "No options",
+  "use": "Something exists.",
+  "fn": "toBeTruthy()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeTruthy()",
+    "badge": "toBeTruthy()",
+    "html": "<p><code>const token = &#x27;abc&#x27;;</code></p>",
+    "code": "const token = 'abc';\nexpect(token).toBeTruthy();"
+   }
+  ]
+ },
+ "to-be-falsy": {
+  "title": "toBeFalsy()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is falsy.",
+  "locator": "expect(error).toBeFalsy()",
+  "what": "The value is falsy.",
+  "syntax": "expect(error).toBeFalsy()",
+  "options": "No options",
+  "use": "No error text.",
+  "fn": "toBeFalsy()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeFalsy()",
+    "badge": "toBeFalsy()",
+    "html": "<p><code>const error = &#x27;&#x27;;</code></p>",
+    "code": "const error = '';\nexpect(error).toBeFalsy();"
+   }
+  ]
+ },
+ "to-be-null": {
+  "title": "toBeNull()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is null.",
+  "locator": "expect(selected).toBeNull()",
+  "what": "The value is null.",
+  "syntax": "expect(selected).toBeNull()",
+  "options": "No options",
+  "use": "Nothing selected.",
+  "fn": "toBeNull()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeNull()",
+    "badge": "toBeNull()",
+    "html": "<p><code>const selected = null;</code></p>",
+    "code": "const selected = null;\nexpect(selected).toBeNull();"
+   }
+  ]
+ },
+ "to-be-undefined": {
+  "title": "toBeUndefined()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is undefined.",
+  "locator": "expect(extra).toBeUndefined()",
+  "what": "The value is undefined.",
+  "syntax": "expect(extra).toBeUndefined()",
+  "options": "No options",
+  "use": "A missing field.",
+  "fn": "toBeUndefined()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeUndefined()",
+    "badge": "toBeUndefined()",
+    "html": "<p><code>const extra = undefined;</code></p>",
+    "code": "const extra = undefined;\nexpect(extra).toBeUndefined();"
+   }
+  ]
+ },
+ "to-be-defined": {
+  "title": "toBeDefined()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is not undefined.",
+  "locator": "expect(port).toBeDefined()",
+  "what": "The value is not undefined.",
+  "syntax": "expect(port).toBeDefined()",
+  "options": "No options",
+  "use": "Configuration set.",
+  "fn": "toBeDefined()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeDefined()",
+    "badge": "toBeDefined()",
+    "html": "<p><code>const port = 3100;</code></p>",
+    "code": "const port = 3100;\nexpect(port).toBeDefined();"
+   }
+  ]
+ },
+ "to-be-nan": {
+  "title": "toBeNaN()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is NaN.",
+  "locator": "expect(price).toBeNaN()",
+  "what": "The value is NaN.",
+  "syntax": "expect(value).toBeNaN()",
+  "options": "No options",
+  "use": "Failed number parsing.",
+  "fn": "toBeNaN()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeNaN()",
+    "badge": "toBeNaN()",
+    "html": "<p><code>const price = Number(&#x27;abc&#x27;);</code></p>",
+    "code": "const price = Number('abc');\nexpect(price).toBeNaN();"
+   }
+  ]
+ },
+ "to-be-instance-of": {
+  "title": "toBeInstanceOf()",
+  "category": "JavaScript Value Assertions",
+  "summary": "The value is an instance of a class.",
+  "locator": "expect(when).toBeInstanceOf(Date)",
+  "what": "The value is an instance of a class.",
+  "syntax": "expect(when).toBeInstanceOf(Date)",
+  "options": "No options",
+  "use": "Type checks.",
+  "fn": "toBeInstanceOf()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 6q-3 0 0 6q-3 6 0 6M15 6q3 0 0 6q3 6 0 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeInstanceOf()",
+    "badge": "toBeInstanceOf()",
+    "html": "<p><code>const when = new Date();</code></p>",
+    "code": "const when = new Date();\nexpect(when).toBeInstanceOf(Date);"
+   }
+  ]
+ }
+}

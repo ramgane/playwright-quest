@@ -7,6 +7,7 @@ Text lives in server/content/*.json; images in client/public/img. vercel.json is
 
 Role practice pages: /practice/ui-testing/get-by-role/<role>. Examples and text are in server/content/roles.json.
 
+Action methods (server/content/*-actions.json and others) reuse these pages.
 Other locator methods: hubs at /practice-ui/<method>, pages at /practice/ui-testing/<method>/<page>, one JSON file each in server/content.
 CSS Selector, XPath and Filtering & Frames use the same card hubs; their pages share client/src/selectorPage.js.
 The shared CSS / XPath target is in server/content/css-target.json.

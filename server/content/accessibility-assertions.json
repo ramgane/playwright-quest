@@ -1,0 +1,102 @@
+{
+ "to-have-accessible-name": {
+  "title": "toHaveAccessibleName()",
+  "category": "Accessibility Assertions",
+  "summary": "Checks the accessible name.",
+  "locator": "await expect(page.locator('#btn')).toHaveAccessibleName('Close dialog')",
+  "what": "Checks the accessible name.",
+  "syntax": "await expect(locator).toHaveAccessibleName(…)",
+  "options": "timeout",
+  "use": "Icon-only buttons.",
+  "fn": "toHaveAccessibleName()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M12 6h.1M7 10h10M12 10v4l-3 5M12 14l3 5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveAccessibleName()",
+    "badge": "toHaveAccessibleName()",
+    "html": "<button id=\"btn\" aria-label=\"Close dialog\">×</button>",
+    "code": "await expect(page.locator('#btn')).toHaveAccessibleName('Close dialog');"
+   }
+  ]
+ },
+ "to-have-accessible-description": {
+  "title": "toHaveAccessibleDescription()",
+  "category": "Accessibility Assertions",
+  "summary": "Checks the accessible description.",
+  "locator": "await expect(page.locator('#f')).toHaveAccessibleDescription('At least 8 characters')",
+  "what": "Checks the accessible description.",
+  "syntax": "await expect(locator).toHaveAccessibleDescription(…)",
+  "options": "timeout",
+  "use": "Field hints.",
+  "fn": "toHaveAccessibleDescription()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M12 6h.1M7 10h10M12 10v4l-3 5M12 14l3 5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveAccessibleDescription()",
+    "badge": "toHaveAccessibleDescription()",
+    "html": "<input id=\"f\" aria-label=\"Password\" aria-describedby=\"h\">\n<p id=\"h\">At least 8 characters</p>",
+    "code": "await expect(page.locator('#f')).toHaveAccessibleDescription('At least 8 characters');"
+   }
+  ]
+ },
+ "to-have-accessible-error-message": {
+  "title": "toHaveAccessibleErrorMessage()",
+  "category": "Accessibility Assertions",
+  "summary": "Checks the error message linked to an invalid field.",
+  "locator": "await expect(page.locator('#f')).toHaveAccessibleErrorMessage('Enter a valid email')",
+  "what": "Checks the error message linked to an invalid field.",
+  "syntax": "await expect(locator).toHaveAccessibleErrorMessage(…)",
+  "options": "timeout",
+  "use": "Form validation.",
+  "fn": "toHaveAccessibleErrorMessage()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M12 6h.1M7 10h10M12 10v4l-3 5M12 14l3 5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveAccessibleErrorMessage()",
+    "badge": "toHaveAccessibleErrorMessage()",
+    "html": "<input id=\"f\" aria-label=\"Email\" aria-invalid=\"true\" aria-errormessage=\"e\">\n<p id=\"e\">Enter a valid email</p>",
+    "code": "await expect(page.locator('#f')).toHaveAccessibleErrorMessage('Enter a valid email');"
+   }
+  ]
+ },
+ "to-have-role": {
+  "title": "toHaveRole()",
+  "category": "Accessibility Assertions",
+  "summary": "Checks the ARIA role.",
+  "locator": "await expect(page.locator('#btn')).toHaveRole('button')",
+  "what": "Checks the ARIA role.",
+  "syntax": "await expect(locator).toHaveRole(…)",
+  "options": "timeout",
+  "use": "Custom controls.",
+  "fn": "toHaveRole()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M12 6h.1M7 10h10M12 10v4l-3 5M12 14l3 5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveRole()",
+    "badge": "toHaveRole()",
+    "html": "<div id=\"btn\" role=\"button\">Open</div>",
+    "code": "await expect(page.locator('#btn')).toHaveRole('button');"
+   }
+  ]
+ },
+ "to-match-aria-snapshot": {
+  "title": "toMatchAriaSnapshot()",
+  "category": "Accessibility Assertions",
+  "summary": "Compares the accessibility tree with a YAML template.",
+  "locator": "await expect(page.locator('#menu')).toMatchAriaSnapshot(`\n  - list:\n    - listitem: Home\n    - listitem: About\n`)",
+  "what": "Compares the accessibility tree with a YAML template.",
+  "syntax": "await expect(locator).toMatchAriaSnapshot(yaml)",
+  "options": "timeout",
+  "use": "Checking a whole menu structure.",
+  "fn": "toMatchAriaSnapshot()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M12 6h.1M7 10h10M12 10v4l-3 5M12 14l3 5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toMatchAriaSnapshot()",
+    "badge": "toMatchAriaSnapshot()",
+    "html": "<ul id=\"menu\"><li>Home</li><li>About</li></ul>",
+    "code": "await expect(page.locator('#menu')).toMatchAriaSnapshot(`\n  - list:\n    - listitem: Home\n    - listitem: About\n`);"
+   }
+  ]
+ }
+}

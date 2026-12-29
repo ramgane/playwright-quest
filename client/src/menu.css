@@ -13,3 +13,19 @@
 .locator-nav-btn:hover,.locator-nav-btn:focus-visible{background:#F1F5FF}
 .locator-nav-btn[aria-current=page]{background:#00652C;color:#fff;box-shadow:0 6px 14px rgba(0,101,44,.25)}
 .locator-nav-btn[aria-current=page] .lm-icon{background:rgba(255,255,255,.18);color:#fff}
+.lm-actions{margin-top:16px}
+@media(min-width:1024px){aside[aria-label="Playwright Locator Methods"]{max-height:calc(100vh - 110px);overflow-y:auto}}
+
+.method-tabs{border-top:1px solid #E5EBF5;background:#fff}
+.method-tabs div{max-width:80rem;margin:0 auto;padding:0 24px;display:flex;gap:28px;overflow-x:auto}
+.method-tabs a{display:flex;align-items:center;gap:8px;padding:13px 4px 10px;border-bottom:3px solid transparent;white-space:nowrap;font:600 15px 'Instrument Sans',sans-serif;color:#56606E}
+.method-tabs a:hover,.method-tabs a:focus-visible{color:#121C28;border-bottom-color:#BECABC}
+.method-tabs a[aria-current]{color:#00652C;border-bottom-color:#00652C}
+.method-tabs .material-symbols-outlined{font-size:20px}
+@media(min-width:1024px){aside[aria-label="Playwright Locator Methods"]{top:var(--below-tabs,96px)!important;max-height:calc(100vh - var(--below-tabs,96px) - 12px)}}
+pre.hero-code,pre.hero-code code{white-space:pre-wrap!important;overflow-wrap:anywhere;overflow-x:hidden!important}
+.hero-copy{display:flex;align-items:center;gap:6px;margin:0 12px 10px auto;padding:4px 10px;border:1px solid #6F7A6E;border-radius:8px;color:#fff;background:#27313F;font:600 12px 'Instrument Sans',sans-serif;cursor:pointer}
+.hero-copy .material-symbols-outlined{font-size:16px}
+.demo #out{font-weight:700;font-size:17px;color:#00652C}
+.demo .drag-card{padding:12px 20px;border-radius:12px;background:#2563EB;color:#fff;font-weight:600;cursor:grab}
+.demo .drop-zone{width:220px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed #00652C;border-radius:14px;background:#fff;font-weight:700}

@@ -1,0 +1,42 @@
+{
+ "element-screenshot": {
+  "title": "Locator toHaveScreenshot()",
+  "category": "Visual Assertions",
+  "summary": "Compares one element with its baseline. The first run has no baseline, so it writes one and fails.",
+  "locator": "await expect(page.locator('#box'))\n  .toHaveScreenshot('box.png', { maxDiffPixels: 20 })",
+  "what": "Compares one element with its baseline. The first run has no baseline, so it writes one and fails.",
+  "syntax": "await expect(locator).toHaveScreenshot(name)",
+  "options": "animations, mask, maxDiffPixels, maxDiffPixelRatio, threshold, timeout",
+  "use": "Catching component style changes.",
+  "fn": "Locator toHaveScreenshot()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#475569\"></rect><path d=\"M5 7h9v9H5zM10 11h9v8h-9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Locator toHaveScreenshot()",
+    "badge": "Locator toHaveScreenshot()",
+    "html": "<div id=\"box\" style=\"padding:16px;border:2px solid #00652C\">Order total: 499</div>",
+    "code": "await expect(page.locator('#box'))\n  .toHaveScreenshot('box.png', { maxDiffPixels: 20 });"
+   }
+  ]
+ },
+ "page-screenshot": {
+  "title": "Page toHaveScreenshot()",
+  "category": "Visual Assertions",
+  "summary": "Compares the page with its baseline. The first run writes the baseline and fails.",
+  "locator": "await expect(page).toHaveScreenshot('page.png', {\n  fullPage: true,\n  animations: 'disabled',\n})",
+  "what": "Compares the page with its baseline. The first run writes the baseline and fails.",
+  "syntax": "await expect(page).toHaveScreenshot(name)",
+  "options": "fullPage, clip, animations, mask, maxDiffPixels, maxDiffPixelRatio, threshold, timeout",
+  "use": "Catching layout changes.",
+  "fn": "Page toHaveScreenshot()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#475569\"></rect><path d=\"M5 7h9v9H5zM10 11h9v8h-9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Page toHaveScreenshot()",
+    "badge": "Page toHaveScreenshot()",
+    "html": "<div id=\"box\" style=\"padding:16px;border:2px solid #00652C\">Order total: 499</div>",
+    "code": "await expect(page).toHaveScreenshot('page.png', {\n  fullPage: true,\n  animations: 'disabled',\n});"
+   }
+  ]
+ }
+}

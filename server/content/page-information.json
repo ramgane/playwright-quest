@@ -1,0 +1,62 @@
+{
+ "url": {
+  "title": "url()",
+  "category": "Page Information Methods",
+  "summary": "Returns the current URL. It is synchronous.",
+  "locator": "expect(page.url()).toContain('/url')",
+  "what": "Returns the current URL. It is synchronous.",
+  "syntax": "page.url()",
+  "options": "No options",
+  "use": "Reading an id from the address.",
+  "fn": "url()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "url()",
+    "badge": "url()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "expect(page.url()).toContain('/url');"
+   }
+  ]
+ },
+ "title": {
+  "title": "title()",
+  "category": "Page Information Methods",
+  "summary": "Returns the document title.",
+  "locator": "const title = await page.title()",
+  "what": "Returns the document title.",
+  "syntax": "await page.title()",
+  "options": "No options",
+  "use": "Logging which page a test is on.",
+  "fn": "title()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "title()",
+    "badge": "title()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const title = await page.title();\nexpect(title).toContain('title()');"
+   }
+  ]
+ },
+ "content": {
+  "title": "content()",
+  "category": "Page Information Methods",
+  "summary": "Returns the full HTML of the page.",
+  "locator": "const html = await page.content()",
+  "what": "Returns the full HTML of the page.",
+  "syntax": "await page.content()",
+  "options": "No options",
+  "use": "Saving markup for debugging.",
+  "fn": "content()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "content()",
+    "badge": "content()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const html = await page.content();\nexpect(html).toContain('Hello Quest');"
+   }
+  ]
+ }
+}

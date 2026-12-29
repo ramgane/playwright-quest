@@ -1,0 +1,102 @@
+{
+ "to-be-greater-than": {
+  "title": "toBeGreaterThan()",
+  "category": "Numeric Assertions",
+  "summary": "Larger than the expected number.",
+  "locator": "expect(score).toBeGreaterThan(40)",
+  "what": "Larger than the expected number.",
+  "syntax": "expect(score).toBeGreaterThan(40)",
+  "options": "No options",
+  "use": "Limits and thresholds.",
+  "fn": "toBeGreaterThan()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M7 7l8 5-8 5M8 20h9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeGreaterThan()",
+    "badge": "toBeGreaterThan()",
+    "html": "<p><code>const score = 75;</code></p>",
+    "code": "const score = 75;\nexpect(score).toBeGreaterThan(40);"
+   }
+  ]
+ },
+ "to-be-greater-than-or-equal": {
+  "title": "toBeGreaterThanOrEqual()",
+  "category": "Numeric Assertions",
+  "summary": "Larger than or equal.",
+  "locator": "expect(score).toBeGreaterThanOrEqual(75)",
+  "what": "Larger than or equal.",
+  "syntax": "expect(score).toBeGreaterThanOrEqual(75)",
+  "options": "No options",
+  "use": "Limits and thresholds.",
+  "fn": "toBeGreaterThanOrEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M7 7l8 5-8 5M8 20h9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeGreaterThanOrEqual()",
+    "badge": "toBeGreaterThanOrEqual()",
+    "html": "<p><code>const score = 75;</code></p>",
+    "code": "const score = 75;\nexpect(score).toBeGreaterThanOrEqual(75);"
+   }
+  ]
+ },
+ "to-be-less-than": {
+  "title": "toBeLessThan()",
+  "category": "Numeric Assertions",
+  "summary": "Smaller than the expected number.",
+  "locator": "expect(score).toBeLessThan(100)",
+  "what": "Smaller than the expected number.",
+  "syntax": "expect(score).toBeLessThan(100)",
+  "options": "No options",
+  "use": "Limits and thresholds.",
+  "fn": "toBeLessThan()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M7 7l8 5-8 5M8 20h9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeLessThan()",
+    "badge": "toBeLessThan()",
+    "html": "<p><code>const score = 75;</code></p>",
+    "code": "const score = 75;\nexpect(score).toBeLessThan(100);"
+   }
+  ]
+ },
+ "to-be-less-than-or-equal": {
+  "title": "toBeLessThanOrEqual()",
+  "category": "Numeric Assertions",
+  "summary": "Smaller than or equal.",
+  "locator": "expect(score).toBeLessThanOrEqual(75)",
+  "what": "Smaller than or equal.",
+  "syntax": "expect(score).toBeLessThanOrEqual(75)",
+  "options": "No options",
+  "use": "Limits and thresholds.",
+  "fn": "toBeLessThanOrEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M7 7l8 5-8 5M8 20h9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeLessThanOrEqual()",
+    "badge": "toBeLessThanOrEqual()",
+    "html": "<p><code>const score = 75;</code></p>",
+    "code": "const score = 75;\nexpect(score).toBeLessThanOrEqual(75);"
+   }
+  ]
+ },
+ "to-be-close-to": {
+  "title": "toBeCloseTo()",
+  "category": "Numeric Assertions",
+  "summary": "Compares decimals with a set precision.",
+  "locator": "expect(sum).toBeCloseTo(0.3, 5)",
+  "what": "Compares decimals with a set precision.",
+  "syntax": "expect(sum).toBeCloseTo(0.3, 5)",
+  "options": "numDigits",
+  "use": "Money and measurements.",
+  "fn": "toBeCloseTo()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M7 7l8 5-8 5M8 20h9\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeCloseTo()",
+    "badge": "toBeCloseTo()",
+    "html": "<p><code>const sum = 0.1 + 0.2;</code></p>",
+    "code": "const sum = 0.1 + 0.2;\nexpect(sum).toBeCloseTo(0.3, 5);"
+   }
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "goto": {
+  "title": "goto()",
+  "category": "Navigation Methods",
+  "summary": "Opens a URL and waits for the load event.",
+  "locator": "await page.goto('/practice-ui')",
+  "what": "Opens a URL and waits for the load event.",
+  "syntax": "await page.goto(url, options?)",
+  "options": "waitUntil, referer, timeout",
+  "use": "Opening the login page.",
+  "fn": "goto()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "goto()",
+    "badge": "goto()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.goto('/practice-ui');\nawait expect(page).toHaveURL(/practice-ui/);"
+   }
+  ]
+ },
+ "go-back": {
+  "title": "goBack()",
+  "category": "Navigation Methods",
+  "summary": "Goes to the previous page in history.",
+  "locator": "await page.goBack()",
+  "what": "Goes to the previous page in history.",
+  "syntax": "await page.goBack()",
+  "options": "waitUntil, timeout",
+  "use": "Returning from a details page.",
+  "fn": "goBack()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "goBack()",
+    "badge": "goBack()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.goto('/practice-ui');\nawait page.goBack();\nawait expect(page).toHaveURL(/go-back/);"
+   }
+  ]
+ },
+ "go-forward": {
+  "title": "goForward()",
+  "category": "Navigation Methods",
+  "summary": "Goes to the next page in history.",
+  "locator": "await page.goForward()",
+  "what": "Goes to the next page in history.",
+  "syntax": "await page.goForward()",
+  "options": "waitUntil, timeout",
+  "use": "Redoing a back step.",
+  "fn": "goForward()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "goForward()",
+    "badge": "goForward()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.goto('/practice-ui');\nawait page.goBack();\nawait page.goForward();\nawait expect(page).toHaveURL(/practice-ui/);"
+   }
+  ]
+ },
+ "reload": {
+  "title": "reload()",
+  "category": "Navigation Methods",
+  "summary": "Reloads the current page.",
+  "locator": "await page.reload()",
+  "what": "Reloads the current page.",
+  "syntax": "await page.reload()",
+  "options": "waitUntil, timeout",
+  "use": "Checking that data persists.",
+  "fn": "reload()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "reload()",
+    "badge": "reload()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.reload();\nawait expect(page).toHaveURL(/reload/);"
+   }
+  ]
+ },
+ "set-content": {
+  "title": "setContent()",
+  "category": "Navigation Methods",
+  "summary": "Replaces the page with your own HTML.",
+  "locator": "await page.setContent('<h1>Hello</h1>')",
+  "what": "Replaces the page with your own HTML.",
+  "syntax": "await page.setContent(html)",
+  "options": "waitUntil, timeout",
+  "use": "Testing a small piece of markup.",
+  "fn": "setContent()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "setContent()",
+    "badge": "setContent()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.setContent('<h1>Hello</h1>');\nawait expect(page.getByRole('heading')).toHaveText('Hello');"
+   }
+  ]
+ }
+}

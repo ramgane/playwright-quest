@@ -1,0 +1,102 @@
+{
+ "check": {
+  "title": "check()",
+  "category": "Checkbox & Radio",
+  "summary": "Ticks a checkbox or radio button.",
+  "locator": "await page.getByLabel('I agree').check()",
+  "what": "Ticks a checkbox or radio button. It does nothing if already checked.",
+  "syntax": "locator.check(options?)",
+  "options": "position",
+  "use": "Accepting terms.",
+  "fn": "check()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 12l3 3 7-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "check()",
+    "badge": "check()",
+    "html": "<label><input type=\"checkbox\"  data-on=\"change\" data-msg=\"Checked: {v}\"> I agree</label>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('I agree').check();\nawait expect(page.getByLabel('I agree')).toBeChecked();"
+   }
+  ]
+ },
+ "uncheck": {
+  "title": "uncheck()",
+  "category": "Checkbox & Radio",
+  "summary": "Removes the tick from a checkbox.",
+  "locator": "await page.getByLabel('I agree').uncheck()",
+  "what": "Removes the tick from a checkbox.",
+  "syntax": "locator.uncheck(options?)",
+  "options": "position",
+  "use": "Opting out of a newsletter.",
+  "fn": "uncheck()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 12l3 3 7-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "uncheck()",
+    "badge": "uncheck()",
+    "html": "<label><input type=\"checkbox\" checked data-on=\"change\" data-msg=\"Checked: {v}\"> I agree</label>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('I agree').uncheck();\nawait expect(page.getByLabel('I agree')).not.toBeChecked();"
+   }
+  ]
+ },
+ "set-checked": {
+  "title": "setChecked()",
+  "category": "Checkbox & Radio",
+  "summary": "Sets the checkbox to the state you pass.",
+  "locator": "await page.getByLabel('I agree').setChecked(subscribe)",
+  "what": "Sets the checkbox to the state you pass.",
+  "syntax": "locator.setChecked(checked, options?)",
+  "options": "position",
+  "use": "Data-driven tests where the state comes from test data.",
+  "fn": "setChecked()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 12l3 3 7-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "setChecked()",
+    "badge": "setChecked()",
+    "html": "<label><input type=\"checkbox\"  data-on=\"change\" data-msg=\"Checked: {v}\"> I agree</label>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const subscribe = true;\nawait page.getByLabel('I agree').setChecked(subscribe);"
+   }
+  ]
+ },
+ "differences": {
+  "title": "Differences and options",
+  "category": "Checkbox & Radio",
+  "summary": "check() always ends ticked, uncheck() always ends unticked, and setChecked() takes a boolean.",
+  "locator": "await page.getByLabel('I agree').check()",
+  "what": "check() always ends ticked, uncheck() always ends unticked, and setChecked() takes a boolean.",
+  "syntax": "check() · uncheck() · setChecked(true | false)",
+  "options": "position",
+  "use": "Choosing the right method.",
+  "fn": "compare",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 12l3 3 7-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Differences and options",
+    "badge": "compare",
+    "html": "<label><input type=\"checkbox\"  data-on=\"change\" data-msg=\"Checked: {v}\"> I agree</label>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('I agree').check();\nawait page.getByLabel('I agree').uncheck();\nawait page.getByLabel('I agree').setChecked(true);"
+   }
+  ]
+ },
+ "radio": {
+  "title": "Radio buttons",
+  "category": "Checkbox & Radio",
+  "summary": "check() selects a radio button.",
+  "locator": "await page.getByLabel('UPI').check()",
+  "what": "check() selects a radio button. A radio is deselected by choosing another one, not by uncheck().",
+  "syntax": "locator.check(options?)",
+  "options": "position",
+  "use": "Choosing a payment method.",
+  "fn": "check()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 12l3 3 7-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Radio buttons",
+    "badge": "check()",
+    "html": "<label><input type=\"radio\" name=\"pay\" data-on=\"change\" data-msg=\"Card selected\"> Card</label>\n<label><input type=\"radio\" name=\"pay\" data-on=\"change\" data-msg=\"UPI selected\"> UPI</label>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('UPI').check();\nawait expect(page.getByLabel('UPI')).toBeChecked();"
+   }
+  ]
+ }
+}

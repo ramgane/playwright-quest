@@ -1,0 +1,562 @@
+{
+ "wait-for-url": {
+  "title": "waitForURL()",
+  "category": "Page waiting",
+  "summary": "Waits until the URL matches.",
+  "locator": "await page.waitForURL(/done=1/)",
+  "what": "Waits until the URL matches.",
+  "syntax": "await page.waitForURL(url)",
+  "options": "waitUntil, timeout",
+  "use": "Redirect after login.",
+  "fn": "waitForURL()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "waitForURL()",
+    "badge": "waitForURL()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"push\">Finish</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.locator('#go').click();\nawait page.waitForURL(/done=1/);"
+   }
+  ]
+ },
+ "wait-for-load-state": {
+  "title": "waitForLoadState()",
+  "category": "Page waiting",
+  "summary": "Waits for load, domcontentloaded or networkidle. networkidle is discouraged for tests.",
+  "locator": "await page.waitForLoadState('load')",
+  "what": "Waits for load, domcontentloaded or networkidle. networkidle is discouraged for tests.",
+  "syntax": "await page.waitForLoadState(state?)",
+  "options": "timeout",
+  "use": "After a click that loads a page.",
+  "fn": "waitForLoadState()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "waitForLoadState()",
+    "badge": "waitForLoadState()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.reload();\nawait page.waitForLoadState('load');"
+   }
+  ]
+ },
+ "wait-for-event": {
+  "title": "waitForEvent()",
+  "category": "Event waiting",
+  "summary": "Waits for one event. Start waiting before the action.",
+  "locator": "const waiting = page.waitForEvent('console')",
+  "what": "Waits for one event. Start waiting before the action.",
+  "syntax": "await page.waitForEvent(name)",
+  "options": "timeout",
+  "use": "Catching a popup or download.",
+  "fn": "waitForEvent()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "waitForEvent()",
+    "badge": "waitForEvent()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"log\">Log</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const waiting = page.waitForEvent('console');\nawait page.locator('#go').click();\nexpect((await waiting).text()).toBe('Quest log');"
+   }
+  ]
+ },
+ "on": {
+  "title": "on()",
+  "category": "Event waiting",
+  "summary": "Registers a listener that runs every time.",
+  "locator": "page.on('console', (item) => seen.push(item.text()))",
+  "what": "Registers a listener that runs every time.",
+  "syntax": "page.on(name, handler)",
+  "options": "timeout",
+  "use": "Collecting all console messages.",
+  "fn": "on()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "on()",
+    "badge": "on()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"log\">Log</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('console', (item) => seen.push(item.text()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "once": {
+  "title": "once()",
+  "category": "Event waiting",
+  "summary": "Registers a listener that runs one time only.",
+  "locator": "page.once('dialog', (dialog) => dialog.accept())",
+  "what": "Registers a listener that runs one time only.",
+  "syntax": "page.once(name, handler)",
+  "options": "timeout",
+  "use": "Accepting a single dialog.",
+  "fn": "once()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "once()",
+    "badge": "once()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"confirm\">Delete</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "page.once('dialog', (dialog) => dialog.accept());\nawait page.locator('#go').click();\nawait expect(page.locator('#out')).toHaveText('true');"
+   }
+  ]
+ },
+ "off": {
+  "title": "off()",
+  "category": "Event waiting",
+  "summary": "Removes a listener you added earlier.",
+  "locator": "page.off('console', handler)",
+  "what": "Removes a listener you added earlier.",
+  "syntax": "page.off(name, handler)",
+  "options": "timeout",
+  "use": "Stopping noisy logging.",
+  "fn": "off()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "off()",
+    "badge": "off()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"log\">Log</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\nconst handler = (msg) => seen.push(msg.text());\npage.on('console', handler);\npage.off('console', handler);\nawait page.locator('#go').click();\nexpect(seen).toHaveLength(0);"
+   }
+  ]
+ },
+ "wait-for-request": {
+  "title": "waitForRequest()",
+  "category": "Network waiting",
+  "summary": "Waits for a matching request.",
+  "locator": "const waiting = page.waitForRequest('**/api/demo/users')",
+  "what": "Waits for a matching request.",
+  "syntax": "await page.waitForRequest(urlOrPredicate)",
+  "options": "timeout",
+  "use": "Checking what the app sends.",
+  "fn": "waitForRequest()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "waitForRequest()",
+    "badge": "waitForRequest()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"post\">Create user</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const waiting = page.waitForRequest('**/api/demo/users');\nawait page.locator('#go').click();\nexpect((await waiting).method()).toBe('POST');"
+   }
+  ]
+ },
+ "wait-for-response": {
+  "title": "waitForResponse()",
+  "category": "Network waiting",
+  "summary": "Waits for a matching response. Read its status and payload.",
+  "locator": "const waiting = page.waitForResponse('**/api/demo/users')",
+  "what": "Waits for a matching response. Read its status and payload.",
+  "syntax": "await page.waitForResponse(urlOrPredicate)",
+  "options": "timeout",
+  "use": "Waiting for data to arrive.",
+  "fn": "waitForResponse()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "waitForResponse()",
+    "badge": "waitForResponse()",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"get\">Load users</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const waiting = page.waitForResponse('**/api/demo/users');\nawait page.locator('#go').click();\nconst response = await waiting;\nconst body = await response.json();\nconsole.log(body);\nexpect(response.status()).toBe(200);"
+   }
+  ]
+ },
+ "dialog": {
+  "title": "dialog",
+  "category": "Browser events",
+  "summary": "Fires for alert, confirm and prompt. With no listener, dialogs are dismissed automatically.",
+  "locator": "page.on('dialog', async (dialog) =>",
+  "what": "Fires for alert, confirm and prompt. With no listener, dialogs are dismissed automatically.",
+  "syntax": "page.on('dialog', handler)",
+  "options": "timeout",
+  "use": "Confirming a delete.",
+  "fn": "dialog",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "dialog",
+    "badge": "dialog",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"prompt\">Ask name</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "page.on('dialog', async (dialog) => {\n  console.log(dialog.type(), dialog.message());\n  await dialog.accept('Ram');\n});\nawait page.locator('#go').click();\nawait expect(page.locator('#out')).toHaveText('Ram');"
+   }
+  ]
+ },
+ "download": {
+  "title": "download",
+  "category": "Browser events",
+  "summary": "Fires when a file download starts.",
+  "locator": "const waiting = page.waitForEvent('download')",
+  "what": "Fires when a file download starts.",
+  "syntax": "page.on('download', handler)",
+  "options": "timeout",
+  "use": "Checking an exported report.",
+  "fn": "download",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "download",
+    "badge": "download",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"download\">Download report</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const waiting = page.waitForEvent('download');\nawait page.locator('#go').click();\nconst download = await waiting;\nawait download.saveAs('downloads/' + download.suggestedFilename());"
+   }
+  ]
+ },
+ "filechooser": {
+  "title": "filechooser",
+  "category": "Browser events",
+  "summary": "Fires when a file selection dialog opens.",
+  "locator": "const waiting = page.waitForEvent('filechooser')",
+  "what": "Fires when a file selection dialog opens.",
+  "syntax": "page.on('filechooser', handler)",
+  "options": "timeout",
+  "use": "Custom upload buttons.",
+  "fn": "filechooser",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "filechooser",
+    "badge": "filechooser",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"choose\">Choose file</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const waiting = page.waitForEvent('filechooser');\nawait page.locator('#go').click();\nawait (await waiting).setFiles({\n  name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('hi'),\n});\nawait expect(page.locator('#out')).toHaveText('a.txt');"
+   }
+  ]
+ },
+ "popup": {
+  "title": "popup",
+  "category": "Browser events",
+  "summary": "Fires when the page opens a new tab or window.",
+  "locator": "const waiting = page.waitForEvent('popup')",
+  "what": "Fires when the page opens a new tab or window.",
+  "syntax": "page.on('popup', handler)",
+  "options": "timeout",
+  "use": "Links that open in a new tab.",
+  "fn": "popup",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "popup",
+    "badge": "popup",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"popup\">Open About</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const waiting = page.waitForEvent('popup');\nawait page.locator('#go').click();\nconst popup = await waiting;\nawait expect(popup).toHaveURL(/about/);"
+   }
+  ]
+ },
+ "console": {
+  "title": "console",
+  "category": "Browser events",
+  "summary": "Fires for every browser console message.",
+  "locator": "page.on('console', (item) => seen.push(item.text()))",
+  "what": "Fires for every browser console message.",
+  "syntax": "page.on('console', handler)",
+  "options": "timeout",
+  "use": "Finding warnings.",
+  "fn": "console",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "console",
+    "badge": "console",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"log\">Log</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('console', (item) => seen.push(item.text()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "pageerror": {
+  "title": "pageerror",
+  "category": "Browser events",
+  "summary": "Fires for an uncaught JavaScript error.",
+  "locator": "page.on('pageerror', (item) => seen.push(item.message))",
+  "what": "Fires for an uncaught JavaScript error.",
+  "syntax": "page.on('pageerror', handler)",
+  "options": "timeout",
+  "use": "Failing a test on app errors.",
+  "fn": "pageerror",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "pageerror",
+    "badge": "pageerror",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"error\">Throw error</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('pageerror', (item) => seen.push(item.message));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "request": {
+  "title": "request",
+  "category": "Browser events",
+  "summary": "Fires for every outgoing request.",
+  "locator": "page.on('request', (item) => seen.push(item.url()))",
+  "what": "Fires for every outgoing request.",
+  "syntax": "page.on('request', handler)",
+  "options": "timeout",
+  "use": "Logging API traffic.",
+  "fn": "request",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "request",
+    "badge": "request",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"get\">Load users</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('request', (item) => seen.push(item.url()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "response": {
+  "title": "response",
+  "category": "Browser events",
+  "summary": "Fires when response headers arrive.",
+  "locator": "page.on('response', (item) => seen.push(item.status()))",
+  "what": "Fires when response headers arrive.",
+  "syntax": "page.on('response', handler)",
+  "options": "timeout",
+  "use": "Spotting error statuses.",
+  "fn": "response",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "response",
+    "badge": "response",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"get\">Load users</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('response', (item) => seen.push(item.status()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "requestfailed": {
+  "title": "requestfailed",
+  "category": "Browser events",
+  "summary": "Fires for network failures. A 404 or 500 is not a failure here.",
+  "locator": "page.on('requestfailed', (item) => seen.push(item.failure()?.errorText))",
+  "what": "Fires for network failures. A 404 or 500 is not a failure here.",
+  "syntax": "page.on('requestfailed', handler)",
+  "options": "timeout",
+  "use": "Detecting dropped connections.",
+  "fn": "requestfailed",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "requestfailed",
+    "badge": "requestfailed",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"fail\">Call broken API</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('requestfailed', (item) => seen.push(item.failure()?.errorText));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "requestfinished": {
+  "title": "requestfinished",
+  "category": "Browser events",
+  "summary": "Fires when the response body has fully downloaded.",
+  "locator": "page.on('requestfinished', (item) => seen.push(item.url()))",
+  "what": "Fires when the response body has fully downloaded.",
+  "syntax": "page.on('requestfinished', handler)",
+  "options": "timeout",
+  "use": "Timing requests.",
+  "fn": "requestfinished",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "requestfinished",
+    "badge": "requestfinished",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"get\">Load users</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('requestfinished', (item) => seen.push(item.url()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "domcontentloaded": {
+  "title": "domcontentloaded",
+  "category": "Browser events",
+  "summary": "Fires when the HTML has been parsed.",
+  "locator": "const waiting = page.waitForEvent('domcontentloaded')",
+  "what": "Fires when the HTML has been parsed.",
+  "syntax": "page.on('domcontentloaded', handler)",
+  "options": "timeout",
+  "use": "Early readiness.",
+  "fn": "domcontentloaded",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "domcontentloaded",
+    "badge": "domcontentloaded",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const waiting = page.waitForEvent('domcontentloaded');\nawait page.reload();\nawait waiting;"
+   }
+  ]
+ },
+ "load": {
+  "title": "load",
+  "category": "Browser events",
+  "summary": "Fires when the page and its resources have loaded.",
+  "locator": "const waiting = page.waitForEvent('load')",
+  "what": "Fires when the page and its resources have loaded.",
+  "syntax": "page.on('load', handler)",
+  "options": "timeout",
+  "use": "Timing page loads.",
+  "fn": "load",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "load",
+    "badge": "load",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const waiting = page.waitForEvent('load');\nawait page.reload();\nawait waiting;"
+   }
+  ]
+ },
+ "close": {
+  "title": "close",
+  "category": "Browser events",
+  "summary": "Fires when the page is closed.",
+  "locator": "const waiting = page.waitForEvent('close')",
+  "what": "Fires when the page is closed.",
+  "syntax": "page.on('close', handler)",
+  "options": "timeout",
+  "use": "Cleaning up after a popup closes.",
+  "fn": "close",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "close",
+    "badge": "close",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const waiting = page.waitForEvent('close');\nawait page.close();\nawait waiting;"
+   }
+  ]
+ },
+ "crash": {
+  "title": "crash",
+  "category": "Browser events",
+  "summary": "Fires if the browser tab crashes. A page cannot trigger this safely, so only the listener is shown.",
+  "locator": "page.on('crash', () => console.log('Page crashed'))",
+  "what": "Fires if the browser tab crashes. A page cannot trigger this safely, so only the listener is shown.",
+  "syntax": "page.on('crash', handler)",
+  "options": "timeout",
+  "use": "Reporting memory crashes.",
+  "fn": "crash",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "crash",
+    "badge": "crash",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "page.on('crash', () => console.log('Page crashed'));\nexpect(page.listenerCount('crash')).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "framenavigated": {
+  "title": "framenavigated",
+  "category": "Browser events",
+  "summary": "Fires when a frame navigates.",
+  "locator": "page.on('framenavigated', (item) => seen.push(item.url()))",
+  "what": "Fires when a frame navigates.",
+  "syntax": "page.on('framenavigated', handler)",
+  "options": "timeout",
+  "use": "Watching an embedded form.",
+  "fn": "framenavigated",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "framenavigated",
+    "badge": "framenavigated",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"frame\">Add frame</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('framenavigated', (item) => seen.push(item.url()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "frameattached": {
+  "title": "frameattached",
+  "category": "Browser events",
+  "summary": "Fires when a frame is added.",
+  "locator": "page.on('frameattached', (item) => seen.push(item))",
+  "what": "Fires when a frame is added.",
+  "syntax": "page.on('frameattached', handler)",
+  "options": "timeout",
+  "use": "Lazy-loaded widgets.",
+  "fn": "frameattached",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "frameattached",
+    "badge": "frameattached",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"frame\">Add frame</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('frameattached', (item) => seen.push(item));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "framedetached": {
+  "title": "framedetached",
+  "category": "Browser events",
+  "summary": "Fires when a frame is removed.",
+  "locator": "const waiting = page.waitForEvent('framedetached')",
+  "what": "Fires when a frame is removed.",
+  "syntax": "page.on('framedetached', handler)",
+  "options": "timeout",
+  "use": "Closing a payment widget.",
+  "fn": "framedetached",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "framedetached",
+    "badge": "framedetached",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"frame\">Add / remove frame</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.locator('#go').click();\nconst waiting = page.waitForEvent('framedetached');\nawait page.locator('#go').click();\nawait waiting;"
+   }
+  ]
+ },
+ "websocket": {
+  "title": "websocket",
+  "category": "Browser events",
+  "summary": "Fires when the page opens a WebSocket.",
+  "locator": "page.on('websocket', (item) => seen.push(item.url()))",
+  "what": "Fires when the page opens a WebSocket.",
+  "syntax": "page.on('websocket', handler)",
+  "options": "timeout",
+  "use": "Chat and live updates.",
+  "fn": "websocket",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "websocket",
+    "badge": "websocket",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"socket\">Connect</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('websocket', (item) => seen.push(item.url()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "worker": {
+  "title": "worker",
+  "category": "Browser events",
+  "summary": "Fires when a web worker is created.",
+  "locator": "page.on('worker', (item) => seen.push(item.url()))",
+  "what": "Fires when a web worker is created.",
+  "syntax": "page.on('worker', handler)",
+  "options": "timeout",
+  "use": "Background processing.",
+  "fn": "worker",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "worker",
+    "badge": "worker",
+    "html": "<button type=\"button\" id=\"go\" data-run=\"worker\">Start worker</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const seen = [];\npage.on('worker', (item) => seen.push(item.url()));\nawait page.locator('#go').click();\nawait expect.poll(() => seen.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "avoid-fixed-waits": {
+  "title": "Avoid fixed waits",
+  "category": "Page waiting",
+  "summary": "waitForTimeout() and waitForSelector() exist, but prefer web assertions and events.",
+  "locator": "// Instead of page.waitForTimeout(3000)\nawait expect(page.locator('#msg')).toBeVisible()",
+  "what": "waitForTimeout() and waitForSelector() exist, but prefer web assertions and events.",
+  "syntax": "await expect(locator).toBeVisible()",
+  "options": "timeout",
+  "use": "Removing flaky delays.",
+  "fn": "Avoid fixed waits",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Avoid fixed waits",
+    "badge": "Avoid fixed waits",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "// Instead of page.waitForTimeout(3000)\nawait expect(page.locator('#msg')).toBeVisible();"
+   }
+  ]
+ }
+}

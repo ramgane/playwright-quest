@@ -1,0 +1,62 @@
+{
+ "not-visible": {
+  "title": "not.toBeVisible()",
+  "category": "Negating Assertions",
+  "summary": "Passes when the element is not visible.",
+  "locator": "await expect(page.locator('#msg')).not.toBeVisible()",
+  "what": "Passes when the element is not visible.",
+  "syntax": "await expect(locator).not.toBeVisible()",
+  "options": "timeout",
+  "use": "An error is not shown.",
+  "fn": "not.toBeVisible()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#B91C1C\"></rect><path d=\"M7 7l10 10M17 7L7 17\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "not.toBeVisible()",
+    "badge": "not.toBeVisible()",
+    "html": "<p id=\"msg\" hidden>Error</p>",
+    "code": "await expect(page.locator('#msg')).not.toBeVisible();"
+   }
+  ]
+ },
+ "not-text": {
+  "title": "not.toHaveText()",
+  "category": "Negating Assertions",
+  "summary": "Passes when the text differs.",
+  "locator": "await expect(page.locator('#msg')).not.toHaveText('Pending')",
+  "what": "Passes when the text differs.",
+  "syntax": "await expect(locator).not.toHaveText(text)",
+  "options": "timeout",
+  "use": "A status has moved on.",
+  "fn": "not.toHaveText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#B91C1C\"></rect><path d=\"M7 7l10 10M17 7L7 17\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "not.toHaveText()",
+    "badge": "not.toHaveText()",
+    "html": "<p id=\"msg\">Done</p>",
+    "code": "await expect(page.locator('#msg')).not.toHaveText('Pending');"
+   }
+  ]
+ },
+ "not-contain": {
+  "title": "not.toContain()",
+  "category": "Negating Assertions",
+  "summary": "Passes when the value does not contain the item.",
+  "locator": "expect(roles).not.toContain('admin')",
+  "what": "Passes when the value does not contain the item.",
+  "syntax": "expect(value).not.toContain(item)",
+  "options": "timeout",
+  "use": "A removed role.",
+  "fn": "not.toContain()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#B91C1C\"></rect><path d=\"M7 7l10 10M17 7L7 17\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "not.toContain()",
+    "badge": "not.toContain()",
+    "html": "<p><code>const roles = [&#x27;user&#x27;];</code></p>",
+    "code": "const roles = ['user'];\nexpect(roles).not.toContain('admin');"
+   }
+  ]
+ }
+}

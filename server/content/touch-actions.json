@@ -1,0 +1,22 @@
+{
+ "tap": {
+  "title": "tap()",
+  "category": "Touch Actions",
+  "summary": "Taps an element with a touchscreen gesture.",
+  "locator": "\nawait page.getByRole('button', { name: 'Submit' }).tap()",
+  "what": "Taps an element with a touchscreen gesture. The browser context needs hasTouch enabled.",
+  "syntax": "locator.tap(options?)",
+  "options": "position, modifiers",
+  "use": "Testing a mobile web page.",
+  "fn": "tap()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M12 4v9M12 13l5 2-2 5H9l-3-6 3 1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "tap()",
+    "badge": "tap()",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Submit tapped\">Submit</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "test.use({ hasTouch: true });\n\nawait page.getByRole('button', { name: 'Submit' }).tap();"
+   }
+  ]
+ }
+}

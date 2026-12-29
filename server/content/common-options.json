@@ -1,0 +1,82 @@
+{
+ "checks": {
+  "title": "Auto-waiting and checks",
+  "category": "Common Options",
+  "summary": "Before acting, Playwright waits until the element is ready: visible, stable, receiving events, enabled, and editable where required.",
+  "locator": "// No manual wait is needed\nawait page.getByRole('button', { name: 'Login' }).click()",
+  "what": "Before acting, Playwright waits until the element is ready: visible, stable, receiving events, enabled, and editable where required. Each action runs the checks it needs.",
+  "syntax": "await locator.click()",
+  "options": "Checks depend on the action; focus() and blur() skip them.",
+  "use": "A button that enables after data loads.",
+  "fn": "actionability",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Auto-waiting and checks",
+    "badge": "actionability",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Logged in\">Login</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "// No manual wait is needed\nawait page.getByRole('button', { name: 'Login' }).click();"
+   }
+  ]
+ },
+ "timeout": {
+  "title": "timeout",
+  "category": "Common Options",
+  "summary": "The maximum time to wait for the action, in milliseconds.",
+  "locator": "await page.getByRole('button', { name: 'Save' }).click({ timeout: 5000 })",
+  "what": "The maximum time to wait for the action, in milliseconds.",
+  "syntax": "{ timeout: 5000 }",
+  "options": "{ timeout: 5000 }",
+  "use": "Allowing a slow page more time.",
+  "fn": "timeout",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "timeout",
+    "badge": "timeout",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Saved\">Save</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Save' }).click({ timeout: 5000 });"
+   }
+  ]
+ },
+ "force": {
+  "title": "force",
+  "category": "Common Options",
+  "summary": "Bypasses certain actionability checks.",
+  "locator": "await page.getByRole('button', { name: 'Save' }).click({ force: true })",
+  "what": "Bypasses certain actionability checks. Use it on purpose, not as the default fix.",
+  "syntax": "{ force: true }",
+  "options": "{ force: true }",
+  "use": "Clicking an element that is deliberately covered.",
+  "fn": "force",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "force",
+    "badge": "force",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Saved\">Save</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Save' }).click({ force: true });"
+   }
+  ]
+ },
+ "trial": {
+  "title": "trial",
+  "category": "Common Options",
+  "summary": "Runs the actionability checks without performing the action.",
+  "locator": "await page.getByRole('button', { name: 'Save' }).click({ trial: true })",
+  "what": "Runs the actionability checks without performing the action. Only some methods support it.",
+  "syntax": "{ trial: true }",
+  "options": "{ trial: true }",
+  "use": "Confirming a button is ready before the real click.",
+  "fn": "trial",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "trial",
+    "badge": "trial",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Saved\">Save</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByRole('button', { name: 'Save' }).click({ trial: true });"
+   }
+  ]
+ }
+}

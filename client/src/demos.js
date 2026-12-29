@@ -68,7 +68,52 @@ customElements.define('my-component', class extends HTMLElement {
   }
 });
 
+// Action pages: data-on="event" writes data-msg to #out; {v} is the key, state, files or value
+function report(el, e) {
+  const v = e.type === 'keydown' ? e.key
+    : el.type === 'checkbox' ? el.checked
+    : el.type === 'file' ? [...el.files].map((f) => f.name).join(', ')
+    : el.multiple ? [...el.selectedOptions].map((o) => o.value).join(', ')
+    : el.value;
+  const out = el.closest('.demo').querySelector('#out');
+  if (out) out.textContent = el.dataset.msg.replace('{v}', v);
+}
+
+// Buttons with data-run trigger browser events; API calls go to the dummy endpoints and log the payload
+const show = (out, value) => { out.textContent = value; };
+const api = (out, path, options) => fetch(`/api/demo/${path}`, options).then((r) => r.json())
+  .then((body) => { console.log('API payload:', body); show(out, JSON.stringify(body)); })
+  .catch(() => show(out, 'Request failed'));
+const RUN = {
+  push: (out) => { history.pushState(null, '', '?done=1'); show(out, 'URL changed'); },
+  log: (out) => { console.log('Quest log'); show(out, 'Logged to the console'); },
+  confirm: (out) => show(out, String(window.confirm('Delete this item?'))),
+  prompt: (out) => show(out, window.prompt('Your name?') ?? 'Cancelled'),
+  error: () => { setTimeout(() => { throw new Error('Quest error'); }); },
+  get: (out) => api(out, 'users'),
+  post: (out) => api(out, 'users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Ram' }) }),
+  fail: (out) => api(out, 'fail'),
+  download: () => Object.assign(document.createElement('a'), { href: 'data:text/plain,Quest%20report', download: 'report.txt' }).click(),
+  choose: (out) => { const input = Object.assign(document.createElement('input'), { type: 'file' }); input.onchange = () => show(out, input.files[0].name); input.click(); },
+  popup: () => window.open('/about'),
+  frame: (out) => { const old = out.parentNode.querySelector('iframe'); if (old) old.remove(); else out.after(Object.assign(document.createElement('iframe'), { src: '/img/logo.svg', title: 'Demo frame' })); },
+  socket: (out) => { new WebSocket(`ws://${location.host}/api/demo/socket`); show(out, 'Socket opened by the page'); },
+  worker: (out) => { new Worker(URL.createObjectURL(new Blob(['self.close()'], { type: 'text/javascript' }))); show(out, 'Worker started'); },
+};
+
 export function mountDemos(root) {
+  root.querySelectorAll('.demo [data-run]').forEach((el) => {
+    el.addEventListener('click', () => RUN[el.dataset.run](el.closest('.demo').querySelector('#out')));
+  });
+  root.querySelectorAll('.demo [data-on]').forEach((el) => {
+    el.addEventListener(el.dataset.on, (e) => {
+      if (e.type === 'contextmenu' || e.type === 'drop') e.preventDefault();
+      if (e.type === 'drop') { const item = el.closest('.demo').querySelector(`#${e.dataTransfer.getData('text')}`); if (item) el.appendChild(item); }
+      report(el, e);
+    });
+    if (el.dataset.on === 'drop') el.addEventListener('dragover', (e) => e.preventDefault());
+  });
+  root.querySelectorAll('.demo [draggable]').forEach((el) => el.addEventListener('dragstart', (e) => e.dataTransfer.setData('text', el.id)));
   root.querySelectorAll('.demo').forEach((demo) => {
     demo.addEventListener('click', click);
     demo.addEventListener('keydown', key);

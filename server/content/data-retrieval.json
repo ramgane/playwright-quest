@@ -1,0 +1,102 @@
+{
+ "inner-text": {
+  "title": "innerText()",
+  "category": "Read / Data Methods",
+  "summary": "Returns the rendered, visible text.",
+  "locator": "const text = await page.locator('#box').innerText()",
+  "what": "Returns the rendered, visible text.",
+  "syntax": "await locator.innerText()",
+  "options": "timeout",
+  "use": "Using a value later in the test.",
+  "fn": "innerText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "innerText()",
+    "badge": "innerText()",
+    "html": "<div id=\"box\" data-level=\"3\">\n  <b>Quest</b> <span style=\"display:none\">secret</span>\n</div>\n<input id=\"f\" value=\"Ram\" aria-label=\"Name\">",
+    "code": "const text = await page.locator('#box').innerText();\nexpect(text).toBe('Quest');"
+   }
+  ]
+ },
+ "text-content": {
+  "title": "textContent()",
+  "category": "Read / Data Methods",
+  "summary": "Returns all text, including hidden text.",
+  "locator": "const text = await page.locator('#box').textContent()",
+  "what": "Returns all text, including hidden text.",
+  "syntax": "await locator.textContent()",
+  "options": "timeout",
+  "use": "Using a value later in the test.",
+  "fn": "textContent()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "textContent()",
+    "badge": "textContent()",
+    "html": "<div id=\"box\" data-level=\"3\">\n  <b>Quest</b> <span style=\"display:none\">secret</span>\n</div>\n<input id=\"f\" value=\"Ram\" aria-label=\"Name\">",
+    "code": "const text = await page.locator('#box').textContent();\nexpect(text).toContain('secret');"
+   }
+  ]
+ },
+ "inner-html": {
+  "title": "innerHTML()",
+  "category": "Read / Data Methods",
+  "summary": "Returns the HTML inside the element.",
+  "locator": "const html = await page.locator('#box').innerHTML()",
+  "what": "Returns the HTML inside the element.",
+  "syntax": "await locator.innerHTML()",
+  "options": "timeout",
+  "use": "Using a value later in the test.",
+  "fn": "innerHTML()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "innerHTML()",
+    "badge": "innerHTML()",
+    "html": "<div id=\"box\" data-level=\"3\">\n  <b>Quest</b> <span style=\"display:none\">secret</span>\n</div>\n<input id=\"f\" value=\"Ram\" aria-label=\"Name\">",
+    "code": "const html = await page.locator('#box').innerHTML();\nexpect(html).toContain('<b>Quest</b>');"
+   }
+  ]
+ },
+ "input-value": {
+  "title": "inputValue()",
+  "category": "Read / Data Methods",
+  "summary": "Returns the current value of a form field.",
+  "locator": "const value = await page.locator('#f').inputValue()",
+  "what": "Returns the current value of a form field.",
+  "syntax": "await locator.inputValue()",
+  "options": "timeout",
+  "use": "Using a value later in the test.",
+  "fn": "inputValue()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "inputValue()",
+    "badge": "inputValue()",
+    "html": "<div id=\"box\" data-level=\"3\">\n  <b>Quest</b> <span style=\"display:none\">secret</span>\n</div>\n<input id=\"f\" value=\"Ram\" aria-label=\"Name\">",
+    "code": "const value = await page.locator('#f').inputValue();\nexpect(value).toBe('Ram');"
+   }
+  ]
+ },
+ "get-attribute": {
+  "title": "getAttribute()",
+  "category": "Read / Data Methods",
+  "summary": "Returns an attribute value, or null.",
+  "locator": "const level = await page.locator('#box').getAttribute('data-level')",
+  "what": "Returns an attribute value, or null.",
+  "syntax": "await locator.getAttribute()",
+  "options": "name, timeout",
+  "use": "Using a value later in the test.",
+  "fn": "getAttribute()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "getAttribute()",
+    "badge": "getAttribute()",
+    "html": "<div id=\"box\" data-level=\"3\">\n  <b>Quest</b> <span style=\"display:none\">secret</span>\n</div>\n<input id=\"f\" value=\"Ram\" aria-label=\"Name\">",
+    "code": "const level = await page.locator('#box').getAttribute('data-level');\nexpect(level).toBe('3');"
+   }
+  ]
+ }
+}

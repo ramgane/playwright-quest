@@ -4,9 +4,13 @@ const app = express();
 try { process.loadEnvFile(require('path').join(__dirname, '../.env')); } catch { /* no .env file */ }
 const content = { home: require('./content/home.json'), practice: require('./content/practice.json'), pages: require('./content/pages.json'), roles: require('./content/roles.json') };
 // One file per locator method
-['get-by-text', 'get-by-label', 'get-by-placeholder', 'get-by-alt-text', 'get-by-title', 'get-by-test-id', 'css-selector', 'css-target', 'xpath', 'filtering-frames']
+['get-by-text', 'get-by-label', 'get-by-placeholder', 'get-by-alt-text', 'get-by-title', 'get-by-test-id', 'css-selector', 'css-target', 'xpath', 'filtering-frames',
+  'mouse-actions', 'keyboard-input', 'checkbox-actions', 'dropdown-actions', 'file-upload', 'focus-actions', 'scroll-actions', 'screenshot-action', 'touch-actions', 'common-options',
+  'navigation', 'page-information', 'screenshot-video', 'javascript-execution', 'wait-events', 'data-retrieval', 'state-checks',
+  'expect-intro', 'visibility-assertions', 'state-assertions', 'text-assertions', 'value-assertions', 'attribute-assertions', 'count-assertions', 'page-assertions', 'accessibility-assertions', 'visual-assertions', 'value-matchers', 'numeric-assertions', 'asymmetric-matchers', 'negating-assertions', 'assertion-options']
   .forEach((name) => { content[name] = require(`./content/${name}.json`); });
 app.get('/api/content/:name', (req, res) =>
   Object.hasOwn(content, req.params.name) ? res.json(content[req.params.name]) : res.status(404).json({ message: 'Content not found' }));
+app.use('/api/demo', require('./demo'));
 app.use('/api', require('./forms'));
 module.exports = app;

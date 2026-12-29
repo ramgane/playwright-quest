@@ -1,0 +1,62 @@
+{
+ "timeout": {
+  "title": "timeout",
+  "category": "Common Assertion Options",
+  "summary": "Sets how long the assertion retries. The default is 5 seconds.",
+  "locator": "await expect(page.locator('#msg'))\n  .toBeVisible({ timeout: 10000 })",
+  "what": "Sets how long the assertion retries. The default is 5 seconds.",
+  "syntax": "{ timeout: 10000 }",
+  "options": "milliseconds",
+  "use": "Slow reports.",
+  "fn": "timeout",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#64748B\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "timeout",
+    "badge": "timeout",
+    "html": "<p id=\"msg\">Ready</p>",
+    "code": "await expect(page.locator('#msg'))\n  .toBeVisible({ timeout: 10000 });"
+   }
+  ]
+ },
+ "ignore-case": {
+  "title": "ignoreCase",
+  "category": "Common Assertion Options",
+  "summary": "Ignores letter case in supported text assertions.",
+  "locator": "await expect(page.locator('#msg'))\n  .toHaveText('saved', { ignoreCase: true })",
+  "what": "Ignores letter case in supported text assertions.",
+  "syntax": "{ ignoreCase: true }",
+  "options": "true or false",
+  "use": "Styled capital letters.",
+  "fn": "ignoreCase",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#64748B\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "ignoreCase",
+    "badge": "ignoreCase",
+    "html": "<p id=\"msg\">SAVED</p>",
+    "code": "await expect(page.locator('#msg'))\n  .toHaveText('saved', { ignoreCase: true });"
+   }
+  ]
+ },
+ "use-inner-text": {
+  "title": "useInnerText",
+  "category": "Common Assertion Options",
+  "summary": "Compares rendered innerText instead of textContent, so hidden text is left out.",
+  "locator": "await expect(page.locator('#msg'))\n  .toHaveText('Total', { useInnerText: true })",
+  "what": "Compares rendered innerText instead of textContent, so hidden text is left out.",
+  "syntax": "{ useInnerText: true }",
+  "options": "true or false",
+  "use": "Elements with hidden parts.",
+  "fn": "useInnerText",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#64748B\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "useInnerText",
+    "badge": "useInnerText",
+    "html": "<p id=\"msg\">Total<span style=\"display:none\"> (draft)</span></p>",
+    "code": "await expect(page.locator('#msg'))\n  .toHaveText('Total', { useInnerText: true });"
+   }
+  ]
+ }
+}

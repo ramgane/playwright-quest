@@ -1,0 +1,22 @@
+{
+ "to-have-count": {
+  "title": "toHaveCount()",
+  "category": "Count Assertions",
+  "summary": "Checks the number of matching elements.",
+  "locator": "await expect(page.locator('.row')).toHaveCount(2)",
+  "what": "Checks the number of matching elements.",
+  "syntax": "await expect(locator).toHaveCount(number)",
+  "options": "timeout",
+  "use": "Search results and cart items.",
+  "fn": "toHaveCount()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M9 6l-2 12M17 6l-2 12M6 10h13M5 14h13\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveCount()",
+    "badge": "toHaveCount()",
+    "html": "<ul>\n  <li class=\"row\">Apple</li>\n  <li class=\"row\">Mango</li>\n</ul>",
+    "code": "await expect(page.locator('.row')).toHaveCount(2);"
+   }
+  ]
+ }
+}

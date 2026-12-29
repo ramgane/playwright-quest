@@ -17,7 +17,7 @@ export const shell = ({ crumbs, back, icon, title, list, main, about }) => `
       ${main}
       <div class="dl-low">
         ${about}
-        <div class="dl-card dl-art"><div class="stage"><span class="stage-hint">Drag to rotate</span></div></div>
+        <div class="dl-card dl-art"><div class="stage"></div></div>
       </div>
     </div>
   </div>
@@ -29,8 +29,8 @@ const fact = (icon, label, body) => `
 const chips = (kind, text) => `<div class="chips ${kind}">${text.split(/, (?![^()]*\))/).map((t) => `<code>${esc(t)}</code>`).join('')}</div>`;
 
 // The definition card. A note reads "actions → checks"; some pages only have checks.
-export function definition({ heading, what, locator, readsLabel, reads, note }) {
-  const parts = note.split(' → ');
+export function definition({ heading, what, locator, readsLabel, reads, note, action }) {
+  const parts = (note || '').split(' → ');
   const [first, checks] = parts.length > 1 ? parts : ['', parts[0]];
   const actions = first.startsWith('getBy') ? '' : first;
   return `
@@ -38,10 +38,12 @@ export function definition({ heading, what, locator, readsLabel, reads, note }) 
   <div class="about-head"><span class="about-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span><h2>${esc(heading)}</h2></div>
   <p>${esc(what)}</p>
   <div class="facts">
-    ${fact('my_location', 'Locator', `<div class="chips act"><code>${esc(locator)}</code></div>`)}
+    ${action ? `${fact('code', 'Syntax', `<div class="chips act"><code>${esc(action.syntax)}</code></div>`)}
+    ${fact('tune', 'Options', `<span>${esc(action.options)}</span>`)}
+    ${fact('work', 'Real-world use', `<span>${esc(action.use)}</span>`)}` : `    ${fact('my_location', 'Locator', `<div class="chips act"><code>${esc(locator)}</code></div>`)}
     ${fact('badge', readsLabel, `<span>${esc(reads)}</span>`)}
     ${actions ? fact('touch_app', 'Actions', chips('act', actions)) : ''}
-    ${fact('verified', 'Checks', chips('assert', checks))}
+    ${fact('verified', 'Checks', chips('assert', checks))}`}
   </div>
 </div>`;
 }

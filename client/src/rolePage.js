@@ -5,7 +5,7 @@ import { esc, shell, definition, ARROW } from './detail';
 // data-* attributes only drive the demo, so they are left out of the HTML shown to learners.
 // data-testid and data-test stay, because they are what the test id pages teach.
 const shown = (html) => esc(html.replace(/\sdata-(?!testid=|test=)[\w-]+(="[^"]*")?/g, ''));
-const paint = (code) => esc(code).replace(/'[^'\n]*'|\b(await|const)\b|\.(getBy\w+)/g, (m, kw, fn) =>
+const paint = (code) => esc(code).replace(/'[^'\n]*'|\b(await|const)\b|\.(getBy\w+|\w+(?=\())/g, (m, kw, fn) =>
   kw ? `<b class="kw">${m}</b>` : fn ? `.<b class="fn">${fn}</b>` : `<b class="str">${m}</b>`);
 
 const codeBox = (ex, i) => `
@@ -28,7 +28,7 @@ const card = (ex, role, i, method) => `
       <span class="font-title text-title-md">${esc(ex.title)}</span>
       <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-mono text-mono-sm">${esc(ex.badge)}</span>
     </div>
-    <span class="ex-role px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm">${method ? `${method.fn}()` : `role="${ex.role || role.aria}"`}</span>
+    <span class="ex-role px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm">${method ? ex.fn || (method.fn === 'action' ? ex.badge : `${method.fn}()`) : `role="${ex.role || role.aria}"`}</span>
   </div>
   <div class="ex-body">
     <section class="demo"${method ? '' : ` aria-label="${esc(ex.title)}"`}>${ex.html}</section>
@@ -83,6 +83,7 @@ export function rolePage(hub, slug, role, method, entries) {
       readsLabel: method ? 'What it reads' : 'Accessible name',
       reads: role.name,
       note: role.note,
+      action: role.syntax && role,
     }),
   });
   // Icons in the header and footer keep working; the sidebar and hub cards are gone with <main>

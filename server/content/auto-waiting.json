@@ -1,0 +1,42 @@
+{
+ "checks": {
+  "title": "Auto-waiting and checks",
+  "category": "Auto-Waiting & Actionability",
+  "summary": "Before acting, Playwright waits until the element is ready: visible, stable, receiving events, enabled, and editable where required.",
+  "locator": "// No manual wait is needed",
+  "what": "Before acting, Playwright waits until the element is ready: visible, stable, receiving events, enabled, and editable where required. Each action runs the checks it needs.",
+  "syntax": "await locator.click()",
+  "options": "Checks depend on the action; focus() and blur() skip them.",
+  "use": "A button that enables after data loads.",
+  "fn": "actionability",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Auto-waiting and checks",
+    "badge": "actionability",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Logged in\">Login</button>\n<p id=\"out\" role=\"status\">Waiting…</p>",
+    "code": "// No manual wait is needed\nawait page.getByRole('button', { name: 'Login' }).click();"
+   }
+  ]
+ },
+ "common-options": {
+  "title": "Common action options",
+  "category": "Auto-Waiting & Actionability",
+  "summary": "timeout sets the maximum wait, force skips some checks, trial runs checks without acting.",
+  "locator": "const save = page.getByRole('button', { name: 'Save' });",
+  "what": "timeout sets the maximum wait, force skips some checks, trial runs checks without acting. noWaitAfter is legacy, so avoid it.",
+  "syntax": "locator.click({ timeout, force, trial })",
+  "options": "timeout: 10000 · force: true · trial: true · position · modifiers · delay",
+  "use": "Debugging a flaky click. Do not use force as the default fix.",
+  "fn": "options",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M8 5h8M8 19h8M9 5c0 6 6 8 6 14M15 5c0 6-6 8-6 14\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Common action options",
+    "badge": "options",
+    "html": "<button type=\"button\" id=\"b\" data-on=\"click\" data-msg=\"Saved\">Save</button>\n<p id=\"out\" role=\"status\">Waiting…</p>",
+    "code": "const save = page.getByRole('button', { name: 'Save' });\nawait save.click({ trial: true });\nawait save.click({ timeout: 10000 });"
+   }
+  ]
+ }
+}

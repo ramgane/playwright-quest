@@ -1,0 +1,82 @@
+{
+ "single-file": {
+  "title": "Upload a single file",
+  "category": "File Upload",
+  "summary": "Sets one file on a file input.",
+  "locator": "await page.getByLabel('Upload').setInputFiles('files/resume.pdf')",
+  "what": "Sets one file on a file input. The path is relative to the working directory.",
+  "syntax": "locator.setInputFiles(files, options?)",
+  "options": "timeout",
+  "use": "Uploading a resume.",
+  "fn": "setInputFiles()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M12 17V7M8 11l4-4 4 4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Upload a single file",
+    "badge": "setInputFiles()",
+    "html": "<label for=\"f\">Upload</label>\n<input id=\"f\" type=\"file\"  data-on=\"change\" data-msg=\"Files: {v}\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Upload').setInputFiles('files/resume.pdf');"
+   }
+  ]
+ },
+ "multiple-files": {
+  "title": "Upload multiple files",
+  "category": "File Upload",
+  "summary": "Pass an array to an input that has the multiple attribute.",
+  "locator": "await page.getByLabel('Upload').setInputFiles([\n  'files/a.png',\n  'files/b.png',\n])",
+  "what": "Pass an array to an input that has the multiple attribute.",
+  "syntax": "locator.setInputFiles([path1, path2])",
+  "options": "timeout",
+  "use": "Uploading photos.",
+  "fn": "setInputFiles([…])",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M12 17V7M8 11l4-4 4 4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Upload multiple files",
+    "badge": "setInputFiles([…])",
+    "html": "<label for=\"f\">Upload</label>\n<input id=\"f\" type=\"file\" multiple data-on=\"change\" data-msg=\"Files: {v}\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Upload').setInputFiles([\n  'files/a.png',\n  'files/b.png',\n]);"
+   }
+  ]
+ },
+ "in-memory": {
+  "title": "Upload an in-memory file",
+  "category": "File Upload",
+  "summary": "Creates the file inside the test, so no file on disk is needed.",
+  "locator": "await page.getByLabel('Upload').setInputFiles({\n  name: 'note.txt',\n  mimeType: 'text/plain',\n  buffer: Buffer.from('Hello Quest'),\n})",
+  "what": "Creates the file inside the test, so no file on disk is needed.",
+  "syntax": "setInputFiles({ name, mimeType, buffer })",
+  "options": "timeout",
+  "use": "Generated test data.",
+  "fn": "{ buffer }",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M12 17V7M8 11l4-4 4 4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Upload an in-memory file",
+    "badge": "{ buffer }",
+    "html": "<label for=\"f\">Upload</label>\n<input id=\"f\" type=\"file\"  data-on=\"change\" data-msg=\"Files: {v}\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Upload').setInputFiles({\n  name: 'note.txt',\n  mimeType: 'text/plain',\n  buffer: Buffer.from('Hello Quest'),\n});"
+   }
+  ]
+ },
+ "clear-files": {
+  "title": "Clear selected files",
+  "category": "File Upload",
+  "summary": "An empty array removes the selected files.",
+  "locator": "await page.getByLabel('Upload').setInputFiles('files/resume.pdf')",
+  "what": "An empty array removes the selected files.",
+  "syntax": "locator.setInputFiles([])",
+  "options": "timeout",
+  "use": "Removing a wrong attachment.",
+  "fn": "setInputFiles([])",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M12 17V7M8 11l4-4 4 4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Clear selected files",
+    "badge": "setInputFiles([])",
+    "html": "<label for=\"f\">Upload</label>\n<input id=\"f\" type=\"file\"  data-on=\"change\" data-msg=\"Files: {v}\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Upload').setInputFiles('files/resume.pdf');\nawait page.getByLabel('Upload').setInputFiles([]);"
+   }
+  ]
+ }
+}

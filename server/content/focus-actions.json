@@ -1,0 +1,42 @@
+{
+ "focus": {
+  "title": "focus()",
+  "category": "Focus Actions",
+  "summary": "Puts keyboard focus on an element.",
+  "locator": "await page.getByLabel('Name').focus()",
+  "what": "Puts keyboard focus on an element.",
+  "syntax": "locator.focus(options?)",
+  "options": "timeout",
+  "use": "Showing a field hint.",
+  "fn": "focus()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M12 8a4 4 0 100 8 4 4 0 100-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "focus()",
+    "badge": "focus()",
+    "html": "<label for=\"f\">Name</label>\n<input id=\"f\" type=\"text\" data-on=\"focus\" data-msg=\"Field focused\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Name').focus();\nawait expect(page.getByLabel('Name')).toBeFocused();"
+   }
+  ]
+ },
+ "blur": {
+  "title": "blur()",
+  "category": "Focus Actions",
+  "summary": "Removes focus, which often triggers validation.",
+  "locator": "await name.focus()",
+  "what": "Removes focus, which often triggers validation.",
+  "syntax": "locator.blur(options?)",
+  "options": "timeout",
+  "use": "Checking a required-field message.",
+  "fn": "blur()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M12 8a4 4 0 100 8 4 4 0 100-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "blur()",
+    "badge": "blur()",
+    "html": "<label for=\"f\">Name</label>\n<input id=\"f\" type=\"text\" data-on=\"blur\" data-msg=\"Name is required\">\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const name = page.getByLabel('Name');\nawait name.focus();\nawait name.blur();"
+   }
+  ]
+ }
+}

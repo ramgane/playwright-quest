@@ -1,0 +1,102 @@
+{
+ "by-value": {
+  "title": "Select by value",
+  "category": "Dropdown Actions",
+  "summary": "Selects the option whose value attribute matches.",
+  "locator": "await page.getByLabel('Country').selectOption('in')",
+  "what": "Selects the option whose value attribute matches.",
+  "syntax": "locator.selectOption('in')",
+  "options": "force, timeout",
+  "use": "Choosing a country code.",
+  "fn": "selectOption()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M7 10l5 5 5-5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Select by value",
+    "badge": "selectOption()",
+    "html": "<label for=\"s\">Country</label>\n<select id=\"s\"  data-on=\"change\" data-msg=\"Selected: {v}\">\n  <option value=\"\">Choose</option>\n  <option value=\"in\">India</option>\n  <option value=\"jp\">Japan</option>\n</select>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Country').selectOption('in');\nawait expect(page.getByLabel('Country')).toHaveValue('in');"
+   }
+  ]
+ },
+ "by-label": {
+  "title": "Select by label",
+  "category": "Dropdown Actions",
+  "summary": "Selects the option by its visible text.",
+  "locator": "await page.getByLabel('Country').selectOption({ label: 'Japan' })",
+  "what": "Selects the option by its visible text.",
+  "syntax": "locator.selectOption({ label: 'Japan' })",
+  "options": "force, timeout",
+  "use": "Selecting what the user reads.",
+  "fn": "selectOption()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M7 10l5 5 5-5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Select by label",
+    "badge": "selectOption()",
+    "html": "<label for=\"s\">Country</label>\n<select id=\"s\"  data-on=\"change\" data-msg=\"Selected: {v}\">\n  <option value=\"\">Choose</option>\n  <option value=\"in\">India</option>\n  <option value=\"jp\">Japan</option>\n</select>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Country').selectOption({ label: 'Japan' });"
+   }
+  ]
+ },
+ "by-index": {
+  "title": "Select by index",
+  "category": "Dropdown Actions",
+  "summary": "Selects by position, starting at 0.",
+  "locator": "await page.getByLabel('Country').selectOption({ index: 1 })",
+  "what": "Selects by position, starting at 0.",
+  "syntax": "locator.selectOption({ index: 1 })",
+  "options": "force, timeout",
+  "use": "When option text changes often.",
+  "fn": "selectOption()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M7 10l5 5 5-5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Select by index",
+    "badge": "selectOption()",
+    "html": "<label for=\"s\">Country</label>\n<select id=\"s\"  data-on=\"change\" data-msg=\"Selected: {v}\">\n  <option value=\"\">Choose</option>\n  <option value=\"in\">India</option>\n  <option value=\"jp\">Japan</option>\n</select>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Country').selectOption({ index: 1 });"
+   }
+  ]
+ },
+ "multiple": {
+  "title": "Select multiple options",
+  "category": "Dropdown Actions",
+  "summary": "Pass an array to a select that has the multiple attribute.",
+  "locator": "await page.getByLabel('Country').selectOption(['in', 'jp'])",
+  "what": "Pass an array to a select that has the multiple attribute.",
+  "syntax": "locator.selectOption(['in', 'jp'])",
+  "options": "force, timeout",
+  "use": "Picking several filters.",
+  "fn": "selectOption([…])",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M7 10l5 5 5-5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Select multiple options",
+    "badge": "selectOption([…])",
+    "html": "<label for=\"s\">Country</label>\n<select id=\"s\" multiple data-on=\"change\" data-msg=\"Selected: {v}\">\n  <option value=\"\">Choose</option>\n  <option value=\"in\">India</option>\n  <option value=\"jp\">Japan</option>\n</select>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.getByLabel('Country').selectOption(['in', 'jp']);\nawait expect(page.getByLabel('Country')).toHaveValues(['in', 'jp']);"
+   }
+  ]
+ },
+ "clear-return": {
+  "title": "Clear selection and return values",
+  "category": "Dropdown Actions",
+  "summary": "An empty array clears a multi-select.",
+  "locator": "const values = await page.getByLabel('Country').selectOption(['in'])",
+  "what": "An empty array clears a multi-select. selectOption() returns the selected values.",
+  "syntax": "const values = await locator.selectOption(…)",
+  "options": "force, timeout",
+  "use": "Resetting filters and checking the result.",
+  "fn": "selectOption([])",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M7 10l5 5 5-5\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Clear selection and return values",
+    "badge": "selectOption([])",
+    "html": "<label for=\"s\">Country</label>\n<select id=\"s\" multiple data-on=\"change\" data-msg=\"Selected: {v}\">\n  <option value=\"\">Choose</option>\n  <option value=\"in\">India</option>\n  <option value=\"jp\">Japan</option>\n</select>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "const values = await page.getByLabel('Country').selectOption(['in']);\nexpect(values).toEqual(['in']);\nawait page.getByLabel('Country').selectOption([]);"
+   }
+  ]
+ }
+}

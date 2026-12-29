@@ -1,0 +1,142 @@
+{
+ "is-visible": {
+  "title": "isVisible()",
+  "category": "State Check Methods",
+  "summary": "True if the element is visible now. It does not wait.",
+  "locator": "const result = await page.locator('#msg').isVisible()",
+  "what": "True if the element is visible now. It does not wait.",
+  "syntax": "await locator.isVisible()",
+  "options": "No options",
+  "use": "Branching logic, such as closing a banner only if shown.",
+  "fn": "isVisible()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "isVisible()",
+    "badge": "isVisible()",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const result = await page.locator('#msg').isVisible();\nexpect(result).toBe(true);"
+   }
+  ]
+ },
+ "is-hidden": {
+  "title": "isHidden()",
+  "category": "State Check Methods",
+  "summary": "True if the element is hidden or absent. It does not wait.",
+  "locator": "const result = await page.locator('#gone').isHidden()",
+  "what": "True if the element is hidden or absent. It does not wait.",
+  "syntax": "await locator.isHidden()",
+  "options": "No options",
+  "use": "Branching logic, such as closing a banner only if shown.",
+  "fn": "isHidden()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "isHidden()",
+    "badge": "isHidden()",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const result = await page.locator('#gone').isHidden();\nexpect(result).toBe(true);"
+   }
+  ]
+ },
+ "is-enabled": {
+  "title": "isEnabled()",
+  "category": "State Check Methods",
+  "summary": "True if the control is enabled.",
+  "locator": "const result = await page.locator('#f').isEnabled()",
+  "what": "True if the control is enabled.",
+  "syntax": "await locator.isEnabled()",
+  "options": "timeout",
+  "use": "Branching logic, such as closing a banner only if shown.",
+  "fn": "isEnabled()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "isEnabled()",
+    "badge": "isEnabled()",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const result = await page.locator('#f').isEnabled();\nexpect(result).toBe(true);"
+   }
+  ]
+ },
+ "is-disabled": {
+  "title": "isDisabled()",
+  "category": "State Check Methods",
+  "summary": "True if the control is disabled.",
+  "locator": "const result = await page.locator('#off').isDisabled()",
+  "what": "True if the control is disabled.",
+  "syntax": "await locator.isDisabled()",
+  "options": "timeout",
+  "use": "Branching logic, such as closing a banner only if shown.",
+  "fn": "isDisabled()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "isDisabled()",
+    "badge": "isDisabled()",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const result = await page.locator('#off').isDisabled();\nexpect(result).toBe(true);"
+   }
+  ]
+ },
+ "is-editable": {
+  "title": "isEditable()",
+  "category": "State Check Methods",
+  "summary": "True if the field is enabled and not read-only.",
+  "locator": "const result = await page.locator('#f').isEditable()",
+  "what": "True if the field is enabled and not read-only.",
+  "syntax": "await locator.isEditable()",
+  "options": "timeout",
+  "use": "Branching logic, such as closing a banner only if shown.",
+  "fn": "isEditable()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "isEditable()",
+    "badge": "isEditable()",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const result = await page.locator('#f').isEditable();\nexpect(result).toBe(true);"
+   }
+  ]
+ },
+ "is-checked": {
+  "title": "isChecked()",
+  "category": "State Check Methods",
+  "summary": "True if a checkbox or radio is checked.",
+  "locator": "const result = await page.locator('#c').isChecked()",
+  "what": "True if a checkbox or radio is checked.",
+  "syntax": "await locator.isChecked()",
+  "options": "timeout",
+  "use": "Branching logic, such as closing a banner only if shown.",
+  "fn": "isChecked()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "isChecked()",
+    "badge": "isChecked()",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const result = await page.locator('#c').isChecked();\nexpect(result).toBe(true);"
+   }
+  ]
+ },
+ "is-focused": {
+  "title": "Checking focus",
+  "category": "State Check Methods",
+  "summary": "Playwright has no locator.isFocused(). Use toBeFocused(), or evaluate() when you need a Boolean.",
+  "locator": "const field = page.locator('#f')",
+  "what": "Playwright has no locator.isFocused(). Use toBeFocused(), or evaluate() when you need a Boolean.",
+  "syntax": "await locator.evaluate((el) => el === document.activeElement)",
+  "options": "No options",
+  "use": "Verifying keyboard navigation.",
+  "fn": "Checking focus",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Checking focus",
+    "badge": "Checking focus",
+    "html": "<p id=\"msg\">Shown</p>\n<p id=\"gone\" hidden>Hidden</p>\n<input id=\"f\" aria-label=\"Name\">\n<input id=\"off\" disabled aria-label=\"Locked\">\n<input id=\"c\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "const field = page.locator('#f');\nawait field.focus();\nconst focused = await field.evaluate((el) => el === document.activeElement);\nexpect(focused).toBe(true);\nawait expect(field).toBeFocused();"
+   }
+  ]
+ }
+}

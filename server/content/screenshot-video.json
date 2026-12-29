@@ -1,0 +1,82 @@
+{
+ "page-screenshot": {
+  "title": "screenshot()",
+  "category": "Screenshot & Video Methods",
+  "summary": "Captures the visible page, or the whole page with fullPage.",
+  "locator": "await page.screenshot(",
+  "what": "Captures the visible page, or the whole page with fullPage.",
+  "syntax": "await page.screenshot(options?)",
+  "options": "path, type, quality, fullPage, animations, caret, scale, mask, maskColor, style, clip, timeout",
+  "use": "Attaching evidence to a report.",
+  "fn": "screenshot()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 7h9v10H5zM14 11l5-3v8l-5-3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "screenshot()",
+    "badge": "screenshot()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.screenshot({\n  path: 'page.png',\n  fullPage: true,\n  animations: 'disabled',\n});"
+   }
+  ]
+ },
+ "screenshot-options": {
+  "title": "Mask, style and clip",
+  "category": "Screenshot & Video Methods",
+  "summary": "mask covers changing content, style adds temporary CSS, and clip captures one rectangle.",
+  "locator": "await page.screenshot({\n  path: 'masked.png',\n  mask: [page.locator('#msg')],\n  maskColor: '#000000',\n  style: 'footer { visibility: hidden; }',\n})",
+  "what": "mask covers changing content, style adds temporary CSS, and clip captures one rectangle.",
+  "syntax": "await page.screenshot({ mask, maskColor, style, clip })",
+  "options": "path, type, quality, fullPage, animations, caret, scale, mask, maskColor, style, clip, timeout",
+  "use": "Hiding private or changing data.",
+  "fn": "Mask, style and clip",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 7h9v10H5zM14 11l5-3v8l-5-3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Mask, style and clip",
+    "badge": "Mask, style and clip",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.screenshot({\n  path: 'masked.png',\n  mask: [page.locator('#msg')],\n  maskColor: '#000000',\n  style: 'footer { visibility: hidden; }',\n});\nawait page.screenshot({\n  path: 'part.png',\n  clip: { x: 0, y: 0, width: 300, height: 200 },\n});"
+   }
+  ]
+ },
+ "video": {
+  "title": "video() and saveAs()",
+  "category": "Screenshot & Video Methods",
+  "summary": "Recording is enabled on the browser context or in the config. saveAs() works after the page closes.",
+  "locator": "const video = recorded.video()",
+  "what": "Recording is enabled on the browser context or in the config. saveAs() works after the page closes.",
+  "syntax": "page.video()",
+  "options": "recordVideo: { dir, size }",
+  "use": "Keeping a replay of a failed flow.",
+  "fn": "video() and saveAs()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 7h9v10H5zM14 11l5-3v8l-5-3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "video() and saveAs()",
+    "badge": "video() and saveAs()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const context = await browser.newContext({\n  recordVideo: { dir: 'videos/' },\n});\nconst recorded = await context.newPage();\nawait recorded.setContent('<h1>Recording</h1>');\nconst video = recorded.video();\nawait context.close();\nawait video.saveAs('videos/flow.webm');"
+   }
+  ]
+ },
+ "video-path": {
+  "title": "video.path()",
+  "category": "Screenshot & Video Methods",
+  "summary": "Returns where the recording is written.",
+  "locator": "const file = await video.path()",
+  "what": "Returns where the recording is written.",
+  "syntax": "await video.path()",
+  "options": "No options",
+  "use": "Attaching the file to a report.",
+  "fn": "video.path()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 7h9v10H5zM14 11l5-3v8l-5-3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "video.path()",
+    "badge": "video.path()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const context = await browser.newContext({\n  recordVideo: { dir: 'videos/' },\n});\nconst recorded = await context.newPage();\nawait recorded.setContent('<h1>Recording</h1>');\nconst video = recorded.video();\nconst file = await video.path();\nawait context.close();\nexpect(file).toContain('.webm');"
+   }
+  ]
+ }
+}

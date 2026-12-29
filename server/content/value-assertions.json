@@ -1,0 +1,42 @@
+{
+ "to-have-value": {
+  "title": "toHaveValue()",
+  "category": "Input Value Assertions",
+  "summary": "Checks an input value.",
+  "locator": "await expect(page.locator('#f')).toHaveValue('Quest')",
+  "what": "Checks an input value.",
+  "syntax": "await expect(locator).toHaveValue(…)",
+  "options": "timeout",
+  "use": "A field is prefilled.",
+  "fn": "toHaveValue()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M5 9h14v6H5zM8 12h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveValue()",
+    "badge": "toHaveValue()",
+    "html": "<input id=\"f\" value=\"Quest\" aria-label=\"Name\">",
+    "code": "await expect(page.locator('#f')).toHaveValue('Quest');"
+   }
+  ]
+ },
+ "to-have-values": {
+  "title": "toHaveValues()",
+  "category": "Input Value Assertions",
+  "summary": "Checks the selected values of a multi-select.",
+  "locator": "await expect(page.locator('#s')).toHaveValues(['js', 'ts'])",
+  "what": "Checks the selected values of a multi-select.",
+  "syntax": "await expect(locator).toHaveValues(…)",
+  "options": "timeout",
+  "use": "Saved filters.",
+  "fn": "toHaveValues()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M5 9h14v6H5zM8 12h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveValues()",
+    "badge": "toHaveValues()",
+    "html": "<select id=\"s\" multiple aria-label=\"Skills\">\n  <option value=\"js\" selected>JS</option>\n  <option value=\"ts\" selected>TS</option>\n</select>",
+    "code": "await expect(page.locator('#s')).toHaveValues(['js', 'ts']);"
+   }
+  ]
+ }
+}

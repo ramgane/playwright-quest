@@ -1,0 +1,122 @@
+{
+ "to-have-attribute": {
+  "title": "toHaveAttribute()",
+  "category": "Attribute & Property Assertions",
+  "summary": "Checks an HTML attribute.",
+  "locator": "await expect(page.locator('#a')).toHaveAttribute('href', '/about')",
+  "what": "Checks an HTML attribute.",
+  "syntax": "await expect(locator).toHaveAttribute(…)",
+  "options": "timeout",
+  "use": "Link targets.",
+  "fn": "toHaveAttribute()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 5h7l7 7-7 7-7-7zM9 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveAttribute()",
+    "badge": "toHaveAttribute()",
+    "html": "<a id=\"a\" class=\"nav active\" href=\"/about\" style=\"color: rgb(0, 101, 44)\">About</a>",
+    "code": "await expect(page.locator('#a')).toHaveAttribute('href', '/about');"
+   }
+  ]
+ },
+ "to-have-class": {
+  "title": "toHaveClass()",
+  "category": "Attribute & Property Assertions",
+  "summary": "Checks the whole class attribute.",
+  "locator": "await expect(page.locator('#a')).toHaveClass('nav active')",
+  "what": "Checks the whole class attribute.",
+  "syntax": "await expect(locator).toHaveClass(…)",
+  "options": "timeout",
+  "use": "Exact styling state.",
+  "fn": "toHaveClass()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 5h7l7 7-7 7-7-7zM9 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveClass()",
+    "badge": "toHaveClass()",
+    "html": "<a id=\"a\" class=\"nav active\" href=\"/about\" style=\"color: rgb(0, 101, 44)\">About</a>",
+    "code": "await expect(page.locator('#a')).toHaveClass('nav active');"
+   }
+  ]
+ },
+ "to-contain-class": {
+  "title": "toContainClass()",
+  "category": "Attribute & Property Assertions",
+  "summary": "Checks that the given class is present.",
+  "locator": "await expect(page.locator('#a')).toContainClass('active')",
+  "what": "Checks that the given class is present.",
+  "syntax": "await expect(locator).toContainClass(…)",
+  "options": "timeout",
+  "use": "An active menu item.",
+  "fn": "toContainClass()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 5h7l7 7-7 7-7-7zM9 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContainClass()",
+    "badge": "toContainClass()",
+    "html": "<a id=\"a\" class=\"nav active\" href=\"/about\" style=\"color: rgb(0, 101, 44)\">About</a>",
+    "code": "await expect(page.locator('#a')).toContainClass('active');"
+   }
+  ]
+ },
+ "to-have-css": {
+  "title": "toHaveCss()",
+  "category": "Attribute & Property Assertions",
+  "summary": "Checks a computed CSS property.",
+  "locator": "await expect(page.locator('#a')).toHaveCSS('color', 'rgb(0, 101, 44)')",
+  "what": "Checks a computed CSS property.",
+  "syntax": "await expect(locator).toHaveCSS(…)",
+  "options": "timeout",
+  "use": "Theme colours.",
+  "fn": "toHaveCss()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 5h7l7 7-7 7-7-7zM9 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveCss()",
+    "badge": "toHaveCss()",
+    "html": "<a id=\"a\" class=\"nav active\" href=\"/about\" style=\"color: rgb(0, 101, 44)\">About</a>",
+    "code": "await expect(page.locator('#a')).toHaveCSS('color', 'rgb(0, 101, 44)');"
+   }
+  ]
+ },
+ "to-have-id": {
+  "title": "toHaveId()",
+  "category": "Attribute & Property Assertions",
+  "summary": "Checks the element id.",
+  "locator": "await expect(page.locator('#a')).toHaveId('a')",
+  "what": "Checks the element id.",
+  "syntax": "await expect(locator).toHaveId(…)",
+  "options": "timeout",
+  "use": "Stable hooks.",
+  "fn": "toHaveId()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 5h7l7 7-7 7-7-7zM9 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveId()",
+    "badge": "toHaveId()",
+    "html": "<a id=\"a\" class=\"nav active\" href=\"/about\" style=\"color: rgb(0, 101, 44)\">About</a>",
+    "code": "await expect(page.locator('#a')).toHaveId('a');"
+   }
+  ]
+ },
+ "to-have-js-property": {
+  "title": "toHaveJSProperty()",
+  "category": "Attribute & Property Assertions",
+  "summary": "Checks a JavaScript property of the DOM element.",
+  "locator": "await expect(page.locator('#f')).toHaveJSProperty('checked', true)",
+  "what": "Checks a JavaScript property of the DOM element.",
+  "syntax": "await expect(locator).toHaveJSProperty(name, value)",
+  "options": "timeout",
+  "use": "State not shown as an attribute.",
+  "fn": "toHaveJSProperty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M5 5h7l7 7-7 7-7-7zM9 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveJSProperty()",
+    "badge": "toHaveJSProperty()",
+    "html": "<input id=\"f\" type=\"checkbox\" checked aria-label=\"Terms\">",
+    "code": "await expect(page.locator('#f')).toHaveJSProperty('checked', true);"
+   }
+  ]
+ }
+}

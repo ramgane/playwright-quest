@@ -1,0 +1,42 @@
+{
+ "evaluate": {
+  "title": "evaluate()",
+  "category": "JavaScript Execution",
+  "summary": "Runs a function in the page and returns its result.",
+  "locator": "const text = await page.evaluate(() =>",
+  "what": "Runs a function in the page and returns its result.",
+  "syntax": "await page.evaluate(fn, arg?)",
+  "options": "One serialisable argument",
+  "use": "Reading or changing the DOM.",
+  "fn": "evaluate()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 8l-4 4 4 4M15 8l4 4-4 4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "evaluate()",
+    "badge": "evaluate()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "const text = await page.evaluate(() => {\n  const el = document.querySelector('#msg');\n  el.style.color = 'green';\n  return el.textContent;\n});\nexpect(text).toBe('Hello Quest');"
+   }
+  ]
+ },
+ "add-init-script": {
+  "title": "addInitScript()",
+  "category": "JavaScript Execution",
+  "summary": "Runs before the page scripts on every later navigation.",
+  "locator": "await page.addInitScript(() =>",
+  "what": "Runs before the page scripts on every later navigation.",
+  "syntax": "await page.addInitScript(script, arg?)",
+  "options": "One serialisable argument",
+  "use": "Setting a flag or storage value before load.",
+  "fn": "addInitScript()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M9 8l-4 4 4 4M15 8l4 4-4 4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "addInitScript()",
+    "badge": "addInitScript()",
+    "html": "<p id=\"msg\">Hello Quest</p>",
+    "code": "await page.addInitScript(() => {\n  window.quest = 'ready';\n});\nawait page.reload();\nexpect(await page.evaluate(() => window.quest)).toBe('ready');"
+   }
+  ]
+ }
+}

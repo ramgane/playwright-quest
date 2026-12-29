@@ -11,6 +11,7 @@ import { contactPage, mountForms } from './forms';
 import './role.css';
 import './detail.css';
 import './menu.css';
+import { mountNav } from './tabs';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
 const path = location.pathname.replace(/\/+$/, '') || '/';
@@ -91,6 +92,7 @@ function App() {
       page.mount?.(ref.current);
       if (page.icons) mount3dIcons(ref.current);
       mountForms(ref.current);
+      if (/^\/practice(-ui|\/ui-testing)/.test(path)) mountNav(ref.current, METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
     }).catch(() => setError(true));
   }, []);
   const start = (e) => {

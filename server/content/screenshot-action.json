@@ -1,0 +1,102 @@
+{
+ "element": {
+  "title": "screenshot()",
+  "category": "Screenshot",
+  "summary": "Captures only the element and returns the image as a Buffer.",
+  "locator": "const image = await page.locator('#card').screenshot()",
+  "what": "Captures only the element and returns the image as a Buffer.",
+  "syntax": "locator.screenshot(options?)",
+  "options": "path, type, quality, animations, caret, scale, timeout",
+  "use": "Attaching a component image to a report.",
+  "fn": "screenshot()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M8 7l1.6-3h4.8L16 7z\" fill=\"#FDBA74\"/><rect x=\"1.5\" y=\"6\" width=\"21\" height=\"15\" rx=\"4\" fill=\"#F97316\"/><rect x=\"4\" y=\"8.5\" width=\"3.5\" height=\"2\" rx=\"1\" fill=\"#FDE047\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"3.8\" fill=\"#1E3A8A\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"2\" fill=\"#FDBA74\"/><circle cx=\"14\" cy=\"12\" r=\"1\" fill=\"#FFFFFF\"/></svg>",
+  "examples": [
+   {
+    "title": "screenshot()",
+    "badge": "screenshot()",
+    "html": "<div id=\"card\" style=\"padding:16px;border:1px solid #ccc\">\n  <h3>Order summary</h3>\n  <p>Total: 499</p>\n</div>",
+    "code": "const image = await page.locator('#card').screenshot();"
+   }
+  ]
+ },
+ "save-path": {
+  "title": "Save to a path",
+  "category": "Screenshot",
+  "summary": "The path option writes the image to disk.",
+  "locator": "await page.locator('#card')\n  .screenshot({ path: 'screenshots/card.png' })",
+  "what": "The path option writes the image to disk.",
+  "syntax": "locator.screenshot({ path: 'card.png' })",
+  "options": "path, type, quality",
+  "use": "Keeping evidence of a result.",
+  "fn": "{ path }",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M8 7l1.6-3h4.8L16 7z\" fill=\"#C4B5FD\"/><rect x=\"1.5\" y=\"6\" width=\"21\" height=\"15\" rx=\"4\" fill=\"#8B5CF6\"/><rect x=\"4\" y=\"8.5\" width=\"3.5\" height=\"2\" rx=\"1\" fill=\"#FDE047\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"3.8\" fill=\"#1E3A8A\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"2\" fill=\"#C4B5FD\"/><circle cx=\"14\" cy=\"12\" r=\"1\" fill=\"#FFFFFF\"/></svg>",
+  "examples": [
+   {
+    "title": "Save to a path",
+    "badge": "{ path }",
+    "html": "<div id=\"card\" style=\"padding:16px;border:1px solid #ccc\">\n  <h3>Order summary</h3>\n  <p>Total: 499</p>\n</div>",
+    "code": "await page.locator('#card')\n  .screenshot({ path: 'screenshots/card.png' });"
+   }
+  ]
+ },
+ "full-page": {
+  "title": "Full-page vs element",
+  "category": "Screenshot",
+  "summary": "fullPage belongs to page.screenshot().",
+  "locator": "await page.screenshot({ path: 'page.png', fullPage: true })",
+  "what": "fullPage belongs to page.screenshot(). A locator captures only its element.",
+  "syntax": "page.screenshot({ fullPage: true })",
+  "options": "fullPage (page only), path",
+  "use": "Comparing a whole layout with one component.",
+  "fn": "fullPage",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M8 7l1.6-3h4.8L16 7z\" fill=\"#F9A8D4\"/><rect x=\"1.5\" y=\"6\" width=\"21\" height=\"15\" rx=\"4\" fill=\"#EC4899\"/><rect x=\"4\" y=\"8.5\" width=\"3.5\" height=\"2\" rx=\"1\" fill=\"#FDE047\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"3.8\" fill=\"#1E3A8A\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"2\" fill=\"#F9A8D4\"/><circle cx=\"14\" cy=\"12\" r=\"1\" fill=\"#FFFFFF\"/></svg>",
+  "examples": [
+   {
+    "title": "Full-page vs element",
+    "badge": "fullPage",
+    "html": "<div id=\"card\" style=\"padding:16px;border:1px solid #ccc\">\n  <h3>Order summary</h3>\n  <p>Total: 499</p>\n</div>",
+    "code": "await page.screenshot({ path: 'page.png', fullPage: true });\nawait page.locator('#card')\n  .screenshot({ path: 'card.png' });"
+   }
+  ]
+ },
+ "animations": {
+  "title": "Animations on hover",
+  "category": "Screenshot",
+  "summary": "Capture a swaying flower with animations allowed or disabled.",
+  "locator": "await pot.hover()",
+  "what": "The flower sways while you hover. 'allow' captures it tilted, as it is at that moment. 'disabled' cancels the endless animation, so the flower is captured upright.",
+  "syntax": "locator.screenshot({ animations: 'disabled' })",
+  "options": "animations: 'allow' (default) or 'disabled'",
+  "use": "Getting stable screenshots of animated pages.",
+  "fn": "{ animations }",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M8 7l1.6-3h4.8L16 7z\" fill=\"#7DD3FC\"/><rect x=\"1.5\" y=\"6\" width=\"21\" height=\"15\" rx=\"4\" fill=\"#0EA5E9\"/><rect x=\"4\" y=\"8.5\" width=\"3.5\" height=\"2\" rx=\"1\" fill=\"#FDE047\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"3.8\" fill=\"#1E3A8A\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"2\" fill=\"#7DD3FC\"/><circle cx=\"14\" cy=\"12\" r=\"1\" fill=\"#FFFFFF\"/></svg>",
+  "examples": [
+   {
+    "title": "Animations on hover",
+    "badge": "{ animations }",
+    "html": "<style>\n  #pot #flower { transform-origin: 60px 100px; }\n  #pot:hover #flower { animation: sway 1.4s ease-in-out infinite alternate; }\n  @keyframes sway { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }\n</style>\n<svg id=\"pot\" width=\"180\" height=\"225\" viewBox=\"0 0 120 150\" role=\"img\" aria-label=\"Flower pot\">\n  <g id=\"flower\">\n    <path d=\"M60 100V48\" stroke=\"#16A34A\" stroke-width=\"5\"/>\n    <path d=\"M60 82Q36 80 34 62Q56 62 60 82M60 74Q84 72 86 54Q64 54 60 74\" fill=\"#22C55E\"/>\n    <g fill=\"#EC4899\"><circle cx=\"60\" cy=\"24\" r=\"12\"/><circle cx=\"76\" cy=\"36\" r=\"12\"/><circle cx=\"70\" cy=\"54\" r=\"12\"/><circle cx=\"50\" cy=\"54\" r=\"12\"/><circle cx=\"44\" cy=\"36\" r=\"12\"/></g>\n    <circle cx=\"60\" cy=\"41\" r=\"11\" fill=\"#FACC15\"/>\n  </g>\n  <path d=\"M30 98h60l-9 46H39z\" fill=\"#C2622D\"/>\n  <rect x=\"26\" y=\"92\" width=\"68\" height=\"12\" rx=\"4\" fill=\"#E07A3F\"/>\n</svg>",
+    "code": "const pot = page.locator('#pot');\nawait pot.hover();\nawait pot.screenshot({ path: 'moving.png', animations: 'allow' });\nawait pot.screenshot({ path: 'still.png', animations: 'disabled' });"
+   }
+  ]
+ },
+ "image-options": {
+  "title": "Image options",
+  "category": "Screenshot",
+  "summary": "type and quality set the image format, caret hides the text cursor, and scale sets the pixel density.",
+  "locator": "await page.locator('#card').screenshot({\n  path: 'card.jpg',\n  type: 'jpeg',\n  quality: 80,\n  caret: 'hide',\n  scale: 'css',\n})",
+  "what": "type and quality set the image format, caret hides the text cursor, and scale sets the pixel density.",
+  "syntax": "locator.screenshot({ type: 'jpeg', quality: 80 })",
+  "options": "type: 'png' | 'jpeg' · quality (JPEG only) · caret: 'hide' | 'initial' · scale: 'css' | 'device' · timeout: 5000",
+  "use": "Keeping report images small.",
+  "fn": "{ type }",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M8 7l1.6-3h4.8L16 7z\" fill=\"#6EE7B7\"/><rect x=\"1.5\" y=\"6\" width=\"21\" height=\"15\" rx=\"4\" fill=\"#10B981\"/><rect x=\"4\" y=\"8.5\" width=\"3.5\" height=\"2\" rx=\"1\" fill=\"#FDE047\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"3.8\" fill=\"#1E3A8A\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"2\" fill=\"#6EE7B7\"/><circle cx=\"14\" cy=\"12\" r=\"1\" fill=\"#FFFFFF\"/></svg>",
+  "examples": [
+   {
+    "title": "Image options",
+    "badge": "{ type }",
+    "html": "<div id=\"card\" style=\"padding:16px;border:1px solid #ccc\">\n  <h3>Order summary</h3>\n  <p>Total: 499</p>\n</div>",
+    "code": "await page.locator('#card').screenshot({\n  path: 'card.jpg',\n  type: 'jpeg',\n  quality: 80,\n  caret: 'hide',\n  scale: 'css',\n});"
+   }
+  ]
+ }
+}
