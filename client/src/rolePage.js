@@ -15,7 +15,7 @@ const codeBox = (ex, i) => `
       <button type="button" class="copy-btn" data-copy-code="${esc(ex.code)}" aria-label="Copy ${esc(ex.title)} code">
         <span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Copy</button>
     </div>
-    <pre class="html">&lt;!-- HTML --&gt;\n${shown(ex.html)}</pre>
+${ex.noHtml ? '' : `    <pre class="html">&lt;!-- HTML --&gt;\n${shown(ex.html)}</pre>`}
     <pre>${paint(ex.code)}</pre>
   </div>`;
 

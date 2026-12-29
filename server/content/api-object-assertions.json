@@ -1,0 +1,44 @@
+{
+ "to-match-object": {
+  "title": "toMatchObject()",
+  "category": "Object Assertions",
+  "summary": "Matches some properties.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Matches some properties.",
+  "syntax": "expect(body).toMatchObject({ name: 'Ram', role: 'admin' })",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toMatchObject()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#4F46E5\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toMatchObject()",
+    "badge": "toMatchObject()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toMatchObject({ name: 'Ram', role: 'admin' });",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-have-property": {
+  "title": "toHaveProperty()",
+  "category": "Object Assertions",
+  "summary": "A property exists with a value.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "A property exists with a value.",
+  "syntax": "expect(body).toHaveProperty('email', 'ram@example.com')",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toHaveProperty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#4F46E5\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveProperty()",
+    "badge": "toHaveProperty()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toHaveProperty('email', 'ram@example.com');",
+    "noHtml": true
+   }
+  ]
+ }
+}

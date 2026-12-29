@@ -1,0 +1,149 @@
+{
+ "get": {
+  "title": "get()",
+  "category": "HTTP Request Methods",
+  "summary": "Retrieves data.",
+  "locator": "const response = await request.get('/api/practice/users')",
+  "what": "Retrieves data.",
+  "syntax": "await request.get(url, options?)",
+  "options": "None",
+  "use": "Reading a user list.",
+  "fn": "get()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "get()",
+    "badge": "get()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users');\nexpect(response.status()).toBe(200);\nconst body = await response.json();\nexpect(body.users.length).toBeGreaterThan(0);",
+    "noHtml": true
+   }
+  ]
+ },
+ "post": {
+  "title": "post()",
+  "category": "HTTP Request Methods",
+  "summary": "Creates data. The new user is kept for one hour.",
+  "locator": "const response = await request.post('/api/practice/users', { data: { name: 'Meena', email: 'meena@example.com' } })",
+  "what": "Creates data. The new user is kept for one hour.",
+  "syntax": "await request.post(url, { data })",
+  "options": "data, form, multipart",
+  "use": "Registering a user.",
+  "fn": "post()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "post()",
+    "badge": "post()",
+    "html": "<button type=\"button\" data-api=\"POST /api/practice/users\" data-body='{\"name\":\"Meena\",\"email\":\"meena@example.com\"}'>Send POST request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.post('/api/practice/users', { data: { name: 'Meena', email: 'meena@example.com' } });\nexpect(response.status()).toBe(201);\nconst body = await response.json();\nexpect(body.name).toBe('Meena');",
+    "noHtml": true
+   }
+  ]
+ },
+ "put": {
+  "title": "put()",
+  "category": "HTTP Request Methods",
+  "summary": "Replaces a whole resource.",
+  "locator": "const response = await request.put('/api/practice/users/1', { data: { name: 'Ramesh' } })",
+  "what": "Replaces a whole resource.",
+  "syntax": "await request.put(url, { data })",
+  "options": "data",
+  "use": "Saving a full profile form.",
+  "fn": "put()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "put()",
+    "badge": "put()",
+    "html": "<button type=\"button\" data-api=\"PUT /api/practice/users/1\" data-body='{\"name\":\"Ramesh\"}'>Send PUT request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.put('/api/practice/users/1', { data: { name: 'Ramesh' } });\nexpect(response.status()).toBe(200);\nconst body = await response.json();\nexpect(body).toEqual({ id: 1, name: 'Ramesh' });",
+    "noHtml": true
+   }
+  ]
+ },
+ "patch": {
+  "title": "patch()",
+  "category": "HTTP Request Methods",
+  "summary": "Updates only the fields you send.",
+  "locator": "const response = await request.patch('/api/practice/users/2', { data: { role: 'admin' } })",
+  "what": "Updates only the fields you send.",
+  "syntax": "await request.patch(url, { data })",
+  "options": "data",
+  "use": "Changing a role.",
+  "fn": "patch()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "patch()",
+    "badge": "patch()",
+    "html": "<button type=\"button\" data-api=\"PATCH /api/practice/users/2\" data-body='{\"role\":\"admin\"}'>Send PATCH request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.patch('/api/practice/users/2', { data: { role: 'admin' } });\nexpect(response.status()).toBe(200);\nconst body = await response.json();\nexpect(body).toMatchObject({ name: 'Priya', role: 'admin' });",
+    "noHtml": true
+   }
+  ]
+ },
+ "delete": {
+  "title": "delete()",
+  "category": "HTTP Request Methods",
+  "summary": "Removes a resource. This creates a user, then deletes it.",
+  "locator": "const created = await request.post('/api/practice/users', { data: { name: 'Meena', email: 'temp@example.com' } })",
+  "what": "Removes a resource. This creates a user, then deletes it.",
+  "syntax": "await request.delete(url)",
+  "options": "None",
+  "use": "Cleaning up test data.",
+  "fn": "delete()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "delete()",
+    "badge": "delete()",
+    "html": "<button type=\"button\" data-api=\"DELETE /api/practice/users/1\">Send DELETE request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const created = await request.post('/api/practice/users', { data: { name: 'Meena', email: 'temp@example.com' } });\nconst { id } = await created.json();\nconst response = await request.delete(`/api/practice/users/${id}`);\nexpect(response.status()).toBe(204);\nexpect((await request.get(`/api/practice/users/${id}`)).status()).toBe(404);",
+    "noHtml": true
+   }
+  ]
+ },
+ "fetch": {
+  "title": "fetch()",
+  "category": "HTTP Request Methods",
+  "summary": "Sends a request with any method.",
+  "locator": "const response = await request.fetch('/api/practice/echo', { method: 'POST' })",
+  "what": "Sends a request with any method.",
+  "syntax": "await request.fetch(url, { method })",
+  "options": "method, data, headers",
+  "use": "Methods chosen at run time.",
+  "fn": "fetch()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "fetch()",
+    "badge": "fetch()",
+    "html": "<button type=\"button\" data-api=\"POST /api/practice/echo\">Send POST request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.fetch('/api/practice/echo', { method: 'POST' });\nconst body = await response.json();\nexpect(body.method).toBe('POST');",
+    "noHtml": true
+   }
+  ]
+ },
+ "head": {
+  "title": "head()",
+  "category": "HTTP Request Methods",
+  "summary": "Retrieves status and headers without a body.",
+  "locator": "const response = await request.head('/api/practice/users')",
+  "what": "Retrieves status and headers without a body.",
+  "syntax": "await request.head(url)",
+  "options": "None",
+  "use": "Checking that something exists.",
+  "fn": "head()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M5 9h13l-3-3M19 15H6l3 3\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "head()",
+    "badge": "head()",
+    "html": "<button type=\"button\" data-api=\"HEAD /api/practice/users\">Send HEAD request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.head('/api/practice/users');\nexpect(response.status()).toBe(200);\nexpect((await response.body()).length).toBe(0);",
+    "noHtml": true
+   }
+  ]
+ }
+}

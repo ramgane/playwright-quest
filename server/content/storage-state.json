@@ -1,0 +1,42 @@
+{
+ "save-state": {
+  "title": "Save storage state",
+  "category": "Storage State",
+  "summary": "Saves cookies and local storage, with IndexedDB optional. Session storage is not included.",
+  "locator": "const state = await context.storageState({ path: 'auth.json' })",
+  "what": "Saves cookies and local storage, with IndexedDB optional. Session storage is not included.",
+  "syntax": "await context.storageState({ path, indexedDB })",
+  "options": "path, indexedDB",
+  "use": "Logging in once for many tests.",
+  "fn": "Save storage state",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Save storage state",
+    "badge": "Save storage state",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nconst state = await context.storageState({ path: 'auth.json' });\nexpect(state.cookies.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "reuse-state": {
+  "title": "Reuse storage state",
+  "category": "Storage State",
+  "summary": "Loads a saved file into a new context. Restore session storage yourself with addInitScript().",
+  "locator": "const signedIn = await browser.newContext({ storageState: 'auth.json' })",
+  "what": "Loads a saved file into a new context. Restore session storage yourself with addInitScript().",
+  "syntax": "browser.newContext({ storageState })",
+  "options": "storageState: path or object",
+  "use": "Starting tests already signed in.",
+  "fn": "Reuse storage state",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Reuse storage state",
+    "badge": "Reuse storage state",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nawait context.storageState({ path: 'auth.json' });\nconst signedIn = await browser.newContext({ storageState: 'auth.json' });\nawait signedIn.addInitScript(() => sessionStorage.setItem('tab', '1'));\nexpect((await signedIn.cookies()).length).toBeGreaterThan(0);\nawait signedIn.close();"
+   }
+  ]
+ }
+}

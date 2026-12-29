@@ -17,7 +17,11 @@
 @media(min-width:1024px){aside[aria-label="Playwright Locator Methods"]{max-height:calc(100vh - 110px);overflow-y:auto}}
 
 .method-tabs{border-top:1px solid #E5EBF5;background:#fff}
+<<<<<<< HEAD
 .method-tabs div{max-width:80rem;margin:0 auto;padding:0 24px;display:flex;gap:28px;overflow-x:auto}
+=======
+.method-tabs div{max-width:80rem;margin:0 auto;padding:0 24px;display:flex;gap:22px;overflow-x:auto}
+>>>>>>> 7d1a616 (Phase 3)
 .method-tabs a{display:flex;align-items:center;gap:8px;padding:13px 4px 10px;border-bottom:3px solid transparent;white-space:nowrap;font:600 15px 'Instrument Sans',sans-serif;color:#56606E}
 .method-tabs a:hover,.method-tabs a:focus-visible{color:#121C28;border-bottom-color:#BECABC}
 .method-tabs a[aria-current]{color:#00652C;border-bottom-color:#00652C}
@@ -29,3 +33,10 @@ pre.hero-code,pre.hero-code code{white-space:pre-wrap!important;overflow-wrap:an
 .demo #out{font-weight:700;font-size:17px;color:#00652C}
 .demo .drag-card{padding:12px 20px;border-radius:12px;background:#2563EB;color:#fff;font-weight:600;cursor:grab}
 .demo .drop-zone{width:220px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed #00652C;border-radius:14px;background:#fff;font-weight:700}
+<<<<<<< HEAD
+=======
+.demo .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.demo #out{overflow-wrap:anywhere;max-width:100%}
+.demo pre#out{width:100%;max-height:280px;overflow:auto;white-space:pre-wrap;font:600 13px/1.5 ui-monospace,monospace;text-align:left}
+.demo pre#out:empty{display:none}
+>>>>>>> 7d1a616 (Phase 3)

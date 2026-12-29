@@ -1,0 +1,102 @@
+{
+ "add-local": {
+  "title": "Add to Local Storage",
+  "category": "Local Storage",
+  "summary": "Saves a key and a string value.",
+  "locator": "await page.evaluate(() => localStorage.setItem('token', 'abc123'))",
+  "what": "Saves a key and a string value.",
+  "syntax": "localStorage.setItem(key, value)",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Add to Local Storage",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Add to Local Storage",
+    "badge": "Add to Local Storage",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"local-add\">Add</button><button type=\"button\" data-run=\"local-one\">Read</button><button type=\"button\" data-run=\"local-all\">Read all</button><button type=\"button\" data-run=\"local-del\">Delete</button><button type=\"button\" data-run=\"local-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => localStorage.setItem('token', 'abc123'));\nexpect(await page.evaluate(() => localStorage.getItem('token'))).toBe('abc123');"
+   }
+  ]
+ },
+ "read-local": {
+  "title": "Read one item",
+  "category": "Local Storage",
+  "summary": "Returns the value of a key, or null.",
+  "locator": "const value = await page.evaluate(() => localStorage.getItem('token'))",
+  "what": "Returns the value of a key, or null.",
+  "syntax": "localStorage.getItem(key)",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Read one item",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read one item",
+    "badge": "Read one item",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"local-add\">Add</button><button type=\"button\" data-run=\"local-one\">Read</button><button type=\"button\" data-run=\"local-all\">Read all</button><button type=\"button\" data-run=\"local-del\">Delete</button><button type=\"button\" data-run=\"local-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => localStorage.setItem('token', 'abc123'));\nconst value = await page.evaluate(() => localStorage.getItem('token'));\nexpect(value).toBe('abc123');"
+   }
+  ]
+ },
+ "read-all-local": {
+  "title": "Read all items",
+  "category": "Local Storage",
+  "summary": "Copies every key and value into an object.",
+  "locator": "const items = await page.evaluate(() => ({ ...localStorage }))",
+  "what": "Copies every key and value into an object.",
+  "syntax": "{ ...localStorage }",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Read all items",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read all items",
+    "badge": "Read all items",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"local-add\">Add</button><button type=\"button\" data-run=\"local-one\">Read</button><button type=\"button\" data-run=\"local-all\">Read all</button><button type=\"button\" data-run=\"local-del\">Delete</button><button type=\"button\" data-run=\"local-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => localStorage.setItem('token', 'abc123'));\nconst items = await page.evaluate(() => ({ ...localStorage }));\nexpect(items).toMatchObject({ token: 'abc123' });"
+   }
+  ]
+ },
+ "delete-local": {
+  "title": "Delete one item",
+  "category": "Local Storage",
+  "summary": "Removes one key.",
+  "locator": "await page.evaluate(() => localStorage.removeItem('token'))",
+  "what": "Removes one key.",
+  "syntax": "localStorage.removeItem(key)",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Delete one item",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Delete one item",
+    "badge": "Delete one item",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"local-add\">Add</button><button type=\"button\" data-run=\"local-one\">Read</button><button type=\"button\" data-run=\"local-all\">Read all</button><button type=\"button\" data-run=\"local-del\">Delete</button><button type=\"button\" data-run=\"local-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => localStorage.setItem('token', 'abc123'));\nawait page.evaluate(() => localStorage.removeItem('token'));\nexpect(await page.evaluate(() => localStorage.getItem('token'))).toBeNull();"
+   }
+  ]
+ },
+ "clear-local": {
+  "title": "Clear all items",
+  "category": "Local Storage",
+  "summary": "Removes every key for this origin.",
+  "locator": "await page.evaluate(() => localStorage.clear())",
+  "what": "Removes every key for this origin.",
+  "syntax": "localStorage.clear()",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Clear all items",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#2563EB\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Clear all items",
+    "badge": "Clear all items",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"local-add\">Add</button><button type=\"button\" data-run=\"local-one\">Read</button><button type=\"button\" data-run=\"local-all\">Read all</button><button type=\"button\" data-run=\"local-del\">Delete</button><button type=\"button\" data-run=\"local-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => localStorage.setItem('token', 'abc123'));\nawait page.evaluate(() => localStorage.clear());\nexpect(await page.evaluate(() => localStorage.length)).toBe(0);"
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "to-be-o-k": {
+  "title": "toBeOK()",
+  "category": "Response Assertions",
+  "summary": "Passes for a 2xx status.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Passes for a 2xx status.",
+  "syntax": "await expect(response).toBeOK()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeOK()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#059669\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeOK()",
+    "badge": "toBeOK()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nawait expect(response).toBeOK();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be": {
+  "title": "toBe()",
+  "category": "Response Assertions",
+  "summary": "Checks the exact status.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Checks the exact status.",
+  "syntax": "expect(response.status()).toBe(200)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBe()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#059669\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBe()",
+    "badge": "toBe()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nexpect(response.status()).toBe(200);",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-truthy": {
+  "title": "toBeTruthy()",
+  "category": "Response Assertions",
+  "summary": "The success flag is true.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The success flag is true.",
+  "syntax": "expect(response.ok()).toBeTruthy()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeTruthy()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#059669\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeTruthy()",
+    "badge": "toBeTruthy()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nexpect(response.ok()).toBeTruthy();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-falsy": {
+  "title": "toBeFalsy()",
+  "category": "Response Assertions",
+  "summary": "No error status.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "No error status.",
+  "syntax": "expect(response.status() >= 400).toBeFalsy()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeFalsy()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#059669\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeFalsy()",
+    "badge": "toBeFalsy()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nexpect(response.status() >= 400).toBeFalsy();",
+    "noHtml": true
+   }
+  ]
+ }
+}

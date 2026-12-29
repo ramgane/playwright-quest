@@ -1,0 +1,107 @@
+{
+ "to-be-greater-than": {
+  "title": "toBeGreaterThan()",
+  "category": "Numeric Assertions",
+  "summary": "Larger than.",
+  "locator": "const response = await request.get('/api/practice/users')",
+  "what": "Larger than.",
+  "syntax": "expect(body.total).toBeGreaterThan(2)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeGreaterThan()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeGreaterThan()",
+    "badge": "toBeGreaterThan()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users');\nconst body = await response.json();\nexpect(body.total).toBeGreaterThan(2);",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-greater-than-or-equal": {
+  "title": "toBeGreaterThanOrEqual()",
+  "category": "Numeric Assertions",
+  "summary": "Larger than or equal.",
+  "locator": "const response = await request.get('/api/practice/users')",
+  "what": "Larger than or equal.",
+  "syntax": "expect(body.total).toBeGreaterThanOrEqual(3)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeGreaterThanOrEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeGreaterThanOrEqual()",
+    "badge": "toBeGreaterThanOrEqual()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users');\nconst body = await response.json();\nexpect(body.total).toBeGreaterThanOrEqual(3);",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-less-than": {
+  "title": "toBeLessThan()",
+  "category": "Numeric Assertions",
+  "summary": "Smaller than.",
+  "locator": "const response = await request.get('/api/practice/users')",
+  "what": "Smaller than.",
+  "syntax": "expect(body.limit).toBeLessThan(11)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeLessThan()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeLessThan()",
+    "badge": "toBeLessThan()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users');\nconst body = await response.json();\nexpect(body.limit).toBeLessThan(11);",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-less-than-or-equal": {
+  "title": "toBeLessThanOrEqual()",
+  "category": "Numeric Assertions",
+  "summary": "Smaller than or equal.",
+  "locator": "const response = await request.get('/api/practice/users')",
+  "what": "Smaller than or equal.",
+  "syntax": "expect(body.page).toBeLessThanOrEqual(1)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeLessThanOrEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeLessThanOrEqual()",
+    "badge": "toBeLessThanOrEqual()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users');\nconst body = await response.json();\nexpect(body.page).toBeLessThanOrEqual(1);",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-close-to": {
+  "title": "toBeCloseTo()",
+  "category": "Numeric Assertions",
+  "summary": "Approximately equal.",
+  "locator": "const response = await request.get('/api/practice/users')",
+  "what": "Approximately equal.",
+  "syntax": "expect(body.total / 3).toBeCloseTo(body.total * 0.333, 0)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeCloseTo()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeCloseTo()",
+    "badge": "toBeCloseTo()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users');\nconst body = await response.json();\nexpect(body.total / 3).toBeCloseTo(body.total * 0.333, 0);",
+    "noHtml": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "headers": {
+  "title": "headers",
+  "category": "Request Options",
+  "summary": "Sends extra request information, such as a token.",
+  "locator": "const response = await request.get('/api/practice/me',",
+  "what": "Sends extra request information, such as a token.",
+  "syntax": "{ headers: value }",
+  "options": "headers",
+  "use": "Calling a protected API.",
+  "fn": "headers",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "headers",
+    "badge": "headers",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/me\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/me', {\n  headers: { Authorization: 'Bearer quest-token' },\n});\nexpect(response.status()).toBe(200);",
+    "noHtml": true
+   }
+  ]
+ },
+ "params": {
+  "title": "params",
+  "category": "Request Options",
+  "summary": "Adds query parameters to the URL.",
+  "locator": "const response = await request.get('/api/practice/users', { params: { page: 1, limit: 2 } })",
+  "what": "Adds query parameters to the URL.",
+  "syntax": "{ params: value }",
+  "options": "params",
+  "use": "Paging through results.",
+  "fn": "params",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "params",
+    "badge": "params",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?page=1&limit=2\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users', { params: { page: 1, limit: 2 } });\nconst body = await response.json();\nexpect(body.users).toHaveLength(2);",
+    "noHtml": true
+   }
+  ]
+ },
+ "data": {
+  "title": "data",
+  "category": "Request Options",
+  "summary": "Sends a request body. Objects are sent as JSON.",
+  "locator": "const response = await request.post('/api/practice/login',",
+  "what": "Sends a request body. Objects are sent as JSON.",
+  "syntax": "{ data: value }",
+  "options": "data",
+  "use": "Logging in.",
+  "fn": "data",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "data",
+    "badge": "data",
+    "html": "<button type=\"button\" data-api=\"POST /api/practice/login\" data-body='{\"username\":\"ram\",\"password\":\"quest123\"}'>Send POST request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.post('/api/practice/login', {\n  data: { username: 'ram', password: 'quest123' },\n});\nexpect(response.status()).toBe(200);\nconst body = await response.json();\nexpect(body.token).toBe('quest-token');",
+    "noHtml": true
+   }
+  ]
+ },
+ "form": {
+  "title": "form",
+  "category": "Request Options",
+  "summary": "Sends URL-encoded form data.",
+  "locator": "const response = await request.post('/api/practice/login',",
+  "what": "Sends URL-encoded form data.",
+  "syntax": "{ form: value }",
+  "options": "form",
+  "use": "HTML form endpoints.",
+  "fn": "form",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "form",
+    "badge": "form",
+    "html": "<button type=\"button\" data-form data-api=\"POST /api/practice/login\" data-body='{\"username\":\"ram\",\"password\":\"quest123\"}'>Send POST request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.post('/api/practice/login', {\n  form: { username: 'ram', password: 'quest123' },\n});\nexpect(response.status()).toBe(200);",
+    "noHtml": true
+   }
+  ]
+ },
+ "multipart": {
+  "title": "multipart",
+  "category": "Request Options",
+  "summary": "Sends fields and files together.",
+  "locator": "const response = await request.post('/api/practice/upload',",
+  "what": "Sends fields and files together.",
+  "syntax": "{ multipart: value }",
+  "options": "multipart",
+  "use": "Uploading a document.",
+  "fn": "multipart",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "multipart",
+    "badge": "multipart",
+    "html": "<button type=\"button\" data-api=\"POST /api/practice/upload\">Send POST request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.post('/api/practice/upload', {\n  multipart: {\n    note: 'hello',\n    file: { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('Quest') },\n  },\n});\nexpect(response.status()).toBe(201);\nconst body = await response.json();\nexpect(body.files).toContain('a.txt');",
+    "noHtml": true
+   }
+  ]
+ },
+ "method": {
+  "title": "method",
+  "category": "Request Options",
+  "summary": "Chooses the HTTP method for fetch().",
+  "locator": "const response = await request.fetch('/api/practice/echo', { method: 'PATCH' })",
+  "what": "Chooses the HTTP method for fetch().",
+  "syntax": "{ method: value }",
+  "options": "method",
+  "use": "Data-driven API tests.",
+  "fn": "method",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "method",
+    "badge": "method",
+    "html": "<button type=\"button\" data-api=\"PATCH /api/practice/echo\">Send PATCH request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.fetch('/api/practice/echo', { method: 'PATCH' });\nconst body = await response.json();\nexpect(body.method).toBe('PATCH');",
+    "noHtml": true
+   }
+  ]
+ },
+ "timeout": {
+  "title": "timeout",
+  "category": "Request Options",
+  "summary": "Maximum wait in milliseconds. The default is 30000.",
+  "locator": "const response = await request.get('/api/practice/delay/500', { timeout: 5000 })",
+  "what": "Maximum wait in milliseconds. The default is 30000.",
+  "syntax": "{ timeout: value }",
+  "options": "timeout",
+  "use": "Slow endpoints.",
+  "fn": "timeout",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "timeout",
+    "badge": "timeout",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/delay/500\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/delay/500', { timeout: 5000 });\nexpect(response.status()).toBe(200);",
+    "noHtml": true
+   }
+  ]
+ },
+ "fail-on-status-code": {
+  "title": "failOnStatusCode",
+  "category": "Request Options",
+  "summary": "When true, a status other than 2xx or 3xx throws. The default is false.",
+  "locator": "await expect(",
+  "what": "When true, a status other than 2xx or 3xx throws. The default is false.",
+  "syntax": "{ failOnStatusCode: value }",
+  "options": "failOnStatusCode",
+  "use": "Failing fast in setup steps.",
+  "fn": "failOnStatusCode",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "failOnStatusCode",
+    "badge": "failOnStatusCode",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/status/500\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "await expect(\n  request.get('/api/practice/status/500', { failOnStatusCode: true }),\n).rejects.toThrow('500');",
+    "noHtml": true
+   }
+  ]
+ },
+ "ignore-https-errors": {
+  "title": "ignoreHTTPSErrors",
+  "category": "Request Options",
+  "summary": "Ignores certificate errors. This site needs no certificate trick, so the call simply succeeds.",
+  "locator": "const response = await request.get('/api/practice/users/1', { ignoreHTTPSErrors: true })",
+  "what": "Ignores certificate errors. This site needs no certificate trick, so the call simply succeeds.",
+  "syntax": "{ ignoreHTTPSErrors: value }",
+  "options": "ignoreHTTPSErrors",
+  "use": "Test servers with self-signed certificates.",
+  "fn": "ignoreHTTPSErrors",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "ignoreHTTPSErrors",
+    "badge": "ignoreHTTPSErrors",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1', { ignoreHTTPSErrors: true });\nexpect(response.status()).toBe(200);",
+    "noHtml": true
+   }
+  ]
+ },
+ "max-redirects": {
+  "title": "maxRedirects",
+  "category": "Request Options",
+  "summary": "Limits how many redirects are followed. 0 returns the redirect itself.",
+  "locator": "const response = await request.get('/api/practice/redirect/1', { maxRedirects: 0 })",
+  "what": "Limits how many redirects are followed. 0 returns the redirect itself.",
+  "syntax": "{ maxRedirects: value }",
+  "options": "maxRedirects",
+  "use": "Testing a redirect response.",
+  "fn": "maxRedirects",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "maxRedirects",
+    "badge": "maxRedirects",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/redirect/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/redirect/1', { maxRedirects: 0 });\nexpect(response.status()).toBe(302);",
+    "noHtml": true
+   }
+  ]
+ },
+ "max-retries": {
+  "title": "maxRetries",
+  "category": "Request Options",
+  "summary": "Retries network errors (ECONNRESET). It does not retry HTTP error statuses.",
+  "locator": "const response = await request.get('/api/practice/users', { maxRetries: 2 })",
+  "what": "Retries network errors (ECONNRESET). It does not retry HTTP error statuses.",
+  "syntax": "{ maxRetries: value }",
+  "options": "maxRetries",
+  "use": "Unstable networks.",
+  "fn": "maxRetries",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#7C3AED\"></rect><path d=\"M6 8h12M6 16h12M10 6v4M15 14v4\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "maxRetries",
+    "badge": "maxRetries",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users', { maxRetries: 2 });\nexpect(response.status()).toBe(200);",
+    "noHtml": true
+   }
+  ]
+ }
+}

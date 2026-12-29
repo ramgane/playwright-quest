@@ -1,0 +1,170 @@
+{
+ "any": {
+  "title": "expect.any()",
+  "category": "Asymmetric Matchers",
+  "summary": "Any value of a type.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Any value of a type.",
+  "syntax": "expect(body.id).toEqual(expect.any(Number))",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.any()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.any()",
+    "badge": "expect.any()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.id).toEqual(expect.any(Number));",
+    "noHtml": true
+   }
+  ]
+ },
+ "anything": {
+  "title": "expect.anything()",
+  "category": "Asymmetric Matchers",
+  "summary": "Anything but null or undefined.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Anything but null or undefined.",
+  "syntax": "expect(body.name).toEqual(expect.anything())",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.anything()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.anything()",
+    "badge": "expect.anything()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.name).toEqual(expect.anything());",
+    "noHtml": true
+   }
+  ]
+ },
+ "array-containing": {
+  "title": "expect.arrayContaining()",
+  "category": "Asymmetric Matchers",
+  "summary": "An array with these items.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "An array with these items.",
+  "syntax": "expect(Object.keys(body)).toEqual(expect.arrayContaining(['id', 'name']))",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.arrayContaining()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.arrayContaining()",
+    "badge": "expect.arrayContaining()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(Object.keys(body)).toEqual(expect.arrayContaining(['id', 'name']));",
+    "noHtml": true
+   }
+  ]
+ },
+ "array-of": {
+  "title": "expect.arrayOf()",
+  "category": "Asymmetric Matchers",
+  "summary": "Every item matches.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Every item matches.",
+  "syntax": "expect([body.name, body.email]).toEqual(expect.arrayOf(expect.any(String)))",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.arrayOf()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.arrayOf()",
+    "badge": "expect.arrayOf()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect([body.name, body.email]).toEqual(expect.arrayOf(expect.any(String)));",
+    "noHtml": true
+   }
+  ]
+ },
+ "object-containing": {
+  "title": "expect.objectContaining()",
+  "category": "Asymmetric Matchers",
+  "summary": "An object with these properties.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "An object with these properties.",
+  "syntax": "expect(body).toEqual(expect.objectContaining({ id: 1 }))",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.objectContaining()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.objectContaining()",
+    "badge": "expect.objectContaining()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toEqual(expect.objectContaining({ id: 1 }));",
+    "noHtml": true
+   }
+  ]
+ },
+ "string-containing": {
+  "title": "expect.stringContaining()",
+  "category": "Asymmetric Matchers",
+  "summary": "A string with this text.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "A string with this text.",
+  "syntax": "expect(body.email).toEqual(expect.stringContaining('ram'))",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.stringContaining()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.stringContaining()",
+    "badge": "expect.stringContaining()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.email).toEqual(expect.stringContaining('ram'));",
+    "noHtml": true
+   }
+  ]
+ },
+ "string-matching": {
+  "title": "expect.stringMatching()",
+  "category": "Asymmetric Matchers",
+  "summary": "A string matching a pattern.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "A string matching a pattern.",
+  "syntax": "expect(body.email).toEqual(expect.stringMatching(/@example/))",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.stringMatching()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.stringMatching()",
+    "badge": "expect.stringMatching()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.email).toEqual(expect.stringMatching(/@example/));",
+    "noHtml": true
+   }
+  ]
+ },
+ "close-to": {
+  "title": "expect.closeTo()",
+  "category": "Asymmetric Matchers",
+  "summary": "An approximate number.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "An approximate number.",
+  "syntax": "expect(body).toMatchObject({ id: expect.closeTo(1, 2) })",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "expect.closeTo()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#C026D3\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "expect.closeTo()",
+    "badge": "expect.closeTo()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toMatchObject({ id: expect.closeTo(1, 2) });",
+    "noHtml": true
+   }
+  ]
+ }
+}

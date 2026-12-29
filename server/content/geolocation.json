@@ -1,0 +1,62 @@
+{
+ "set-location": {
+  "title": "Set location",
+  "category": "Geolocation",
+  "summary": "Sets the position the browser reports. Grant the permission too.",
+  "locator": "await context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 })",
+  "what": "Sets the position the browser reports. Grant the permission too.",
+  "syntax": "await context.setGeolocation({ latitude, longitude, accuracy })",
+  "options": "accuracy",
+  "use": "Store finders.",
+  "fn": "Set location",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M12 4a5 5 0 015 5c0 4-5 11-5 11S7 13 7 9a5 5 0 015-5M12 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Set location",
+    "badge": "Set location",
+    "html": "<button type=\"button\" data-run=\"locate\">Get my location</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['geolocation']);\nawait context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 });\nawait page.getByRole('button', { name: 'Get my location' }).click();\nawait expect(page.locator('#out')).toContainText('13.0827');"
+   }
+  ]
+ },
+ "change-location": {
+  "title": "Change location",
+  "category": "Geolocation",
+  "summary": "Call setGeolocation() again to move.",
+  "locator": "await context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 })",
+  "what": "Call setGeolocation() again to move.",
+  "syntax": "await context.setGeolocation(next)",
+  "options": "accuracy",
+  "use": "Delivery tracking.",
+  "fn": "Change location",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M12 4a5 5 0 015 5c0 4-5 11-5 11S7 13 7 9a5 5 0 015-5M12 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Change location",
+    "badge": "Change location",
+    "html": "<button type=\"button\" data-run=\"locate\">Get my location</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['geolocation']);\nawait context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 });\nawait context.setGeolocation({ latitude: 12.9716, longitude: 77.5946 });\nconst read = () => page.evaluate(() => new Promise((resolve) =>\n  navigator.geolocation.getCurrentPosition(\n    (pos) => resolve(pos.coords.latitude),\n    (error) => resolve(error.message), { timeout: 2000 })));\nexpect(await read()).toBeCloseTo(12.9716);"
+   }
+  ]
+ },
+ "reset-location": {
+  "title": "Reset location",
+  "category": "Geolocation",
+  "summary": "setGeolocation(null) makes the position unavailable. clearPermissions() only revokes access.",
+  "locator": "await context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 })",
+  "what": "setGeolocation(null) makes the position unavailable. clearPermissions() only revokes access.",
+  "syntax": "await context.setGeolocation(null)",
+  "options": "No options",
+  "use": "Testing the fallback message.",
+  "fn": "Reset location",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DC2626\"></rect><path d=\"M12 4a5 5 0 015 5c0 4-5 11-5 11S7 13 7 9a5 5 0 015-5M12 9h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Reset location",
+    "badge": "Reset location",
+    "html": "<button type=\"button\" data-run=\"locate\">Get my location</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['geolocation']);\nawait context.setGeolocation({ latitude: 13.0827, longitude: 80.2707 });\nawait context.setGeolocation(null);\nconst read = () => page.evaluate(() => new Promise((resolve) =>\n  navigator.geolocation.getCurrentPosition(\n    (pos) => resolve(pos.coords.latitude),\n    (error) => resolve(error.message), { timeout: 2000 })));\nexpect(typeof await read()).toBe('string');\nawait context.clearPermissions();"
+   }
+  ]
+ }
+}

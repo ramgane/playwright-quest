@@ -11,6 +11,11 @@ import { contactPage, mountForms } from './forms';
 import './role.css';
 import './detail.css';
 import './menu.css';
+<<<<<<< HEAD
+=======
+import { projectsPage, mountProjects } from './projectsPage';
+import { PROJECTS } from './projectDocs';
+>>>>>>> 7d1a616 (Phase 3)
 import { mountNav } from './tabs';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
@@ -18,10 +23,15 @@ const path = location.pathname.replace(/\/+$/, '') || '/';
 const practice = path === '/practice-ui' || path === '/practice-ui/get-by-role';
 const slug = path.match(/^\/practice\/ui-testing\/get-by-role\/([\w-]+)$/)?.[1];
 // The other locator methods: a hub at /practice-ui/<method> and pages under /practice/ui-testing/<method>
-const [, hubKey] = path.match(/^\/practice-ui\/([\w-]+)$/) || [];
-const [, pageKey, pageSlug] = path.match(/^\/practice\/ui-testing\/([\w-]+)(?:\/([\w-]+))?$/) || [];
+// Practice API uses the same layout; its categories all start with "api-"
+const apiHome = path === '/practice-api';
+const [, hubKey] = apiHome ? [, 'api-http-methods'] : path.match(/^\/practice-(?:ui|api)\/([\w-]+)$/) || [];
+const [, pageKey, pageSlug] = path.match(/^\/practice\/(?:ui|api)-testing\/([\w-]+)(?:\/([\w-]+))?$/) || [];
 const own = (set, key) => (Object.hasOwn(set, key ?? '') ? set[key] : undefined);
 const START = ['Start Your Journey', 'Get Started'];
+// /practice-api/projects and one page per exercise
+const [, projectSlug] = path.match(/^\/practice-api\/projects(?:\/([\w-]+))?$/) || [];
+const projectKey = /^\/practice-api\/projects(\/|$)/.test(path) ? (Object.hasOwn(PROJECTS, projectSlug ?? '') ? projectSlug : 'users') : undefined;
 
 const get = (name) => fetch(`/api/content/${name}`).then((r) => (r.ok ? r.json() : Promise.reject()));
 
@@ -72,7 +82,10 @@ function App() {
   const ref = useRef();
   const [error, setError] = useState(false);
   useEffect(() => {
-    const load = path === '/' ? get('home') : practice ? get('practice').then((hub) => ({ ...hub, icons: true }))
+    const load = path === '/' ? get('home') : projectKey ? get('practice').then((hub) => {
+      titled(PROJECTS[projectKey].title);
+      return { ...projectsPage(hub, projectKey), script: menuOnly(hub.script), mount: mountProjects };
+    }) : practice ? get('practice').then((hub) => ({ ...hub, icons: true }))
       : slug ? Promise.all([get('practice'), get('roles')]).then(([hub, roles]) => {
         if (!Object.hasOwn(roles, slug)) return notFound(hub);
         titled(roles[slug].title);
@@ -92,7 +105,11 @@ function App() {
       page.mount?.(ref.current);
       if (page.icons) mount3dIcons(ref.current);
       mountForms(ref.current);
+<<<<<<< HEAD
       if (/^\/practice(-ui|\/ui-testing)/.test(path)) mountNav(ref.current, METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
+=======
+      if (/^\/practice(-ui|-api|\/(ui|api)-testing)/.test(path)) mountNav(ref.current, projectKey ? 'api-projects' : METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
+>>>>>>> 7d1a616 (Phase 3)
     }).catch(() => setError(true));
   }, []);
   const start = (e) => {

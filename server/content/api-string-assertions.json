@@ -1,0 +1,44 @@
+{
+ "to-match": {
+  "title": "toMatch()",
+  "category": "String Assertions",
+  "summary": "Matches a pattern.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Matches a pattern.",
+  "syntax": "expect(body.email).toMatch(/@example\\.com$/)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toMatch()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toMatch()",
+    "badge": "toMatch()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.email).toMatch(/@example\\.com$/);",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-contain": {
+  "title": "toContain()",
+  "category": "String Assertions",
+  "summary": "Holds a substring.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Holds a substring.",
+  "syntax": "expect(body.email).toContain('@')",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toContain()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#9333EA\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContain()",
+    "badge": "toContain()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.email).toContain('@');",
+    "noHtml": true
+   }
+  ]
+ }
+}

@@ -1,3 +1,20 @@
-{"practice-api":{"title":"Practice API","text":"API exercises are being built. These read-only endpoints work today.","items":["GET /api/content/home","GET /api/content/practice","GET /api/content/pages"],"img":5},
-"about":{"title":"About Playwright Quest","text":"A practice ground for people learning test automation, one quest at a time.","items":["Short visual lessons","Practice pages built for locators","No sign-up needed"],"img":2},
-"contact":{"title":"Contact","text":"Send questions and ideas to the team.","items":["hello@example.com (replace in server/content/pages.json)"],"img":7}}
+{
+ "about": {
+  "title": "About Playwright Quest",
+  "text": "A practice ground for people learning test automation, one quest at a time.",
+  "items": [
+   "Short visual lessons",
+   "Practice pages built for locators",
+   "No sign-up needed"
+  ],
+  "img": 2
+ },
+ "contact": {
+  "title": "Contact",
+  "text": "Send questions and ideas to the team.",
+  "items": [
+   "hello@example.com (replace in server/content/pages.json)"
+  ],
+  "img": 7
+ }
+}

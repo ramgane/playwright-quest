@@ -1,0 +1,65 @@
+{
+ "headers": {
+  "title": "headers()",
+  "category": "Response Headers",
+  "summary": "Returns all headers as an object with lower-case names.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Returns all headers as an object with lower-case names.",
+  "syntax": "response.headers()",
+  "options": "None",
+  "use": "Checking the content type.",
+  "fn": "headers()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 8h.1M10 8h8M6 12h.1M10 12h8M6 16h.1M10 16h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "headers()",
+    "badge": "headers()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nexpect(response.headers()['content-type']).toContain('application/json');",
+    "noHtml": true
+   }
+  ]
+ },
+ "header-value": {
+  "title": "Read one header",
+  "category": "Response Headers",
+  "summary": "An API response has no headerValue() method. Read the name from headers(). headerValue() belongs to the browser Response from page.waitForResponse().",
+  "locator": "const response = await request.get('/api/practice/headers')",
+  "what": "An API response has no headerValue() method. Read the name from headers(). headerValue() belongs to the browser Response from page.waitForResponse().",
+  "syntax": "response.headers()['name']",
+  "options": "None",
+  "use": "Checking a custom header.",
+  "fn": "Read one header",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 8h.1M10 8h8M6 12h.1M10 12h8M6 16h.1M10 16h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read one header",
+    "badge": "Read one header",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/headers\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/headers');\nexpect(response.headers()['x-quest']).toBe('practice');",
+    "noHtml": true
+   }
+  ]
+ },
+ "headers-array": {
+  "title": "headersArray()",
+  "category": "Response Headers",
+  "summary": "Returns name and value pairs and keeps repeated headers.",
+  "locator": "const response = await request.get('/api/practice/headers')",
+  "what": "Returns name and value pairs and keeps repeated headers.",
+  "syntax": "response.headersArray()",
+  "options": "None",
+  "use": "Checking several cookies.",
+  "fn": "headersArray()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#EA580C\"></rect><path d=\"M6 8h.1M10 8h8M6 12h.1M10 12h8M6 16h.1M10 16h8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "headersArray()",
+    "badge": "headersArray()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/headers\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/headers');\nconst cookies = response.headersArray()\n  .filter((h) => h.name.toLowerCase() === 'set-cookie');\nexpect(cookies).toHaveLength(2);",
+    "noHtml": true
+   }
+  ]
+ }
+}

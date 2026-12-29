@@ -1,0 +1,102 @@
+{
+ "add-cookie": {
+  "title": "Add cookie",
+  "category": "Cookies",
+  "summary": "Adds one or more cookies. Each needs url, or domain and path.",
+  "locator": "await context.addCookies([",
+  "what": "Adds one or more cookies. Each needs url, or domain and path.",
+  "syntax": "await context.addCookies(cookies)",
+  "options": "See syntax",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Add cookie",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M12 5a7 7 0 100 14 7 7 0 100-14M10 10h.1M14 14h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Add cookie",
+    "badge": "Add cookie",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nexpect(await context.cookies()).toContainEqual(\n  expect.objectContaining({ name: 'token' }));"
+   }
+  ]
+ },
+ "read-all-cookies": {
+  "title": "Read all cookies",
+  "category": "Cookies",
+  "summary": "Returns every cookie in the context.",
+  "locator": "const cookies = await context.cookies()",
+  "what": "Returns every cookie in the context.",
+  "syntax": "await context.cookies()",
+  "options": "See syntax",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Read all cookies",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M12 5a7 7 0 100 14 7 7 0 100-14M10 10h.1M14 14h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read all cookies",
+    "badge": "Read all cookies",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nconst cookies = await context.cookies();\nconsole.log(cookies);\nexpect(cookies.length).toBeGreaterThan(0);"
+   }
+  ]
+ },
+ "read-cookies-by-url": {
+  "title": "Read cookies by URL",
+  "category": "Cookies",
+  "summary": "Returns only the cookies sent to that URL.",
+  "locator": "const cookies = await context.cookies(page.url())",
+  "what": "Returns only the cookies sent to that URL.",
+  "syntax": "await context.cookies(urls)",
+  "options": "See syntax",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Read cookies by URL",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M12 5a7 7 0 100 14 7 7 0 100-14M10 10h.1M14 14h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read cookies by URL",
+    "badge": "Read cookies by URL",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nconst cookies = await context.cookies(page.url());\nexpect(cookies.find((c) => c.name === 'token')?.value).toBe('abc123');"
+   }
+  ]
+ },
+ "delete-cookie": {
+  "title": "Delete one cookie",
+  "category": "Cookies",
+  "summary": "A filter removes only the matching cookies.",
+  "locator": "await context.clearCookies({ name: 'token' })",
+  "what": "A filter removes only the matching cookies.",
+  "syntax": "await context.clearCookies({ name })",
+  "options": "See syntax",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Delete one cookie",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M12 5a7 7 0 100 14 7 7 0 100-14M10 10h.1M14 14h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Delete one cookie",
+    "badge": "Delete one cookie",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nawait context.clearCookies({ name: 'token' });\nexpect(await context.cookies()).toHaveLength(0);"
+   }
+  ]
+ },
+ "clear-cookies": {
+  "title": "Clear all cookies",
+  "category": "Cookies",
+  "summary": "Removes every cookie in the context.",
+  "locator": "await context.clearCookies()",
+  "what": "Removes every cookie in the context.",
+  "syntax": "await context.clearCookies()",
+  "options": "See syntax",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Clear all cookies",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M12 5a7 7 0 100 14 7 7 0 100-14M10 10h.1M14 14h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Clear all cookies",
+    "badge": "Clear all cookies",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"cookie-add\">Add</button><button type=\"button\" data-run=\"cookie-one\">Read</button><button type=\"button\" data-run=\"cookie-all\">Read all</button><button type=\"button\" data-run=\"cookie-del\">Delete</button><button type=\"button\" data-run=\"cookie-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nawait context.clearCookies();\nexpect(await context.cookies()).toHaveLength(0);"
+   }
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "json": {
+  "title": "json()",
+  "category": "Response Body",
+  "summary": "Parses the body as JSON. It throws if the body is not JSON.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Parses the body as JSON. It throws if the body is not JSON.",
+  "syntax": "await response.json()",
+  "options": "None",
+  "use": "Checking returned data.",
+  "fn": "json()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "json()",
+    "badge": "json()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.name).toBe('Ram');",
+    "noHtml": true
+   }
+  ]
+ },
+ "text": {
+  "title": "text()",
+  "category": "Response Body",
+  "summary": "Returns the body as a string.",
+  "locator": "const response = await request.get('/api/practice/text')",
+  "what": "Returns the body as a string.",
+  "syntax": "await response.text()",
+  "options": "None",
+  "use": "Plain text or HTML.",
+  "fn": "text()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "text()",
+    "badge": "text()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/text\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/text');\nexpect(await response.text()).toBe('Hello Quest');",
+    "noHtml": true
+   }
+  ]
+ },
+ "body": {
+  "title": "body()",
+  "category": "Response Body",
+  "summary": "Returns the body as a Buffer.",
+  "locator": "const response = await request.get('/api/practice/binary')",
+  "what": "Returns the body as a Buffer.",
+  "syntax": "await response.body()",
+  "options": "None",
+  "use": "Files and binary data.",
+  "fn": "body()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M7 8h10M7 12h10M7 16h6\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "body()",
+    "badge": "body()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/binary\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/binary');\nconst buffer = await response.body();\nexpect(buffer.toString()).toBe('QUEST');",
+    "noHtml": true
+   }
+  ]
+ }
+}

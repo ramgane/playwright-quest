@@ -1,0 +1,65 @@
+{
+ "not-to-be": {
+  "title": "not.toBe()",
+  "category": "Negating Assertions",
+  "summary": "Reverses equality.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Reverses equality.",
+  "syntax": "expect(body.role).not.toBe('user')",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "not.toBe()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#B91C1C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "not.toBe()",
+    "badge": "not.toBe()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.role).not.toBe('user');",
+    "noHtml": true
+   }
+  ]
+ },
+ "not-to-have-property": {
+  "title": "not.toHaveProperty()",
+  "category": "Negating Assertions",
+  "summary": "A field is absent.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "A field is absent.",
+  "syntax": "expect(body).not.toHaveProperty('password')",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "not.toHaveProperty()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#B91C1C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "not.toHaveProperty()",
+    "badge": "not.toHaveProperty()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).not.toHaveProperty('password');",
+    "noHtml": true
+   }
+  ]
+ },
+ "not-to-be-ok": {
+  "title": "not.toBeOK()",
+  "category": "Negating Assertions",
+  "summary": "The call failed as expected.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The call failed as expected.",
+  "syntax": "await expect(await request.get('/api/practice/status/404')).not.toBeOK()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "not.toBeOK()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#B91C1C\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "not.toBeOK()",
+    "badge": "not.toBeOK()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nawait expect(await request.get('/api/practice/status/404')).not.toBeOK();",
+    "noHtml": true
+   }
+  ]
+ }
+}

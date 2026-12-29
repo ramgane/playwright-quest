@@ -84,7 +84,45 @@ const show = (out, value) => { out.textContent = value; };
 const api = (out, path, options) => fetch(`/api/demo/${path}`, options).then((r) => r.json())
   .then((body) => { console.log('API payload:', body); show(out, JSON.stringify(body)); })
   .catch(() => show(out, 'Request failed'));
+<<<<<<< HEAD
 const RUN = {
+=======
+// Storage buttons. "Clear" removes everything of that kind for this site.
+const cookies = () => Object.fromEntries(document.cookie.split('; ').filter(Boolean).map((c) => c.split('=')));
+const forget = (name) => { document.cookie = `${name}=; Max-Age=0; path=/`; };
+function store(out, kind, op) {
+  const demo = out.parentNode;
+  const key = demo.querySelector('#k').value.trim();
+  const value = demo.querySelector('#v').value;
+  const box = kind === 'local' ? localStorage : sessionStorage;
+  const all = () => (kind === 'cookie' ? cookies() : { ...box });
+  if (!key && ['add', 'one', 'del'].includes(op)) return show(out, 'Enter a key');
+  if (op === 'add') { if (kind === 'cookie') document.cookie = `${key}=${encodeURIComponent(value)}; path=/`; else box.setItem(key, value); }
+  if (op === 'del') { if (kind === 'cookie') forget(key); else box.removeItem(key); }
+  if (op === 'clear') { if (kind === 'cookie') Object.keys(cookies()).forEach(forget); else box.clear(); }
+  return show(out, op === 'one' ? `${key}: ${all()[key] ?? 'not found'}` : JSON.stringify(all()));
+}
+const RUN = {
+  ...Object.fromEntries(['cookie', 'local', 'session'].flatMap((kind) => ['add', 'one', 'all', 'del', 'clear'].map((op) => [`${kind}-${op}`, (out) => store(out, kind, op)]))),
+  'perm-check': (out, el) => navigator.permissions.query(el.dataset.name === 'midi-sysex' ? { name: 'midi', sysex: true } : { name: el.dataset.name })
+    .then((s) => show(out, `${el.dataset.name}: ${s.state}`)).catch(() => show(out, 'This browser cannot report it')),
+  'perm-ask': (out, el) => {
+    const media = (constraints) => navigator.mediaDevices.getUserMedia(constraints).then((s) => s.getTracks().forEach((track) => track.stop()));
+    const ask = {
+      geolocation: () => new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no)),
+      notifications: () => Notification.requestPermission().then((r) => { if (r !== 'granted') throw new Error(r); }),
+      camera: () => media({ video: true }),
+      microphone: () => media({ audio: true }),
+      'clipboard-read': () => navigator.clipboard.readText(),
+      midi: () => navigator.requestMIDIAccess(),
+      'midi-sysex': () => navigator.requestMIDIAccess({ sysex: true }),
+      'local-fonts': () => window.queryLocalFonts(),
+    }[el.dataset.name];
+    show(out, 'Answer the browser prompt…');
+    Promise.resolve().then(ask).then(() => show(out, 'Allowed'), (e) => show(out, `Not allowed: ${e.message || e.name}`));
+  },
+  locate: (out) => navigator.geolocation.getCurrentPosition((p) => show(out, `${p.coords.latitude}, ${p.coords.longitude}`), (e) => show(out, e.message)),
+>>>>>>> 7d1a616 (Phase 3)
   push: (out) => { history.pushState(null, '', '?done=1'); show(out, 'URL changed'); },
   log: (out) => { console.log('Quest log'); show(out, 'Logged to the console'); },
   confirm: (out) => show(out, String(window.confirm('Delete this item?'))),
@@ -101,9 +139,35 @@ const RUN = {
   worker: (out) => { new Worker(URL.createObjectURL(new Blob(['self.close()'], { type: 'text/javascript' }))); show(out, 'Worker started'); },
 };
 
+<<<<<<< HEAD
 export function mountDemos(root) {
   root.querySelectorAll('.demo [data-run]').forEach((el) => {
     el.addEventListener('click', () => RUN[el.dataset.run](el.closest('.demo').querySelector('#out')));
+=======
+// Practice API pages: send the real request and show the status, headers and body
+async function send(button) {
+  const out = button.closest('.demo').querySelector('#out');
+  const [method, url] = button.dataset.api.split(' ');
+  let body = button.dataset.body;
+  let type = body && 'application/json';
+  if (body && 'form' in button.dataset) { body = new URLSearchParams(JSON.parse(body)); type = undefined; }
+  if (url.endsWith('/upload')) { body = new FormData(); body.append('file', new Blob(['Quest']), 'a.txt'); }
+  const headers = { ...(type && { 'Content-Type': type }), ...(url.endsWith('/me') && { Authorization: 'Bearer quest-token' }) };
+  try {
+    const res = await fetch(url, { method, headers, body });
+    const text = await res.text();
+    let shown = text;
+    try { shown = JSON.stringify(JSON.parse(text), null, 2); } catch { /* not JSON */ }
+    console.log(method, url, res.status, shown);
+    out.textContent = `${res.status} ${res.statusText}\ncontent-type: ${res.headers.get('content-type') || 'none'}\n\n${shown}`;
+  } catch { out.textContent = 'Request failed'; }
+}
+
+export function mountDemos(root) {
+  root.querySelectorAll('.demo [data-api]').forEach((el) => el.addEventListener('click', () => send(el)));
+  root.querySelectorAll('.demo [data-run]').forEach((el) => {
+    el.addEventListener('click', () => RUN[el.dataset.run](el.closest('.demo').querySelector('#out'), el));
+>>>>>>> 7d1a616 (Phase 3)
   });
   root.querySelectorAll('.demo [data-on]').forEach((el) => {
     el.addEventListener(el.dataset.on, (e) => {

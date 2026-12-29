@@ -1,0 +1,102 @@
+{
+ "add-session": {
+  "title": "Add to Session Storage",
+  "category": "Session Storage",
+  "summary": "Saves a key and a string value.",
+  "locator": "await page.evaluate(() => sessionStorage.setItem('token', 'abc123'))",
+  "what": "Saves a key and a string value.",
+  "syntax": "sessionStorage.setItem(key, value)",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Add to Session Storage",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Add to Session Storage",
+    "badge": "Add to Session Storage",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"session-add\">Add</button><button type=\"button\" data-run=\"session-one\">Read</button><button type=\"button\" data-run=\"session-all\">Read all</button><button type=\"button\" data-run=\"session-del\">Delete</button><button type=\"button\" data-run=\"session-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => sessionStorage.setItem('token', 'abc123'));\nexpect(await page.evaluate(() => sessionStorage.getItem('token'))).toBe('abc123');"
+   }
+  ]
+ },
+ "read-session": {
+  "title": "Read one item",
+  "category": "Session Storage",
+  "summary": "Returns the value of a key, or null.",
+  "locator": "const value = await page.evaluate(() => sessionStorage.getItem('token'))",
+  "what": "Returns the value of a key, or null.",
+  "syntax": "sessionStorage.getItem(key)",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Read one item",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read one item",
+    "badge": "Read one item",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"session-add\">Add</button><button type=\"button\" data-run=\"session-one\">Read</button><button type=\"button\" data-run=\"session-all\">Read all</button><button type=\"button\" data-run=\"session-del\">Delete</button><button type=\"button\" data-run=\"session-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => sessionStorage.setItem('token', 'abc123'));\nconst value = await page.evaluate(() => sessionStorage.getItem('token'));\nexpect(value).toBe('abc123');"
+   }
+  ]
+ },
+ "read-all-session": {
+  "title": "Read all items",
+  "category": "Session Storage",
+  "summary": "Copies every key and value into an object.",
+  "locator": "const items = await page.evaluate(() => ({ ...sessionStorage }))",
+  "what": "Copies every key and value into an object.",
+  "syntax": "{ ...sessionStorage }",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Read all items",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Read all items",
+    "badge": "Read all items",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"session-add\">Add</button><button type=\"button\" data-run=\"session-one\">Read</button><button type=\"button\" data-run=\"session-all\">Read all</button><button type=\"button\" data-run=\"session-del\">Delete</button><button type=\"button\" data-run=\"session-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => sessionStorage.setItem('token', 'abc123'));\nconst items = await page.evaluate(() => ({ ...sessionStorage }));\nexpect(items).toMatchObject({ token: 'abc123' });"
+   }
+  ]
+ },
+ "delete-session": {
+  "title": "Delete one item",
+  "category": "Session Storage",
+  "summary": "Removes one key.",
+  "locator": "await page.evaluate(() => sessionStorage.removeItem('token'))",
+  "what": "Removes one key.",
+  "syntax": "sessionStorage.removeItem(key)",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Delete one item",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Delete one item",
+    "badge": "Delete one item",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"session-add\">Add</button><button type=\"button\" data-run=\"session-one\">Read</button><button type=\"button\" data-run=\"session-all\">Read all</button><button type=\"button\" data-run=\"session-del\">Delete</button><button type=\"button\" data-run=\"session-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => sessionStorage.setItem('token', 'abc123'));\nawait page.evaluate(() => sessionStorage.removeItem('token'));\nexpect(await page.evaluate(() => sessionStorage.getItem('token'))).toBeNull();"
+   }
+  ]
+ },
+ "clear-session": {
+  "title": "Clear all items",
+  "category": "Session Storage",
+  "summary": "Removes every key for this origin.",
+  "locator": "await page.evaluate(() => sessionStorage.clear())",
+  "what": "Removes every key for this origin.",
+  "syntax": "sessionStorage.clear()",
+  "options": "No options",
+  "use": "Preparing or checking data in a test.",
+  "fn": "Clear all items",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M6 8h12M6 12h12M6 16h12\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Clear all items",
+    "badge": "Clear all items",
+    "html": "<input id=\"k\" aria-label=\"Key\" value=\"token\">\n<input id=\"v\" aria-label=\"Value\" value=\"abc123\">\n<div class=\"row\"><button type=\"button\" data-run=\"session-add\">Add</button><button type=\"button\" data-run=\"session-one\">Read</button><button type=\"button\" data-run=\"session-all\">Read all</button><button type=\"button\" data-run=\"session-del\">Delete</button><button type=\"button\" data-run=\"session-clear\">Clear</button></div>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await page.evaluate(() => sessionStorage.setItem('token', 'abc123'));\nawait page.evaluate(() => sessionStorage.clear());\nexpect(await page.evaluate(() => sessionStorage.length)).toBe(0);"
+   }
+  ]
+ }
+}

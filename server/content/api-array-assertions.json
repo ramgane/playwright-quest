@@ -1,0 +1,65 @@
+{
+ "to-contain": {
+  "title": "toContain()",
+  "category": "Array & Collection Assertions",
+  "summary": "The list holds a value.",
+  "locator": "const response = await request.get('/api/practice/users?limit=3')",
+  "what": "The list holds a value.",
+  "syntax": "expect(names).toContain('Priya')",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toContain()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContain()",
+    "badge": "toContain()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?limit=3\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users?limit=3');\nconst body = await response.json();\nconst names = body.users.map((u) => u.name);\nexpect(names).toContain('Priya');",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-contain-equal": {
+  "title": "toContainEqual()",
+  "category": "Array & Collection Assertions",
+  "summary": "The list holds a matching object.",
+  "locator": "const response = await request.get('/api/practice/users?limit=3')",
+  "what": "The list holds a matching object.",
+  "syntax": "expect(body.users).toContainEqual(",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toContainEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toContainEqual()",
+    "badge": "toContainEqual()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?limit=3\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users?limit=3');\nconst body = await response.json();\nconst names = body.users.map((u) => u.name);\nexpect(body.users).toContainEqual(\n  expect.objectContaining({ id: 2 }));",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-have-length": {
+  "title": "toHaveLength()",
+  "category": "Array & Collection Assertions",
+  "summary": "The list has this size.",
+  "locator": "const response = await request.get('/api/practice/users?limit=3')",
+  "what": "The list has this size.",
+  "syntax": "expect(body.users).toHaveLength(3)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toHaveLength()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#DB2777\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toHaveLength()",
+    "badge": "toHaveLength()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?limit=3\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users?limit=3');\nconst body = await response.json();\nconst names = body.users.map((u) => u.name);\nexpect(body.users).toHaveLength(3);",
+    "noHtml": true
+   }
+  ]
+ }
+}

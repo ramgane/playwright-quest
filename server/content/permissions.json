@@ -1,0 +1,402 @@
+{
+ "geolocation": {
+  "title": "geolocation",
+  "category": "Permissions",
+  "summary": "Grants permission for reading the location. Supported in Chromium and WebKit.",
+  "locator": "await context.grantPermissions(['geolocation'],",
+  "what": "Grants permission for reading the location. Supported in Chromium and WebKit.",
+  "syntax": "await context.grantPermissions(['geolocation'])",
+  "options": "origin",
+  "use": "Testing features that need reading the location.",
+  "fn": "geolocation",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "geolocation",
+    "badge": "geolocation",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"geolocation\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"geolocation\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['geolocation'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'geolocation' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "notifications": {
+  "title": "notifications",
+  "category": "Permissions",
+  "summary": "Grants permission for showing notifications. Supported in Chromium and WebKit.",
+  "locator": "await context.grantPermissions(['notifications'],",
+  "what": "Grants permission for showing notifications. Supported in Chromium and WebKit.",
+  "syntax": "await context.grantPermissions(['notifications'])",
+  "options": "origin",
+  "use": "Testing features that need showing notifications.",
+  "fn": "notifications",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "notifications",
+    "badge": "notifications",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"notifications\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"notifications\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['notifications'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'notifications' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "camera": {
+  "title": "camera",
+  "category": "Permissions",
+  "summary": "Grants permission for using the camera. Supported in Chromium and WebKit.",
+  "locator": "await context.grantPermissions(['camera'],",
+  "what": "Grants permission for using the camera. Supported in Chromium and WebKit.",
+  "syntax": "await context.grantPermissions(['camera'])",
+  "options": "origin",
+  "use": "Testing features that need using the camera.",
+  "fn": "camera",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "camera",
+    "badge": "camera",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"camera\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"camera\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['camera'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'camera' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "microphone": {
+  "title": "microphone",
+  "category": "Permissions",
+  "summary": "Grants permission for using the microphone. Supported in Chromium and WebKit.",
+  "locator": "await context.grantPermissions(['microphone'],",
+  "what": "Grants permission for using the microphone. Supported in Chromium and WebKit.",
+  "syntax": "await context.grantPermissions(['microphone'])",
+  "options": "origin",
+  "use": "Testing features that need using the microphone.",
+  "fn": "microphone",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "microphone",
+    "badge": "microphone",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"microphone\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"microphone\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['microphone'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'microphone' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "clipboard-read": {
+  "title": "clipboard-read",
+  "category": "Permissions",
+  "summary": "Grants permission for reading the clipboard. Supported in Chromium and WebKit.",
+  "locator": "await context.grantPermissions(['clipboard-read'],",
+  "what": "Grants permission for reading the clipboard. Supported in Chromium and WebKit.",
+  "syntax": "await context.grantPermissions(['clipboard-read'])",
+  "options": "origin",
+  "use": "Testing features that need reading the clipboard.",
+  "fn": "clipboard-read",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "clipboard-read",
+    "badge": "clipboard-read",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"clipboard-read\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"clipboard-read\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['clipboard-read'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'clipboard-read' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "clipboard-write": {
+  "title": "clipboard-write",
+  "category": "Permissions",
+  "summary": "Grants permission for writing to the clipboard. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['clipboard-write'],",
+  "what": "Grants permission for writing to the clipboard. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['clipboard-write'])",
+  "options": "origin",
+  "use": "Testing features that need writing to the clipboard.",
+  "fn": "clipboard-write",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "clipboard-write",
+    "badge": "clipboard-write",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"clipboard-write\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['clipboard-write'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'clipboard-write' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "midi": {
+  "title": "midi",
+  "category": "Permissions",
+  "summary": "Grants permission for using MIDI devices. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['midi'],",
+  "what": "Grants permission for using MIDI devices. Use Chromium for this one.",
+  "syntax": "await context.grantPermissions(['midi'])",
+  "options": "origin",
+  "use": "Testing features that need using MIDI devices.",
+  "fn": "midi",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "midi",
+    "badge": "midi",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"midi\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"midi\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['midi'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'midi' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "midi-sysex": {
+  "title": "midi-sysex",
+  "category": "Permissions",
+  "summary": "Grants permission for sending MIDI system messages. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['midi-sysex'],",
+  "what": "Grants permission for sending MIDI system messages. Use Chromium for this one. In headless testing the state query still reports denied.",
+  "syntax": "await context.grantPermissions(['midi-sysex'])",
+  "options": "origin",
+  "use": "Testing features that need sending MIDI system messages.",
+  "fn": "midi-sysex",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "midi-sysex",
+    "badge": "midi-sysex",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"midi-sysex\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"midi-sysex\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['midi-sysex'], {\n  origin: new URL(page.url()).origin,\n});"
+   }
+  ]
+ },
+ "background-sync": {
+  "title": "background-sync",
+  "category": "Permissions",
+  "summary": "Grants permission for syncing in the background. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['background-sync'],",
+  "what": "Grants permission for syncing in the background. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['background-sync'])",
+  "options": "origin",
+  "use": "Testing features that need syncing in the background.",
+  "fn": "background-sync",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "background-sync",
+    "badge": "background-sync",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"background-sync\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['background-sync'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'background-sync' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "accelerometer": {
+  "title": "accelerometer",
+  "category": "Permissions",
+  "summary": "Grants permission for reading the accelerometer. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['accelerometer'],",
+  "what": "Grants permission for reading the accelerometer. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['accelerometer'])",
+  "options": "origin",
+  "use": "Testing features that need reading the accelerometer.",
+  "fn": "accelerometer",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "accelerometer",
+    "badge": "accelerometer",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"accelerometer\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['accelerometer'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'accelerometer' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "gyroscope": {
+  "title": "gyroscope",
+  "category": "Permissions",
+  "summary": "Grants permission for reading the gyroscope. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['gyroscope'],",
+  "what": "Grants permission for reading the gyroscope. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['gyroscope'])",
+  "options": "origin",
+  "use": "Testing features that need reading the gyroscope.",
+  "fn": "gyroscope",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "gyroscope",
+    "badge": "gyroscope",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"gyroscope\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['gyroscope'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'gyroscope' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "magnetometer": {
+  "title": "magnetometer",
+  "category": "Permissions",
+  "summary": "Grants permission for reading the magnetometer. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['magnetometer'],",
+  "what": "Grants permission for reading the magnetometer. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['magnetometer'])",
+  "options": "origin",
+  "use": "Testing features that need reading the magnetometer.",
+  "fn": "magnetometer",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "magnetometer",
+    "badge": "magnetometer",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"magnetometer\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['magnetometer'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'magnetometer' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "ambient-light-sensor": {
+  "title": "ambient-light-sensor",
+  "category": "Permissions",
+  "summary": "Grants permission for reading the light sensor. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['ambient-light-sensor'],",
+  "what": "Grants permission for reading the light sensor. Use Chromium for this one. The state query needs an extra browser flag, so this sample only grants. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['ambient-light-sensor'])",
+  "options": "origin",
+  "use": "Testing features that need reading the light sensor.",
+  "fn": "ambient-light-sensor",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "ambient-light-sensor",
+    "badge": "ambient-light-sensor",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"ambient-light-sensor\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['ambient-light-sensor'], {\n  origin: new URL(page.url()).origin,\n});"
+   }
+  ]
+ },
+ "payment-handler": {
+  "title": "payment-handler",
+  "category": "Permissions",
+  "summary": "Grants permission for handling payments. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['payment-handler'],",
+  "what": "Grants permission for handling payments. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['payment-handler'])",
+  "options": "origin",
+  "use": "Testing features that need handling payments.",
+  "fn": "payment-handler",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "payment-handler",
+    "badge": "payment-handler",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"payment-handler\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['payment-handler'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'payment-handler' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "storage-access": {
+  "title": "storage-access",
+  "category": "Permissions",
+  "summary": "Grants permission for access to third-party storage. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['storage-access'],",
+  "what": "Grants permission for access to third-party storage. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['storage-access'])",
+  "options": "origin",
+  "use": "Testing features that need access to third-party storage.",
+  "fn": "storage-access",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "storage-access",
+    "badge": "storage-access",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"storage-access\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['storage-access'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'storage-access' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "local-fonts": {
+  "title": "local-fonts",
+  "category": "Permissions",
+  "summary": "Grants permission for listing installed fonts. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['local-fonts'],",
+  "what": "Grants permission for listing installed fonts. Use Chromium for this one.",
+  "syntax": "await context.grantPermissions(['local-fonts'])",
+  "options": "origin",
+  "use": "Testing features that need listing installed fonts.",
+  "fn": "local-fonts",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "local-fonts",
+    "badge": "local-fonts",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"local-fonts\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"local-fonts\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['local-fonts'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'local-fonts' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "local-network-access": {
+  "title": "local-network-access",
+  "category": "Permissions",
+  "summary": "Grants permission for reaching the local network. Use Chromium for this one.",
+  "locator": "await context.grantPermissions(['local-network-access'],",
+  "what": "Grants permission for reaching the local network. Use Chromium for this one. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['local-network-access'])",
+  "options": "origin",
+  "use": "Testing features that need reaching the local network.",
+  "fn": "local-network-access",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "local-network-access",
+    "badge": "local-network-access",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"local-network-access\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['local-network-access'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'local-network-access' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "screen-wake-lock": {
+  "title": "screen-wake-lock",
+  "category": "Permissions",
+  "summary": "Grants permission for keeping the screen awake. Supported in Chromium and WebKit.",
+  "locator": "await context.grantPermissions(['screen-wake-lock'],",
+  "what": "Grants permission for keeping the screen awake. Supported in Chromium and WebKit. The browser shows no Allow or Block prompt for this one on this page.",
+  "syntax": "await context.grantPermissions(['screen-wake-lock'])",
+  "options": "origin",
+  "use": "Testing features that need keeping the screen awake.",
+  "fn": "screen-wake-lock",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "screen-wake-lock",
+    "badge": "screen-wake-lock",
+    "html": "<button type=\"button\" data-run=\"perm-check\" data-name=\"screen-wake-lock\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['screen-wake-lock'], {\n  origin: new URL(page.url()).origin,\n});\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'screen-wake-lock' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "grant-multiple": {
+  "title": "Grant several",
+  "category": "Permissions",
+  "summary": "Pass more than one name in the array.",
+  "locator": "await context.grantPermissions(['camera', 'microphone'])",
+  "what": "Pass more than one name in the array.",
+  "syntax": "await context.grantPermissions(names, options?)",
+  "options": "origin",
+  "use": "Video call screens.",
+  "fn": "Grant several",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Grant several",
+    "badge": "Grant several",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"camera\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"camera\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['camera', 'microphone']);\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'camera' })).state);\nexpect(state).toBe('granted');"
+   }
+  ]
+ },
+ "clear-permissions": {
+  "title": "clearPermissions()",
+  "category": "Permissions",
+  "summary": "Removes every permission override in the context.",
+  "locator": "await context.clearPermissions()",
+  "what": "Removes every permission override in the context.",
+  "syntax": "await context.clearPermissions()",
+  "options": "No options",
+  "use": "Testing the first-visit state.",
+  "fn": "clearPermissions()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#16A34A\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "clearPermissions()",
+    "badge": "clearPermissions()",
+    "html": "<button type=\"button\" data-run=\"perm-ask\" data-name=\"geolocation\">Ask permission</button>\n<button type=\"button\" data-run=\"perm-check\" data-name=\"geolocation\">Check state</button>\n<p id=\"out\" role=\"status\"></p>",
+    "code": "await context.grantPermissions(['geolocation']);\nawait context.clearPermissions();\nconst state = await page.evaluate(async () =>\n  (await navigator.permissions.query({ name: 'geolocation' })).state);\nexpect(state).not.toBe('granted');"
+   }
+  ]
+ }
+}

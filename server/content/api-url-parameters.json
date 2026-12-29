@@ -1,0 +1,86 @@
+{
+ "query-parameter": {
+  "title": "Query parameter",
+  "category": "URL Parameters",
+  "summary": "A single filter after the question mark.",
+  "locator": "const response = await request.get('/api/practice/users', { params: { role: 'admin' } })",
+  "what": "A single filter after the question mark.",
+  "syntax": "{ params: { role } }",
+  "options": "None",
+  "use": "Filtering a list.",
+  "fn": "Query parameter",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M9 12h6M9 8H7a4 4 0 000 8h2M15 8h2a4 4 0 010 8h-2\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Query parameter",
+    "badge": "Query parameter",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?role=admin\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users', { params: { role: 'admin' } });\nconst body = await response.json();\nexpect(body.users[0].role).toBe('admin');",
+    "noHtml": true
+   }
+  ]
+ },
+ "multiple-query-parameters": {
+  "title": "Multiple query parameters",
+  "category": "URL Parameters",
+  "summary": "Several parameters are joined with &.",
+  "locator": "const response = await request.get('/api/practice/users',",
+  "what": "Several parameters are joined with &.",
+  "syntax": "{ params: { role, page, limit } }",
+  "options": "None",
+  "use": "Search screens.",
+  "fn": "Multiple query parameters",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M9 12h6M9 8H7a4 4 0 000 8h2M15 8h2a4 4 0 010 8h-2\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Multiple query parameters",
+    "badge": "Multiple query parameters",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?role=user&page=1&limit=1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users', {\n  params: { role: 'user', page: 1, limit: 1 },\n});\nconst body = await response.json();\nexpect(body.limit).toBe(1);",
+    "noHtml": true
+   }
+  ]
+ },
+ "path-parameter": {
+  "title": "Path parameter",
+  "category": "URL Parameters",
+  "summary": "Part of the path that identifies one resource.",
+  "locator": "const response = await request.get(`/api/practice/users/${id}`)",
+  "what": "Part of the path that identifies one resource.",
+  "syntax": "request.get(`/users/${id}`)",
+  "options": "None",
+  "use": "Opening one record.",
+  "fn": "Path parameter",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M9 12h6M9 8H7a4 4 0 000 8h2M15 8h2a4 4 0 010 8h-2\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Path parameter",
+    "badge": "Path parameter",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/2\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const id = 2;\nconst response = await request.get(`/api/practice/users/${id}`);\nexpect((await response.json()).name).toBe('Priya');",
+    "noHtml": true
+   }
+  ]
+ },
+ "dynamic-url": {
+  "title": "Dynamic URL construction",
+  "category": "URL Parameters",
+  "summary": "Build URLs safely with URL and URLSearchParams.",
+  "locator": "const response = await request.get(`/api/practice/users?${query}`)",
+  "what": "Build URLs safely with URL and URLSearchParams.",
+  "syntax": "new URLSearchParams(values)",
+  "options": "None",
+  "use": "URLs from test data.",
+  "fn": "Dynamic URL construction",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0D9488\"></rect><path d=\"M9 12h6M9 8H7a4 4 0 000 8h2M15 8h2a4 4 0 010 8h-2\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "Dynamic URL construction",
+    "badge": "Dynamic URL construction",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users?role=user&limit=5\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const query = new URLSearchParams({ role: 'user', limit: '5' });\nconst response = await request.get(`/api/practice/users?${query}`);\nawait expect(response).toBeOK();",
+    "noHtml": true
+   }
+  ]
+ }
+}

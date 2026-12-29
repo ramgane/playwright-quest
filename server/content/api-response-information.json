@@ -1,0 +1,86 @@
+{
+ "status": {
+  "title": "status()",
+  "category": "Response Information",
+  "summary": "Returns the HTTP status code.",
+  "locator": "const response = await request.get('/api/practice/status/404')",
+  "what": "Returns the HTTP status code.",
+  "syntax": "response.status()",
+  "options": "None",
+  "use": "Verifying the result of a call.",
+  "fn": "status()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "status()",
+    "badge": "status()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/status/404\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/status/404');\nexpect(response.status()).toBe(404);",
+    "noHtml": true
+   }
+  ]
+ },
+ "statusText": {
+  "title": "statusText()",
+  "category": "Response Information",
+  "summary": "Returns the status message.",
+  "locator": "const response = await request.get('/api/practice/status/404')",
+  "what": "Returns the status message.",
+  "syntax": "response.statusText()",
+  "options": "None",
+  "use": "Verifying the result of a call.",
+  "fn": "statusText()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "statusText()",
+    "badge": "statusText()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/status/404\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/status/404');\nexpect(response.statusText()).toBe('Not Found');",
+    "noHtml": true
+   }
+  ]
+ },
+ "ok": {
+  "title": "ok()",
+  "category": "Response Information",
+  "summary": "True for a status from 200 to 299.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "True for a status from 200 to 299.",
+  "syntax": "response.ok()",
+  "options": "None",
+  "use": "Verifying the result of a call.",
+  "fn": "ok()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "ok()",
+    "badge": "ok()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nexpect(response.ok()).toBe(true);",
+    "noHtml": true
+   }
+  ]
+ },
+ "url": {
+  "title": "url()",
+  "category": "Response Information",
+  "summary": "Returns the URL of the response, after any redirects.",
+  "locator": "const response = await request.get('/api/practice/redirect/2')",
+  "what": "Returns the URL of the response, after any redirects.",
+  "syntax": "response.url()",
+  "options": "None",
+  "use": "Verifying the result of a call.",
+  "fn": "url()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#0891B2\"></rect><path d=\"M12 11v6M12 7h.1\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "url()",
+    "badge": "url()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/redirect/2\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/redirect/2');\nexpect(response.url()).toContain('/users/1');",
+    "noHtml": true
+   }
+  ]
+ }
+}

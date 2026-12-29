@@ -1,0 +1,212 @@
+{
+ "to-be": {
+  "title": "toBe()",
+  "category": "Value Assertions",
+  "summary": "Primitive equality.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Primitive equality.",
+  "syntax": "expect(body.name).toBe('Ram')",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBe()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBe()",
+    "badge": "toBe()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.name).toBe('Ram');",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-equal": {
+  "title": "toEqual()",
+  "category": "Value Assertions",
+  "summary": "Deep equality.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Deep equality.",
+  "syntax": "expect(body).toEqual({ id: 1, name: 'Ram', email: 'ram@example.com', role: 'admin' })",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toEqual()",
+    "badge": "toEqual()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toEqual({ id: 1, name: 'Ram', email: 'ram@example.com', role: 'admin' });",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-strict-equal": {
+  "title": "toStrictEqual()",
+  "category": "Value Assertions",
+  "summary": "Strict deep equality.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Strict deep equality.",
+  "syntax": "expect(body).toStrictEqual({ id: 1, name: 'Ram', email: 'ram@example.com', role: 'admin' })",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toStrictEqual()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toStrictEqual()",
+    "badge": "toStrictEqual()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toStrictEqual({ id: 1, name: 'Ram', email: 'ram@example.com', role: 'admin' });",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-truthy": {
+  "title": "toBeTruthy()",
+  "category": "Value Assertions",
+  "summary": "The value is truthy.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The value is truthy.",
+  "syntax": "expect(body.email).toBeTruthy()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeTruthy()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeTruthy()",
+    "badge": "toBeTruthy()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.email).toBeTruthy();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-falsy": {
+  "title": "toBeFalsy()",
+  "category": "Value Assertions",
+  "summary": "The value is falsy.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The value is falsy.",
+  "syntax": "expect(body.deleted).toBeFalsy()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeFalsy()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeFalsy()",
+    "badge": "toBeFalsy()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.deleted).toBeFalsy();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-null": {
+  "title": "toBeNull()",
+  "category": "Value Assertions",
+  "summary": "The value is null.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The value is null.",
+  "syntax": "expect(body.nickname ?? null).toBeNull()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeNull()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeNull()",
+    "badge": "toBeNull()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.nickname ?? null).toBeNull();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-undefined": {
+  "title": "toBeUndefined()",
+  "category": "Value Assertions",
+  "summary": "Secrets are not returned.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "Secrets are not returned.",
+  "syntax": "expect(body.password).toBeUndefined()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeUndefined()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeUndefined()",
+    "badge": "toBeUndefined()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.password).toBeUndefined();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-defined": {
+  "title": "toBeDefined()",
+  "category": "Value Assertions",
+  "summary": "The field exists.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The field exists.",
+  "syntax": "expect(body.id).toBeDefined()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeDefined()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeDefined()",
+    "badge": "toBeDefined()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.id).toBeDefined();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-na-n": {
+  "title": "toBeNaN()",
+  "category": "Value Assertions",
+  "summary": "The value is not a number.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The value is not a number.",
+  "syntax": "expect(Number(body.name)).toBeNaN()",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeNaN()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeNaN()",
+    "badge": "toBeNaN()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(Number(body.name)).toBeNaN();",
+    "noHtml": true
+   }
+  ]
+ },
+ "to-be-instance-of": {
+  "title": "toBeInstanceOf()",
+  "category": "Value Assertions",
+  "summary": "The value is an instance of a class.",
+  "locator": "const response = await request.get('/api/practice/users/1')",
+  "what": "The value is an instance of a class.",
+  "syntax": "expect(body).toBeInstanceOf(Object)",
+  "options": "None",
+  "use": "Validating an API response.",
+  "fn": "toBeInstanceOf()",
+  "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"shrink-0\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" fill=\"#CA8A04\"></rect><path d=\"M6 12l4 4 8-8\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "examples": [
+   {
+    "title": "toBeInstanceOf()",
+    "badge": "toBeInstanceOf()",
+    "html": "<button type=\"button\" data-api=\"GET /api/practice/users/1\">Send GET request</button>\n<pre id=\"out\" role=\"status\"></pre>",
+    "code": "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body).toBeInstanceOf(Object);",
+    "noHtml": true
+   }
+  ]
+ }
+}
