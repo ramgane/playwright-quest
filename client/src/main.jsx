@@ -11,11 +11,8 @@ import { contactPage, mountForms } from './forms';
 import './role.css';
 import './detail.css';
 import './menu.css';
-<<<<<<< HEAD
-=======
 import { projectsPage, mountProjects } from './projectsPage';
 import { PROJECTS } from './projectDocs';
->>>>>>> 7d1a616 (Phase 3)
 import { mountNav } from './tabs';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
@@ -105,11 +102,7 @@ function App() {
       page.mount?.(ref.current);
       if (page.icons) mount3dIcons(ref.current);
       mountForms(ref.current);
-<<<<<<< HEAD
-      if (/^\/practice(-ui|\/ui-testing)/.test(path)) mountNav(ref.current, METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
-=======
       if (/^\/practice(-ui|-api|\/(ui|api)-testing)/.test(path)) mountNav(ref.current, projectKey ? 'api-projects' : METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
->>>>>>> 7d1a616 (Phase 3)
     }).catch(() => setError(true));
   }, []);
   const start = (e) => {

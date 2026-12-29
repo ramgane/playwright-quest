@@ -54,8 +54,6 @@ export const METHODS = Object.fromEntries([
   { slug: "state-checks", name: "State Check Methods", heading: "State Check Methods", text: "Get true or false about an element. Use expect() for assertions.", sample: "const result = await page.locator('#msg').isVisible();\nexpect(result).toBe(true);", fn: 'action', group: 'other' },
 ].forEach((m) => { METHODS[m.slug] = m; });
 
-<<<<<<< HEAD
-=======
 // Storage and permissions
 [
   { slug: "cookies", name: "Cookies", heading: "Cookies", text: "Add, read and clear cookies with the context.", sample: "await context.addCookies([\n  { name: 'token', value: 'abc123', url: page.url() },\n]);\nexpect(await context.cookies()).toContainEqual(\n  expect.objectContaining({ name: 'token' }));", fn: 'action', group: 'storage' },
@@ -85,7 +83,6 @@ export const METHODS = Object.fromEntries([
   { slug: "api-negating-assertions", name: "Negating Assertions", heading: "Negating Assertions", text: "Put .not before a matcher.", sample: "const response = await request.get('/api/practice/users/1');\nconst body = await response.json();\nexpect(body.role).not.toBe('user');", fn: 'action', group: 'api-assertion' },
 ].forEach((m) => { METHODS[m.slug] = m; });
 
->>>>>>> 7d1a616 (Phase 3)
 // CSS, XPath and Filtering: the same card hub, but their pages run locators against a live target
 const selectors = (slug, name, fn, text, sample) => ({ ...method(slug, name, fn, text, sample), heading: name });
 

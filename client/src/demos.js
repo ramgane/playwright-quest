@@ -84,9 +84,6 @@ const show = (out, value) => { out.textContent = value; };
 const api = (out, path, options) => fetch(`/api/demo/${path}`, options).then((r) => r.json())
   .then((body) => { console.log('API payload:', body); show(out, JSON.stringify(body)); })
   .catch(() => show(out, 'Request failed'));
-<<<<<<< HEAD
-const RUN = {
-=======
 // Storage buttons. "Clear" removes everything of that kind for this site.
 const cookies = () => Object.fromEntries(document.cookie.split('; ').filter(Boolean).map((c) => c.split('=')));
 const forget = (name) => { document.cookie = `${name}=; Max-Age=0; path=/`; };
@@ -122,7 +119,6 @@ const RUN = {
     Promise.resolve().then(ask).then(() => show(out, 'Allowed'), (e) => show(out, `Not allowed: ${e.message || e.name}`));
   },
   locate: (out) => navigator.geolocation.getCurrentPosition((p) => show(out, `${p.coords.latitude}, ${p.coords.longitude}`), (e) => show(out, e.message)),
->>>>>>> 7d1a616 (Phase 3)
   push: (out) => { history.pushState(null, '', '?done=1'); show(out, 'URL changed'); },
   log: (out) => { console.log('Quest log'); show(out, 'Logged to the console'); },
   confirm: (out) => show(out, String(window.confirm('Delete this item?'))),
@@ -139,11 +135,6 @@ const RUN = {
   worker: (out) => { new Worker(URL.createObjectURL(new Blob(['self.close()'], { type: 'text/javascript' }))); show(out, 'Worker started'); },
 };
 
-<<<<<<< HEAD
-export function mountDemos(root) {
-  root.querySelectorAll('.demo [data-run]').forEach((el) => {
-    el.addEventListener('click', () => RUN[el.dataset.run](el.closest('.demo').querySelector('#out')));
-=======
 // Practice API pages: send the real request and show the status, headers and body
 async function send(button) {
   const out = button.closest('.demo').querySelector('#out');
@@ -167,7 +158,6 @@ export function mountDemos(root) {
   root.querySelectorAll('.demo [data-api]').forEach((el) => el.addEventListener('click', () => send(el)));
   root.querySelectorAll('.demo [data-run]').forEach((el) => {
     el.addEventListener('click', () => RUN[el.dataset.run](el.closest('.demo').querySelector('#out'), el));
->>>>>>> 7d1a616 (Phase 3)
   });
   root.querySelectorAll('.demo [data-on]').forEach((el) => {
     el.addEventListener(el.dataset.on, (e) => {
