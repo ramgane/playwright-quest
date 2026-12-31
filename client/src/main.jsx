@@ -15,6 +15,7 @@ import { projectsPage, mountProjects } from './projectsPage';
 import { PROJECTS } from './projectDocs';
 import { ajvPage, mountAjv } from './ajvPage';
 import { mountNav } from './tabs';
+import { frontendPage, mountFrontend } from './frontendPage';
 import { mountBddShop } from './bddShop';
 
 // Every link is a normal page load, so each route starts clean and Stitch scripts never run twice.
@@ -89,6 +90,9 @@ function App() {
     }) : projectKey ? get('practice').then((hub) => {
       titled(PROJECTS[projectKey].title);
       return { ...projectsPage(hub, projectKey), script: menuOnly(hub.script), mount: mountProjects };
+    }) : path === '/practice-ui/projects' ? get('practice').then((hub) => {
+      titled('Frontend Projects');
+      return { ...frontendPage(hub), script: menuOnly(hub.script), mount: mountFrontend };
     }) : practice ? get('practice').then((hub) => ({ ...hub, icons: true }))
       : slug ? Promise.all([get('practice'), get('roles')]).then(([hub, roles]) => {
         if (!Object.hasOwn(roles, slug)) return notFound(hub);
@@ -109,7 +113,7 @@ function App() {
       page.mount?.(ref.current);
       if (page.icons) mount3dIcons(ref.current);
       mountForms(ref.current);
-      if (/^\/practice(-ui|-api|\/(ui|api)-testing)/.test(path)) mountNav(ref.current, isAjv ? 'api-ajv' : projectKey ? 'api-projects' : METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
+      if (/^\/practice(-ui|-api|\/(ui|api)-testing)/.test(path)) mountNav(ref.current, isAjv ? 'api-ajv' : path === '/practice-ui/projects' ? 'frontend' : projectKey ? 'api-projects' : METHODS[hubKey || pageKey]?.group || (METHODS[hubKey || pageKey]?.fn === 'action' ? 'action' : 'locator'));
     }).catch(() => setError(true));
   }, []);
   const start = (e) => {

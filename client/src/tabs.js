@@ -3,16 +3,18 @@ export function mountNav(root, group) {
   const header = root.querySelector('header');
   if (!header) return;
   // The tabs live inside the sticky header, so the two can never drift apart or cover each other
-  const tabs = [['locator', '/practice-ui', 'my_location', 'Locator Methods'], ['action', '/practice-ui/mouse-actions', 'touch_app', 'Action Methods'],
-    ['expect', '/practice-ui/expect-intro', 'fact_check', 'Expectation Methods'], ['page', '/practice-ui/navigation', 'web', 'Page Methods'], ['other', '/practice-ui/data-retrieval', 'widgets', 'Other Methods'],
-    ['bdd', '/practice-ui/bdd', 'checklist', 'BDD'],
+  const tabs = [['locator', '/practice-ui', 'my_location', 'Locators'], ['action', '/practice-ui/mouse-actions', 'touch_app', 'Actions'],
+    ['expect', '/practice-ui/expect-intro', 'fact_check', 'Expectations'], ['page', '/practice-ui/navigation', 'web', 'Page & Other'],
+    ['frontend', '/practice-ui/projects', 'storefront', 'Projects'],
     ['storage', '/practice-ui/cookies', 'database', 'Storage'], ['permissions', '/practice-ui/permissions', 'verified_user', 'Permissions']];
   const api = group.startsWith('api-');
   const shown = api ? [['api-request', '/practice-api', 'upload', 'Request Methods'], ['api-response', '/practice-api/api-response-information', 'download', 'Response Methods'],
     ['api-assertion', '/practice-api/api-response-assertions', 'task_alt', 'Assertion Methods'], ['api-projects', '/practice-api/projects', 'rocket_launch', 'Project Practices'], ['api-ajv', '/practice-api/ajv', 'fact_check', 'AJV Testing']] : tabs;
   header.insertAdjacentHTML('beforeend', `<nav class="method-tabs" aria-label="Method type"><div>${shown.map(([name, href, icon, label]) =>
-    `<a href="${href}"${name === group ? ' aria-current="page"' : ''}><span class="material-symbols-outlined" aria-hidden="true">${icon}</span>${label}</a>`).join('')}</div></nav>`);
+    `<a href="${href}"${name === (group === 'other' ? 'page' : group) ? ' aria-current="page"' : ''}><span class="material-symbols-outlined" aria-hidden="true">${icon}</span>${label}</a>`).join('')}</div></nav>`);
   if (api) toApi(root);
+  // One static row: the tabs share the width instead of scrolling sideways
+  if (!document.getElementById('tab-fit')) document.head.insertAdjacentHTML('beforeend', '<style id="tab-fit">@media(min-width:900px){header nav:last-child,header nav:last-child>div{overflow:visible!important;flex-wrap:wrap;justify-content:center;column-gap:20px}}</style>');
   // The header's height changes when the page styles arrive, so keep watching it for the sidebar
   new ResizeObserver(() => document.body.style.setProperty('--below-tabs', `${header.offsetHeight + 16}px`)).observe(header);
 
@@ -20,7 +22,8 @@ export function mountNav(root, group) {
   if (!aside) return;
   aside.querySelectorAll('.lm').forEach((box) => {
     const name = [...box.classList].find((c) => c.startsWith('lm-'))?.slice(3);
-    if ((name === 'actions' ? 'action' : name || 'locator') !== group) box.style.display = 'none';
+    const key = name === 'actions' ? 'action' : name === 'other' ? 'page' : name || 'locator';
+    if (key !== (group === 'other' ? 'page' : group)) box.style.display = 'none';
   });
   root.querySelector('nav[aria-label=Breadcrumb]')?.remove();
 
